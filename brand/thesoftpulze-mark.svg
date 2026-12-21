@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The SoftPulze">
+  <circle cx="32" cy="32" r="32" fill="#17203D"/>
+  <polyline points="11,33 21,33 25.5,22 31.5,44 36.5,27 40,33 53,33" fill="none" stroke="#F3F6F9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53" cy="33" r="3.4" fill="#12A594"/>
+</svg>
