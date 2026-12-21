@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SidePulze docs: Permissions and privacy</title>
+    <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="../">
+        <img src="../assets/brand/sidepulze-mark.svg" alt="" />
+        SidePulze
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Docs</a>
+        <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+      </nav>
+    </header>
+    <div class="docs">
+      <nav class="docs-nav" aria-label="Docs">
+        <ul>
+          <li><a href="index.html">Getting started</a></li>
+          <li><a href="sites.html">Adding your own sites</a></li>
+          <li><a href="settings.html">Settings and backup</a></li>
+          <li><a href="privacy.html" aria-current="page">Permissions and privacy</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="contributing.html">Releasing and contributing</a></li>
+        </ul>
+      </nav>
+      <main id="main" class="prose">
+<h1>Permissions and privacy</h1>
+<p class="lede">SidePulze collects nothing. It has no server, no account and no analytics. Here is what each permission it asks for is used for.</p>
+
+<h2>Permissions</h2>
+<table>
+  <thead><tr><th>Permission</th><th>Why SidePulze needs it</th></tr></thead>
+  <tbody>
+    <tr><td>Side panel</td><td>To open in Chrome's side panel.</td></tr>
+    <tr><td>Access to your sites</td><td>Built-in sites that are on (ChatGPT, OpenAI, Claude, DeepSeek, Gemini) are granted at install. Other sites ask when you add or turn them on. Chrome only uses your normal login for a site inside the panel when SidePulze has access to it.</td></tr>
+    <tr><td>Declarative net request</td><td>To let your sites load inside the panel. See below.</td></tr>
+    <tr><td>Scripting</td><td>To run a small script inside each site in the panel that tells SidePulze which page you're on. See below.</td></tr>
+    <tr><td>Storage</td><td>To keep your site list, order, last tab and last pages in your browser.</td></tr>
+    <tr><td>Favicon</td><td>To show each site's icon from Chrome's own icon cache. The one exception is ChatGPT, whose icon is loaded from chatgpt.com itself.</td></tr>
+  </tbody>
+</table>
+
+<h2>How sites load in the panel</h2>
+<p>Most sites send two instructions with their pages, <code>X-Frame-Options</code> and a <code>Content-Security-Policy</code>, that stop other pages from showing them. That protects you from pages that try to trick you into clicking inside a hidden copy of a site.</p>
+<p>SidePulze removes those two instructions only for pages that the SidePulze panel itself opens, and only on the sites in your list that are on. Any other page that tries to show the same sites is still blocked as usual.</p>
+
+<h2>The script inside each site</h2>
+<p>When a site loads in the panel, a short script tells the panel the address of the page you're on, so the panel can reopen it next time and can tell when a site failed to load. It does nothing else: it doesn't read the page, your messages or your login. In a normal browser tab it doesn't run at all.</p>
+<p>The script is <a href="https://github.com/thesoftpulze/sidepulze/blob/main/extension/content/url-reporter.js">about 30 lines long</a> if you'd like to check.</p>
+
+<h2>What stays where</h2>
+<ul>
+  <li>Your site list and last pages stay in your browser's extension storage. Nothing is sent anywhere.</li>
+  <li>The sites you open talk to their own servers, exactly as they do in a normal tab, under their own privacy policies.</li>
+  <li>This website has no analytics and serves its own fonts, so visiting it doesn't contact anyone else either.</li>
+</ul>
+        <nav class="page-nav" aria-label="Previous and next">
+          <a href="settings.html">Settings and backup</a>
+          <a href="troubleshooting.html">Troubleshooting</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <div class="inner">
+        <div class="maker">
+          <img src="../assets/brand/thesoftpulze-mark.svg" alt="" />
+          <div>
+            <strong>The SoftPulze</strong>
+            The pulse of modern development
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../">Home</a>
+          <a href="../brand.html">Brand</a>
+          <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT license</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

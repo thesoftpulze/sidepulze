@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SidePulze docs: Releasing and contributing</title>
+    <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="../">
+        <img src="../assets/brand/sidepulze-mark.svg" alt="" />
+        SidePulze
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Docs</a>
+        <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+      </nav>
+    </header>
+    <div class="docs">
+      <nav class="docs-nav" aria-label="Docs">
+        <ul>
+          <li><a href="index.html">Getting started</a></li>
+          <li><a href="sites.html">Adding your own sites</a></li>
+          <li><a href="settings.html">Settings and backup</a></li>
+          <li><a href="privacy.html">Permissions and privacy</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="contributing.html" aria-current="page">Releasing and contributing</a></li>
+        </ul>
+      </nav>
+      <main id="main" class="prose">
+<h1>Releasing and contributing</h1>
+<p class="lede">SidePulze is plain JavaScript with no build step and no dependencies. The <code>extension</code> folder is exactly what Chrome loads.</p>
+
+<h2>Run it from source</h2>
+<pre><code>git clone https://github.com/thesoftpulze/sidepulze
+cd sidepulze
+node scripts/check.mjs</code></pre>
+<p>Then load the <code>extension</code> folder with <strong>Load unpacked</strong> in <code>chrome://extensions</code>. After a change, click the reload button on the SidePulze card.</p>
+
+<h2>How the code is laid out</h2>
+<table>
+  <thead><tr><th>Folder</th><th>What's in it</th></tr></thead>
+  <tbody>
+    <tr><td><code>extension/background</code></td><td>The service worker. Keeps the frame rule and the content script in step with your site list.</td></tr>
+    <tr><td><code>extension/sidepanel</code></td><td>The panel: tab bar, frames, settings view.</td></tr>
+    <tr><td><code>extension/shared</code></td><td>Built-in sites, settings storage, remembered state, permissions.</td></tr>
+    <tr><td><code>extension/content</code></td><td>The script that runs inside each site in the panel.</td></tr>
+    <tr><td><code>brand</code></td><td>Logo files. <code>scripts/render-icons.mjs</code> draws the toolbar icons from them.</td></tr>
+    <tr><td><code>site</code></td><td>This website. Plain HTML and CSS.</td></tr>
+  </tbody>
+</table>
+
+<h2>Add a built-in site</h2>
+<p>Add an entry to <code>extension/shared/sites.js</code> with its address and every domain it needs, including domains it redirects through. Built-ins that are on by default also need their domains in <code>host_permissions</code> in <code>manifest.json</code>; <code>node scripts/check.mjs</code> checks that. Test the site in the panel before turning it on by default.</p>
+
+<h2>Release a new version</h2>
+<ol>
+  <li>On GitHub, open <strong>Actions</strong> and choose <strong>Release</strong>.</li>
+  <li>Click <strong>Run workflow</strong> and enter the new version, such as <code>1.0.1</code>.</li>
+</ol>
+<p>The workflow checks the extension, sets the version in <code>manifest.json</code>, commits and tags it, and publishes a GitHub release with the zip attached.</p>
+
+<h2>The website</h2>
+<p>This site is in the <code>site</code> folder. Every push to <code>main</code> that changes <code>site</code> or <code>brand</code> publishes it to GitHub Pages.</p>
+
+<h2>Contributing</h2>
+<p>Issues and pull requests are welcome on <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>. Keep changes small and focused, run <code>node scripts/check.mjs</code>, and say which sites and browsers you tested.</p>
+        <nav class="page-nav" aria-label="Previous and next">
+          <a href="troubleshooting.html">Troubleshooting</a>
+          <span></span>
+        </nav>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <div class="inner">
+        <div class="maker">
+          <img src="../assets/brand/thesoftpulze-mark.svg" alt="" />
+          <div>
+            <strong>The SoftPulze</strong>
+            The pulse of modern development
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../">Home</a>
+          <a href="../brand.html">Brand</a>
+          <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT license</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

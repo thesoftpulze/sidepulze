@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SidePulze docs: Troubleshooting</title>
+    <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="../">
+        <img src="../assets/brand/sidepulze-mark.svg" alt="" />
+        SidePulze
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Docs</a>
+        <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+      </nav>
+    </header>
+    <div class="docs">
+      <nav class="docs-nav" aria-label="Docs">
+        <ul>
+          <li><a href="index.html">Getting started</a></li>
+          <li><a href="sites.html">Adding your own sites</a></li>
+          <li><a href="settings.html">Settings and backup</a></li>
+          <li><a href="privacy.html">Permissions and privacy</a></li>
+          <li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+          <li><a href="contributing.html">Releasing and contributing</a></li>
+        </ul>
+      </nav>
+      <main id="main" class="prose">
+<h1>Troubleshooting</h1>
+<p class="lede">Most problems come from a site refusing to work inside another page, or from signing in inside the panel.</p>
+
+<h2>"This site didn't open in the panel"</h2>
+<p>The site loaded something the panel couldn't show, or refused to be shown inside another page. Try these in order:</p>
+<ol>
+  <li>Click <strong>Open in a new tab</strong> and check that you're signed in there.</li>
+  <li>Come back to the panel and click <strong>Try again</strong>.</li>
+  <li>If it still doesn't open, the site blocks being shown inside other pages with its own code. Keep using it in a normal tab, and consider turning it off in settings.</li>
+</ol>
+
+<h2>The panel asks me to sign in</h2>
+<p>Sign in to the site in a normal tab, then click the site's tab in the panel again. Signing in inside the panel often fails, because many sign-in pages, Google's included, refuse to work inside another page.</p>
+
+<h2>My password manager doesn't fill in the panel</h2>
+<p>Chrome's password manager doesn't fill forms inside the side panel. Another reason to sign in in a normal tab.</p>
+
+<h2>A tab shows a letter instead of an icon</h2>
+<p>SidePulze uses Chrome's own icon cache, which only has an icon for sites you've visited in a normal tab. Visit the site once and the icon appears the next time you open the panel.</p>
+
+<h2>"Allow SidePulze to show this site"</h2>
+<p>SidePulze doesn't have access to that site yet, usually because it came from an imported list or the access was removed in Chrome's extension settings. Click <strong>Allow access</strong> and choose <strong>Allow</strong>.</p>
+
+<h2>The keyboard shortcut does nothing</h2>
+<p>Another extension may already use <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>. Open settings and click <strong>Change shortcut</strong> to pick a different one.</p>
+
+<h2>Something else</h2>
+<p>Open an issue on <a href="https://github.com/thesoftpulze/sidepulze/issues">GitHub</a> with the site, your browser and what you see. If a site shows a blank panel, right-click inside the panel, choose <strong>Inspect</strong>, and copy any red errors from the Console tab into the issue.</p>
+        <nav class="page-nav" aria-label="Previous and next">
+          <a href="privacy.html">Permissions and privacy</a>
+          <a href="contributing.html">Releasing and contributing</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <div class="inner">
+        <div class="maker">
+          <img src="../assets/brand/thesoftpulze-mark.svg" alt="" />
+          <div>
+            <strong>The SoftPulze</strong>
+            The pulse of modern development
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../">Home</a>
+          <a href="../brand.html">Brand</a>
+          <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT license</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

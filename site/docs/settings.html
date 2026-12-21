@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SidePulze docs: Settings and backup</title>
+    <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="../">
+        <img src="../assets/brand/sidepulze-mark.svg" alt="" />
+        SidePulze
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Docs</a>
+        <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+      </nav>
+    </header>
+    <div class="docs">
+      <nav class="docs-nav" aria-label="Docs">
+        <ul>
+          <li><a href="index.html">Getting started</a></li>
+          <li><a href="sites.html">Adding your own sites</a></li>
+          <li><a href="settings.html" aria-current="page">Settings and backup</a></li>
+          <li><a href="privacy.html">Permissions and privacy</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="contributing.html">Releasing and contributing</a></li>
+        </ul>
+      </nav>
+      <main id="main" class="prose">
+<h1>Settings and backup</h1>
+<p class="lede">Settings live inside the panel. Click the settings button at the right end of the tab bar to open them, and click any site's tab to go back.</p>
+
+<h2>What's in settings</h2>
+<table>
+  <thead><tr><th>Section</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Sites</td><td>Turn sites on or off, change their order, and edit or remove the ones you added.</td></tr>
+    <tr><td>Add a site</td><td>Give any web address its own tab. See <a href="sites.html">Adding your own sites</a>.</td></tr>
+    <tr><td>Back up your sites</td><td>Export your site list to a file, or import one.</td></tr>
+    <tr><td>Keyboard shortcut</td><td>Shows the shortcut that opens the panel, with a button to change it.</td></tr>
+  </tbody>
+</table>
+
+<h2>Back up and move your sites</h2>
+<p><strong>Export sites</strong> saves your list, its order and which sites are on to a file called <code>sidepulze-sites.json</code>. On another browser, open settings and choose <strong>Import sites</strong> with that file. Importing replaces the list on that browser.</p>
+<p>Sites that browser hasn't given SidePulze access to yet ask for it the first time you open their tab.</p>
+
+<h2>Keyboard shortcut</h2>
+<p>SidePulze suggests <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd> to open the panel. Chrome skips the suggestion if another extension already uses it. To set your own, click <strong>Change shortcut</strong>, or open <code>chrome://extensions/shortcuts</code>.</p>
+
+<h2>What SidePulze remembers</h2>
+<ul>
+  <li>Your site list, its order and which sites are on.</li>
+  <li>The tab you had open last.</li>
+  <li>The page each site was on, so you come back to the same conversation.</li>
+</ul>
+<p>All of this is kept in your browser's extension storage on this computer. It isn't synced to your other devices; use export and import for that.</p>
+        <nav class="page-nav" aria-label="Previous and next">
+          <a href="sites.html">Adding your own sites</a>
+          <a href="privacy.html">Permissions and privacy</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <div class="inner">
+        <div class="maker">
+          <img src="../assets/brand/thesoftpulze-mark.svg" alt="" />
+          <div>
+            <strong>The SoftPulze</strong>
+            The pulse of modern development
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../">Home</a>
+          <a href="../brand.html">Brand</a>
+          <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT license</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

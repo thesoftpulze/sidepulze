@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SidePulze docs: Getting started</title>
+    <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="../">
+        <img src="../assets/brand/sidepulze-mark.svg" alt="" />
+        SidePulze
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Docs</a>
+        <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+      </nav>
+    </header>
+    <div class="docs">
+      <nav class="docs-nav" aria-label="Docs">
+        <ul>
+          <li><a href="index.html" aria-current="page">Getting started</a></li>
+          <li><a href="sites.html">Adding your own sites</a></li>
+          <li><a href="settings.html">Settings and backup</a></li>
+          <li><a href="privacy.html">Permissions and privacy</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="contributing.html">Releasing and contributing</a></li>
+        </ul>
+      </nav>
+      <main id="main" class="prose">
+<h1>Getting started</h1>
+<p class="lede">SidePulze opens the sites you use most in Chrome's side panel, one tab each, signed in with your own accounts.</p>
+
+<h2>Install SidePulze</h2>
+<p>SidePulze isn't in the Chrome Web Store yet. Until it is, you install it from the latest release on GitHub.</p>
+<ol>
+  <li>Download <code>sidepulze-vX.Y.Z.zip</code> from the <a href="https://github.com/thesoftpulze/sidepulze/releases/latest">latest release</a> and unzip it into a folder you'll keep.</li>
+  <li>Open <code>chrome://extensions</code> in Chrome and turn on <strong>Developer mode</strong> at the top right.</li>
+  <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+  <li>Click the puzzle icon in the toolbar and pin SidePulze, so its icon is always in reach.</li>
+</ol>
+
+<h2>Sign in to your sites</h2>
+<p>Open each site you want in the panel, such as ChatGPT or Claude, in a normal tab and sign in as usual. The panel uses the same login, so you only do this once.</p>
+<div class="callout"><p>Sign in in a normal tab rather than inside the panel. Many sign-in pages, Google's included, refuse to work inside another page.</p></div>
+
+<h2>Open the panel</h2>
+<p>Click the SidePulze icon, or press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>. The panel opens on the right with a tab for each site. Click a tab to open that site. Sites load the first time you open their tab and then stay loaded while the panel is open, so switching tabs never loses your place.</p>
+<p>When you close the panel and open it again, SidePulze brings back the tab you had open and the page each site was on.</p>
+
+<h2>Built-in sites</h2>
+<p>ChatGPT, Claude, DeepSeek and Gemini are on from the start. Perplexity, Microsoft Copilot, Grok, Le Chat and Google Translate are in the list but turned off. Turn them on in <a href="settings.html">settings</a>, or <a href="sites.html">add your own</a>.</p>
+
+<h2>Update SidePulze</h2>
+<p>Download the new release, replace the files in your SidePulze folder with the new ones, then click the reload button on the SidePulze card in <code>chrome://extensions</code>. Your sites and settings stay as they were.</p>
+        <nav class="page-nav" aria-label="Previous and next">
+          <span></span>
+          <a href="sites.html">Adding your own sites</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <div class="inner">
+        <div class="maker">
+          <img src="../assets/brand/thesoftpulze-mark.svg" alt="" />
+          <div>
+            <strong>The SoftPulze</strong>
+            The pulse of modern development
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../">Home</a>
+          <a href="../brand.html">Brand</a>
+          <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT license</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
