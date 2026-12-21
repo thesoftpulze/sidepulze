@@ -1,0 +1,80 @@
+# Chrome Web Store listing
+
+Text and answers to paste into the Chrome Web Store developer dashboard when submitting SidePulze.
+
+## Store listing
+
+**Name:** SidePulze
+
+**Summary** (132 characters max):
+
+> Keep ChatGPT, Claude, Gemini and any site you add open in the side panel, signed in with your own accounts. Free and open source.
+
+**Category:** Productivity → Tools
+
+**Language:** English
+
+**Description:**
+
+> SidePulze puts the sites you use all day into Chrome's side panel, one tab each, right beside the page you're working on.
+>
+> Every tab is the real site, signed in with your own account. No API keys, no extra accounts, no copies: you get each site's own features and your own history.
+>
+> What you get
+> • A tab for each site. Switching tabs never reloads anything, so you keep your place and your half-typed message.
+> • ChatGPT, Claude, DeepSeek and Gemini built in, with Perplexity, Microsoft Copilot, Grok, Le Chat and Google Translate one switch away.
+> • Add any website: notes, translation, docs, your own dashboard. Drag tabs into your order.
+> • Close the panel and come back later to the same tab and the same conversation.
+> • Export your site list and import it on another browser.
+> • Open the panel with Alt+Shift+S, or a shortcut you choose.
+>
+> How to start
+> 1. Sign in to your sites in a normal tab, as you always do.
+> 2. Click the SidePulze icon. Your sites are waiting in the tab bar, signed in.
+>
+> Private by design
+> SidePulze has no server, no account and no analytics. Your site list stays in your browser. The code is open source under the MIT license: https://github.com/thesoftpulze/sidepulze
+>
+> Made by The SoftPulze.
+
+**Website:** https://thesoftpulze.github.io/sidepulze/
+
+**Support:** https://github.com/thesoftpulze/sidepulze/issues
+
+## Privacy practices
+
+**Single purpose:**
+
+> SidePulze shows websites the user chooses in the browser side panel, one tab per site, so they can use those sites beside the page they're working on.
+
+**Permission justifications:**
+
+| Permission | Justification |
+|---|---|
+| sidePanel | The extension's whole interface is a side panel. |
+| declarativeNetRequest | Removes the X-Frame-Options and Content-Security-Policy response headers, only for frames opened by the SidePulze panel and only on sites the user has turned on, so those sites can be shown in the panel. Pages anywhere else are not affected. |
+| scripting | Registers a short content script on the user's chosen sites. It only runs when the page is a frame of the SidePulze panel, and it only sends the page address to the panel, so the panel can reopen the same page and detect sites that failed to load. |
+| storage | Saves the user's site list, its order, the last open tab and the last page of each site, locally. |
+| favicon | Shows each site's icon in the tab bar from Chrome's favicon cache. |
+| Host permissions | Built-in sites that are on by default (ChatGPT/OpenAI, Claude, DeepSeek, Gemini) are requested at install; any other site is requested at runtime when the user adds or turns it on. Host access is needed so Chrome treats the framed site as first-party, which lets the user's normal login work in the panel, and so the frame header rule and content script can apply to it. |
+
+**Remote code:** No, the extension does not use remote code. All JavaScript is packaged with the extension.
+
+**Data usage:** The extension does not collect or transmit any user data. Tick none of the data types. Certify all three statements: no selling of data, no use unrelated to the single purpose, no use for creditworthiness.
+
+**Privacy policy URL:** https://thesoftpulze.github.io/sidepulze/docs/privacy.html
+
+## Images
+
+| Asset | Size | Status |
+|---|---|---|
+| Store icon | 128×128 | `extension/icons/icon-128.png` |
+| Small promo tile | 440×280 | `store/promo-tile-440x280.png` |
+| Screenshots | 1280×800, 1 to 5 | To take in Chrome: see below |
+
+Screenshots to take, each at 1280×800 with the panel open beside a real page:
+
+1. ChatGPT open in the panel beside a page you're working on.
+2. The tab bar with several sites, mid-switch to Claude.
+3. Settings with the site list and the add form.
+4. A custom site (such as a notes app) in its own tab.

@@ -1,0 +1,51 @@
+# v1 test checklist
+
+Run this in **Chrome**, **Edge** and **Brave** before releasing v1. Use a fresh profile in each browser if you can, so you see what a new user sees. Mark each line pass or fail and note anything odd.
+
+## Install
+
+- [ ] Load the extension unpacked (or the release zip). No errors on its card in the extensions page.
+- [ ] The toolbar icon shows the SidePulze logo. Clicking it opens the side panel.
+- [ ] Alt+Shift+S opens the panel (or the browser picked another shortcut, which settings shows).
+
+## Built-in sites
+
+For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal tab:
+
+- [ ] The tab icon shows (ChatGPT's included).
+- [ ] The site loads signed in. Sending a message gets a reply.
+- [ ] Switching to another tab and back keeps the conversation without reloading.
+
+## Remembered state
+
+- [ ] Open a specific chat in two sites, close the panel, reopen it: same tab, same chats.
+- [ ] Restart the browser and open the panel: same again.
+
+## Settings
+
+- [ ] Turn Perplexity on: the browser asks for access; after Allow, its tab appears and loads.
+- [ ] Turn a built-in off: its tab disappears. Turn it back on: it returns.
+- [ ] Add a site (for example `notion.so`): access prompt, new tab at the end, the site loads.
+- [ ] Edit the site's address: the tab reloads on the new address.
+- [ ] Drag a site to a new place, and use the arrow buttons: the tab bar follows the order, and the order survives reopening the panel.
+- [ ] Remove the added site: its tab goes away.
+- [ ] Export sites, change something, import the file: the list comes back as exported.
+- [ ] Turn every site off: the panel shows "No sites are turned on" with an Open settings button.
+
+## Sites that don't load
+
+- [ ] Add a site that refuses to be framed with its own code (try `web.whatsapp.com`). After a few seconds the panel says it didn't open, with Open in a new tab and Try again.
+- [ ] Open in a new tab opens the site in a normal tab.
+- [ ] Remove the site's access in the extension's details page, then open its tab: the panel shows Allow access, and allowing it loads the site.
+
+## Dark mode
+
+- [ ] With the system in dark mode, the tab bar and settings are dark and readable.
+
+## Results
+
+| Browser | Version | Result | Notes |
+|---|---|---|---|
+| Chrome | | | |
+| Edge | | | |
+| Brave | | | |
