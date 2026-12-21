@@ -11,7 +11,8 @@
     <meta property="og:title" content="SidePulze" />
     <meta property="og:description" content="Any site you need, open beside every page. Free and open source." />
     <link rel="icon" href="assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/site.css?v=3" />
+    <script src="assets/demo.js?v=3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,26 +48,58 @@
             <p class="hero-note">Free and open source, made for Chrome.</p>
           </div>
 
-          <div class="mock-panel" aria-hidden="true">
+          <div class="mock-panel">
             <div class="mock-title">
               <img src="assets/brand/sidepulze-mark.svg" alt="" />
               SidePulze
+              <span class="mock-hint">Try the tabs</span>
             </div>
-            <div class="mock-tabs">
-              <span class="mock-tab">M</span>
-              <span class="mock-tab">N</span>
-              <span class="mock-tab">C</span>
-              <span class="mock-tab">T</span>
-              <span class="mock-indicator"></span>
+            <div class="mock-tabs" role="tablist" aria-label="Example sites">
+              <button class="mock-tab mock-tab-mail" type="button" role="tab" id="demo-tab-mail" aria-controls="demo-mail" aria-selected="false" tabindex="-1" title="Mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span class="visually-hidden">Mail</span>
+              </button>
+              <button class="mock-tab mock-tab-notes" type="button" role="tab" id="demo-tab-notes" aria-controls="demo-notes" aria-selected="true" tabindex="0" title="Notes">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg><span class="visually-hidden">Notes</span>
+              </button>
+              <button class="mock-tab mock-tab-chat" type="button" role="tab" id="demo-tab-chat" aria-controls="demo-chat" aria-selected="false" tabindex="-1" title="AI chat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg><span class="visually-hidden">AI chat</span>
+              </button>
+              <button class="mock-tab mock-tab-translate" type="button" role="tab" id="demo-tab-translate" aria-controls="demo-translate" aria-selected="false" tabindex="-1" title="Translate">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg><span class="visually-hidden">Translate</span>
+              </button>
+              <span class="mock-indicator" aria-hidden="true"></span>
             </div>
-            <div class="mock-notes">
+
+            <div class="mock-view" role="tabpanel" id="demo-mail" aria-labelledby="demo-tab-mail" hidden>
+              <p class="mock-heading">Inbox</p>
+              <div class="mock-mail unread"><strong>Priya</strong><span>Contract draft for Thursday</span></div>
+              <div class="mock-mail unread"><strong>Billing</strong><span>Your invoice for December</span></div>
+              <div class="mock-mail"><strong>Dev team</strong><span>Standup moved to 10:30</span></div>
+              <div class="mock-mail"><strong>Rafi</strong><span>Photos from the weekend</span></div>
+            </div>
+
+            <div class="mock-view" role="tabpanel" id="demo-notes" aria-labelledby="demo-tab-notes">
               <p class="mock-heading">Release checklist</p>
               <p class="mock-item done">Write the changelog</p>
               <p class="mock-item done">Tag v1.0.0</p>
               <p class="mock-item">Post the update</p>
               <p class="mock-item">Reply to the review</p>
             </div>
-            <div class="mock-input">Add a note</div>
+
+            <div class="mock-view" role="tabpanel" id="demo-chat" aria-labelledby="demo-tab-chat" hidden>
+              <div class="mock-bubble me">Explain this error in one line.</div>
+              <div class="mock-bubble">The migration adds a column that already exists. Remove the duplicate line and run it again.</div>
+              <div class="mock-bubble me">Thanks. Now a commit message?</div>
+            </div>
+
+            <div class="mock-view" role="tabpanel" id="demo-translate" aria-labelledby="demo-tab-translate" hidden>
+              <p class="mock-label">English</p>
+              <p class="mock-box">Where is the nearest train station?</p>
+              <p class="mock-label">Bangla</p>
+              <p class="mock-box">সবচেয়ে কাছের রেলস্টেশন কোথায়?</p>
+            </div>
+
+            <div class="mock-input" aria-hidden="true">Your sites, one click apart</div>
           </div>
         </div>
       </section>
