@@ -15,6 +15,7 @@ const referenced = [
   manifest.side_panel?.default_path,
   ...Object.values(manifest.icons ?? {}),
   ...Object.values(manifest.action?.default_icon ?? {}),
+  ...(manifest.content_scripts ?? []).flatMap((entry) => entry.js ?? []),
 ].filter(Boolean);
 for (const file of referenced) {
   if (!existsSync(join(root, file))) problems.push(`manifest points to a missing file: ${file}`);

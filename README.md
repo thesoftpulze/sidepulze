@@ -13,6 +13,7 @@ Early work in progress (v0.1). What works today:
 - Side panel opens from the toolbar icon
 - Tab bar with ChatGPT, Claude, DeepSeek and Gemini
 - Each site stays loaded while you switch tabs
+- Reopening the panel brings back your last tab and the page each site was on
 
 ## Try it
 
@@ -32,6 +33,8 @@ extension/
   manifest.json            Manifest V3
   background/              service worker: opens the panel, sets frame rules
   sidepanel/               the panel UI (tab bar + one iframe per site)
+  content/url-reporter.js  runs inside each framed site, reports its page URL
+  shared/state.js          what the panel remembers (chrome.storage.local)
   shared/sites.js          built-in sites and the domains each one needs
   shared/frame-rules.js    lets the panel frame sites that refuse framing
   icons/

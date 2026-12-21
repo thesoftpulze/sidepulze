@@ -42,11 +42,13 @@ If a page is blank: right-click inside the panel, choose **Inspect**, and copy a
 
 ## Results
 
-Fill in after testing: works, works with a workaround, or doesn't work.
+Tested by Ashok in Chrome on 2026-12-21 with v0.1.0.
 
 | Site | Result | Notes |
 |------|--------|-------|
-| ChatGPT | | |
-| Claude | | |
-| DeepSeek | | |
-| Gemini | | |
+| ChatGPT | Works | Signed in, replies come back. Tab icon showed blank (fix in the next release, not yet tested) |
+| Claude | Works | Signed in, replies come back |
+| DeepSeek | Works | Signed in, replies come back |
+| Gemini | Works | Signed in, replies come back |
+
+All sites: each loads only when its tab is first opened, and switching tabs keeps the page as it was. Closing and reopening the panel kept the logins but loaded every site fresh. The next release should reopen your last tab on the page each site was on (not yet tested).
