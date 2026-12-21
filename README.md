@@ -1,59 +1,66 @@
-# SidePulze
+<p align="center">
+  <img src="brand/sidepulze-mark.svg" width="96" height="96" alt="SidePulze logo" />
+</p>
 
-Keep your favourite sites open in the browser side panel, one tab each, logged in with your own accounts.
+<h1 align="center">SidePulze</h1>
 
-SidePulze opens a side panel with a small tab bar. Each tab is the real website, so you use your own login and the site's own features. Switching tabs doesn't reload anything, so every chat keeps its place. AI chats (ChatGPT, Claude, DeepSeek, Gemini) come built in, and adding your own sites is on the way.
+<p align="center">
+  Your AI chats and tools, open beside every page.<br />
+  <a href="https://thesoftpulze.github.io/sidepulze/">Website</a> ·
+  <a href="https://thesoftpulze.github.io/sidepulze/docs/">Docs</a> ·
+  <a href="https://github.com/thesoftpulze/sidepulze/releases/latest">Download</a>
+</p>
+
+SidePulze puts ChatGPT, Claude, Gemini and any site you add into Chrome's side panel, one tab each. Every tab is the real site, signed in with your own account, so you get its own features and your own history. Switching tabs never reloads anything, and reopening the panel brings you back to the same tab and conversation.
 
 Free and open source under the MIT license, by The SoftPulze.
 
-## Status
+## Features
 
-Early work in progress (v0.1). What works today:
+- A tab for each site, kept loaded while the panel is open
+- ChatGPT, Claude, DeepSeek and Gemini built in; Perplexity, Copilot, Grok, Le Chat and Google Translate one switch away
+- Add any `https://` site, edit it, remove it, and drag tabs into your order
+- Remembers your last tab and the page each site was on
+- Export and import your site list
+- Opens with <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>, or a shortcut you pick
+- A clear message, with an "Open in a new tab" button, for sites that refuse to load in the panel
+- No server, no account, no analytics
 
-- Side panel opens from the toolbar icon
-- Tab bar with ChatGPT, Claude, DeepSeek and Gemini
-- Each site stays loaded while you switch tabs
-- Reopening the panel brings back your last tab and the page each site was on
+## Install
 
-## Try it
+SidePulze isn't in the Chrome Web Store yet.
 
-1. Download or clone this repository.
+1. Download `sidepulze-vX.Y.Z.zip` from the [latest release](https://github.com/thesoftpulze/sidepulze/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the `extension` folder.
-4. Pin SidePulze and click its icon to open the side panel.
+3. Click **Load unpacked** and choose the unzipped folder.
+4. Sign in to your sites in a normal tab, then click the SidePulze icon.
 
-Works in Chrome, Edge and Brave (version 116 or newer).
+More in the [getting started guide](https://thesoftpulze.github.io/sidepulze/docs/).
 
-Sign in to each site in a normal tab first. The side panel then uses the same login. See [docs/login-test.md](docs/login-test.md) for what to check.
+## Develop
 
-## Project layout
+There is no build step and there are no dependencies. The `extension` folder is what Chrome loads.
 
 ```
 extension/
   manifest.json            Manifest V3
-  background/              service worker: opens the panel, sets frame rules
-  sidepanel/               the panel UI (tab bar + one iframe per site)
-  content/url-reporter.js  runs inside each framed site, reports its page URL
-  shared/state.js          what the panel remembers (chrome.storage.local)
-  shared/sites.js          built-in sites and the domains each one needs
-  shared/frame-rules.js    lets the panel frame sites that refuse framing
-  icons/
-scripts/
-  check.mjs                manifest and syntax check (node scripts/check.mjs)
-  make-icons.mjs           regenerates the placeholder icons
-docs/
-  login-test.md            login test checklist and findings
+  background/              service worker: frame rule and content script follow your site list
+  sidepanel/               the panel: tab bar, frames, settings view
+  shared/                  built-in sites, settings storage, remembered state, permissions
+  content/url-reporter.js  runs inside each site in the panel, reports the page it's on
+brand/                     logo files (scripts/render-icons.mjs draws the toolbar icons from them)
+site/                      the website and docs, published to GitHub Pages
+scripts/check.mjs          manifest, permissions and syntax check
+docs/login-test.md         the first login test and its results
 ```
 
-There is no build step and no dependencies: the `extension` folder is what Chrome loads. Run `node scripts/check.mjs` before committing.
-
-## How it frames sites
-
-Most sites send `X-Frame-Options` or a CSP `frame-ancestors` rule so other pages can't embed them. SidePulze removes those two headers with `declarativeNetRequest`, but only for frames the panel itself opens (or that those sites open while signing in). Any other page that tries to frame the same sites is still blocked.
+Run `node scripts/check.mjs` before committing. See [Releasing and contributing](https://thesoftpulze.github.io/sidepulze/docs/contributing.html) for more.
 
 ## Releasing
 
-Releases are made by hand from GitHub: open **Actions**, pick **Release**, click **Run workflow** and enter a version like `0.2.0`. The workflow checks the extension, sets that version in `manifest.json`, commits and tags it, and publishes a GitHub release with `sidepulze-vX.Y.Z.zip` attached. That zip is what you load unpacked or upload to the Chrome Web Store.
+Open **Actions → Release → Run workflow** on GitHub and enter a version like `1.0.1`. The workflow checks the extension, sets that version in `manifest.json`, commits and tags it, and publishes a GitHub release with the zip attached.
+
+The website publishes itself from `site/` on every push to `main` that changes it.
 
 ## License
 
