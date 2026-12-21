@@ -7,7 +7,73 @@
     <script type="module" src="sidepanel.js"></script>
   </head>
   <body>
-    <nav id="tab-bar" role="tablist" aria-label="Sites"></nav>
+    <header id="bar">
+      <nav id="tab-bar" role="tablist" aria-label="Sites"></nav>
+      <button id="settings-button" class="bar-button" type="button" aria-pressed="false" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="8" cy="17" r="2" />
+        </svg>
+        <span class="visually-hidden">Settings</span>
+      </button>
+    </header>
+
     <main id="frames"></main>
+
+    <section id="settings" hidden aria-labelledby="settings-title">
+      <div class="settings-inner">
+        <h1 id="settings-title">Settings</h1>
+
+        <section class="settings-group" aria-labelledby="sites-title">
+          <h2 id="sites-title">Sites</h2>
+          <p class="hint">Turn sites on or off. Drag a site, or use its arrows, to change the tab order.</p>
+          <ul id="site-list" class="site-list"></ul>
+        </section>
+
+        <section class="settings-group" aria-labelledby="add-title">
+          <h2 id="add-title">Add a site</h2>
+          <form id="add-form" class="site-form" novalidate>
+            <label>
+              <span>Address</span>
+              <input name="url" type="text" inputmode="url" placeholder="example.com" autocomplete="off" required />
+            </label>
+            <label>
+              <span>Name <span class="optional">(optional)</span></span>
+              <input name="name" type="text" autocomplete="off" />
+            </label>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="button primary" type="submit">Add site</button>
+          </form>
+        </section>
+
+        <section class="settings-group" aria-labelledby="backup-title">
+          <h2 id="backup-title">Back up your sites</h2>
+          <p class="hint">Save your site list as a file, or load one saved on another browser.</p>
+          <div class="button-row">
+            <button id="export-button" class="button" type="button">Export sites</button>
+            <button id="import-button" class="button" type="button">Import sites</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p id="backup-message" class="form-note" role="status" hidden></p>
+        </section>
+
+        <section class="settings-group" aria-labelledby="shortcut-title">
+          <h2 id="shortcut-title">Keyboard shortcut</h2>
+          <p class="hint" id="shortcut-text">Open SidePulze with a keyboard shortcut.</p>
+          <button id="shortcut-button" class="button" type="button">Change shortcut</button>
+        </section>
+
+        <footer class="settings-footer">
+          <p>
+            SidePulze <span id="version"></span>, by The SoftPulze. Free and open source under the MIT license.
+          </p>
+          <p>
+            <a href="https://thesoftpulze.github.io/sidepulze/docs/" target="_blank" rel="noopener">Read the docs</a>
+            <a href="https://github.com/thesoftpulze/sidepulze" target="_blank" rel="noopener">Source on GitHub</a>
+          </p>
+        </footer>
+      </div>
+    </section>
   </body>
 </html>

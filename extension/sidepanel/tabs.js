@@ -1,0 +1,238 @@
+// The tab bar and the frames behind it.
+//
+// Each site gets one iframe, created the first time its tab is opened and
+// then kept alive. Switching tabs only hides and shows frames, so every
+// site keeps its page, scroll position and half-typed message.
+//
+// A site that doesn't load shows a short message instead of a blank frame:
+// either the extension has no access to it yet, or the site refused to be
+// shown in the panel (no report from content/url-reporter.js after load).
+
+import { hostOf } from '../shared/sites.js';
+import { hasAccess, requestAccess } from '../shared/permissions.js';
+import { saveActiveSite, saveLastUrl } from '../shared/state.js';
+import { siteIcon } from './site-icon.js';
+
+// Permissions a framed site may use. Clipboard is for copy buttons in
+// chat apps, microphone for voice input.
+const FRAME_ALLOW = 'clipboard-read; clipboard-write; microphone; fullscreen';
+
+// How long after a frame's load event the site has to report in before
+// the panel says it didn't open.
+const LOAD_GRACE_MS = 4000;
+
+/** Whether a page belongs to the site itself, not a sign-in page elsewhere. */
+function isOwnPage(site, pageUrl) {
+  const base = hostOf(site.url)?.replace(/^www\./, '');
+  const host = hostOf(pageUrl);
+  return Boolean(base && host && (host === base || host.endsWith(`.${base}`)));
+}
+
+export function createTabs({ tabBar, frames, lastUrls, onOpenSettings, beforeLoad }) {
+  const views = new Map(); // site id -> { site, frame, notice, lastReport, timer, url }
+  let sites = [];
+  let activeId = null;
+
+  function renderTab(site) {
+    const button = document.createElement('button');
+    button.className = 'tab';
+    button.type = 'button';
+    button.role = 'tab';
+    button.title = site.name;
+    button.dataset.siteId = site.id;
+    button.setAttribute('aria-selected', String(site.id === activeId));
+
+    button.setAttribute('aria-label', site.name);
+    button.append(siteIcon(site, 'tab-icon'));
+    button.addEventListener('click', () => {
+      onOpenSettings(false);
+      activate(site.id);
+    });
+    return button;
+  }
+
+  function showNotice(view, { title, text, actions }) {
+    view.notice?.remove();
+    const notice = document.createElement('div');
+    notice.className = 'notice';
+    notice.hidden = view.site.id !== activeId;
+
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    const body = document.createElement('p');
+    body.textContent = text;
+    const row = document.createElement('div');
+    row.className = 'button-row';
+    for (const { label, primary, run } of actions) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = primary ? 'button primary' : 'button';
+      button.textContent = label;
+      button.addEventListener('click', run);
+      row.append(button);
+    }
+    notice.append(heading, body, row);
+    frames.append(notice);
+    view.notice = notice;
+    if (view.frame) view.frame.hidden = true;
+  }
+
+  function clearNotice(view) {
+    view.notice?.remove();
+    view.notice = null;
+    if (view.frame) view.frame.hidden = view.site.id !== activeId;
+  }
+
+  function openInNewTab(view) {
+    chrome.tabs.create({ url: view.url ?? lastUrls[view.site.id] ?? view.site.url });
+  }
+
+  function showBlocked(view) {
+    showNotice(view, {
+      title: `${view.site.name} didn't open in the panel`,
+      text:
+        'Some sites refuse to be shown inside other pages, and sign-in pages often do too. ' +
+        'Open it in a new tab, sign in there if you need to, then try again here.',
+      actions: [
+        { label: 'Open in a new tab', primary: true, run: () => openInNewTab(view) },
+        { label: 'Try again', run: () => reload(view) },
+      ],
+    });
+  }
+
+  function showNeedsAccess(view) {
+    const host = hostOf(view.site.url);
+    showNotice(view, {
+      title: `Allow SidePulze to show ${view.site.name}`,
+      text: `SidePulze needs access to ${host} to load it here with your own login.`,
+      actions: [
+        {
+          label: 'Allow access',
+          primary: true,
+          run: async () => {
+            if (await requestAccess([view.site])) {
+              await beforeLoad();
+              clearNotice(view);
+              loadFrame(view);
+            }
+          },
+        },
+      ],
+    });
+  }
+
+  function watchLoad(view) {
+    clearTimeout(view.timer);
+    const loadedAt = Date.now();
+    view.timer = setTimeout(() => {
+      // A report from just before the load event counts too: the content
+      // script can run a moment before the frame's load event fires.
+      if (!(view.lastReport >= loadedAt - LOAD_GRACE_MS)) showBlocked(view);
+    }, LOAD_GRACE_MS);
+  }
+
+  function loadFrame(view, url) {
+    view.frame?.remove();
+    const frame = document.createElement('iframe');
+    frame.name = `sidepulze:${view.site.id}`;
+    frame.title = view.site.name;
+    frame.allow = FRAME_ALLOW;
+    frame.hidden = view.site.id !== activeId;
+    frame.addEventListener('load', () => watchLoad(view));
+    frame.src = url ?? lastUrls[view.site.id] ?? view.site.url;
+    frames.append(frame);
+    view.frame = frame;
+  }
+
+  function reload(view) {
+    clearNotice(view);
+    loadFrame(view, view.url);
+  }
+
+  async function open(view) {
+    if (view.frame || view.notice) return;
+    if (await hasAccess(view.site)) loadFrame(view);
+    else showNeedsAccess(view);
+  }
+
+  function activate(siteId) {
+    const view = views.get(siteId);
+    if (!view) return;
+    activeId = siteId;
+    saveActiveSite(siteId);
+
+    for (const other of views.values()) {
+      const current = other === view;
+      if (other.frame) other.frame.hidden = !current || Boolean(other.notice);
+      if (other.notice) other.notice.hidden = !current;
+    }
+    for (const tab of tabBar.children) {
+      tab.setAttribute('aria-selected', String(tab.dataset.siteId === siteId));
+    }
+    open(view);
+  }
+
+  function showEmpty() {
+    frames.querySelector('.empty')?.remove();
+    if (sites.length) return;
+    const empty = document.createElement('div');
+    empty.className = 'notice empty';
+    const heading = document.createElement('h2');
+    heading.textContent = 'No sites are turned on';
+    const text = document.createElement('p');
+    text.textContent = 'Turn on a site or add your own in settings.';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button primary';
+    button.textContent = 'Open settings';
+    button.addEventListener('click', () => onOpenSettings(true));
+    empty.append(heading, text, button);
+    frames.append(empty);
+  }
+
+  /** Shows the given (turned-on) sites, keeping frames that are still valid. */
+  function setSites(nextSites, preferredId) {
+    sites = nextSites;
+    const next = new Map(nextSites.map((site) => [site.id, site]));
+
+    for (const [id, view] of views) {
+      const site = next.get(id);
+      if (!site || site.url !== view.site.url) {
+        // Removed, turned off, or its address changed: drop the old frame.
+        clearTimeout(view.timer);
+        view.frame?.remove();
+        view.notice?.remove();
+        views.delete(id);
+      } else {
+        view.site = site;
+      }
+    }
+    for (const site of nextSites) {
+      if (!views.has(site.id)) views.set(site.id, { site, frame: null, notice: null, lastReport: 0 });
+    }
+
+    tabBar.replaceChildren(...nextSites.map(renderTab));
+    showEmpty();
+
+    const target = views.has(activeId) ? activeId : views.has(preferredId) ? preferredId : nextSites[0]?.id;
+    if (target) {
+      activeId = null;
+      activate(target);
+    }
+  }
+
+  /** A report from a site's content script: it loaded, and it's on this page. */
+  function handleReport(siteId, url) {
+    const view = views.get(siteId);
+    if (!view) return;
+    view.lastReport = Date.now();
+    view.url = url;
+    if (view.notice && view.frame) clearNotice(view);
+    if (isOwnPage(view.site, url)) {
+      lastUrls[siteId] = url;
+      saveLastUrl(siteId, url);
+    }
+  }
+
+  return { setSites, activate, handleReport };
+}

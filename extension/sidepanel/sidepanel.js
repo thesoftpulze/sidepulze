@@ -1,94 +1,58 @@
-import { BUILT_IN_SITES, siteForUrl } from '../shared/sites.js';
-import { loadState, saveActiveSite, saveLastUrl } from '../shared/state.js';
+// Starts the panel: loads the sites and what was open last, then wires the
+// tab bar, the frames and the settings view together.
 
-// Permissions a framed site may use. Clipboard is for copy buttons in
-// chat apps, microphone for voice input.
-const FRAME_ALLOW = 'clipboard-read; clipboard-write; microphone; fullscreen';
+import { loadSites, onSitesChanged } from '../shared/settings.js';
+import { loadState } from '../shared/state.js';
+import { createTabs } from './tabs.js';
+import { createSettingsView } from './settings-view.js';
 
-const tabBar = document.getElementById('tab-bar');
+const settingsButton = document.getElementById('settings-button');
+const settingsPanel = document.getElementById('settings');
 const frames = document.getElementById('frames');
 
-// One iframe per site, created the first time its tab is opened and then
-// kept alive. Switching tabs only hides and shows frames, so every site
-// keeps its page, scroll position and half-typed message.
-const loadedFrames = new Map();
-let activeId = null;
-let lastUrls = {};
+let sites = [];
 
-function faviconUrl(pageUrl) {
-  const url = new URL(chrome.runtime.getURL('/_favicon/'));
-  url.searchParams.set('pageUrl', pageUrl);
-  url.searchParams.set('size', '32');
-  return url.toString();
+function showSettings(open) {
+  settingsPanel.hidden = !open;
+  frames.hidden = open;
+  settingsButton.setAttribute('aria-pressed', String(open));
+  if (open) settingsView.render();
 }
 
-function renderTab(site) {
-  const button = document.createElement('button');
-  button.className = 'tab';
-  button.type = 'button';
-  button.role = 'tab';
-  button.title = site.name;
-  button.dataset.siteId = site.id;
-  button.setAttribute('aria-selected', 'false');
-
-  const icon = document.createElement('img');
-  icon.alt = site.name;
-  icon.src = site.icon ?? faviconUrl(site.url);
-  if (site.icon) {
-    // If the site's own icon file fails, fall back to Chrome's cached one.
-    icon.addEventListener('error', () => (icon.src = faviconUrl(site.url)), { once: true });
-  }
-  button.append(icon);
-
-  button.addEventListener('click', () => activate(site));
-  return button;
+// Asks the background worker to apply the frame rule and content script
+// for the current sites, so a newly added site loads correctly.
+function syncRules() {
+  return chrome.runtime.sendMessage({ type: 'sidepulze:sync' }).catch(() => {});
 }
 
-function frameFor(site) {
-  let frame = loadedFrames.get(site.id);
-  if (!frame) {
-    frame = document.createElement('iframe');
-    frame.src = lastUrls[site.id] ?? site.url;
-    frame.title = site.name;
-    frame.allow = FRAME_ALLOW;
-    frames.append(frame);
-    loadedFrames.set(site.id, frame);
-  }
-  return frame;
+const settingsView = createSettingsView({ getSites: () => sites });
+
+async function init() {
+  const [loadedSites, state] = await Promise.all([loadSites(), loadState()]);
+  sites = loadedSites;
+
+  const tabs = createTabs({
+    tabBar: document.getElementById('tab-bar'),
+    frames,
+    lastUrls: state.lastUrls,
+    onOpenSettings: showSettings,
+    beforeLoad: syncRules,
+  });
+
+  settingsButton.addEventListener('click', () => showSettings(settingsPanel.hidden));
+
+  chrome.runtime.onMessage.addListener((message) => {
+    if (message?.type === 'sidepulze:page') tabs.handleReport(message.siteId, message.url);
+  });
+
+  onSitesChanged(async (nextSites) => {
+    sites = nextSites;
+    await syncRules();
+    tabs.setSites(sites.filter((site) => site.enabled));
+    if (!settingsPanel.hidden) settingsView.render();
+  });
+
+  tabs.setSites(sites.filter((site) => site.enabled), state.activeSiteId);
 }
 
-function activate(site) {
-  if (activeId === site.id) return;
-  activeId = site.id;
-  saveActiveSite(site.id);
-
-  const current = frameFor(site);
-  for (const frame of loadedFrames.values()) {
-    frame.hidden = frame !== current;
-  }
-  for (const tab of tabBar.children) {
-    tab.setAttribute('aria-selected', String(tab.dataset.siteId === site.id));
-  }
-}
-
-// Each framed site reports the page it's on (see content/url-reporter.js),
-// so reopening the panel returns to the same chat. Only pages on the site's
-// own host are saved, so a sign-in page is never what reopens.
-chrome.runtime.onMessage.addListener((message) => {
-  if (message?.type !== 'sidepulze:page-url') return;
-  const site = siteForUrl(BUILT_IN_SITES, message.url);
-  if (!site) return;
-  lastUrls[site.id] = message.url;
-  saveLastUrl(site.id, message.url);
-});
-
-async function init(sites) {
-  const state = await loadState();
-  lastUrls = state.lastUrls;
-
-  tabBar.replaceChildren(...sites.map(renderTab));
-  const start = sites.find((site) => site.id === state.activeSiteId) ?? sites[0];
-  if (start) activate(start);
-}
-
-init(BUILT_IN_SITES);
+init();

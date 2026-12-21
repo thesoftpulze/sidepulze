@@ -7,36 +7,24 @@
   "permissions": [
     "sidePanel",
     "declarativeNetRequest",
+    "scripting",
     "storage",
     "favicon"
   ],
   "host_permissions": [
-    "https://chatgpt.com/*",
     "https://*.chatgpt.com/*",
     "https://*.openai.com/*",
-    "https://claude.ai/*",
     "https://*.claude.ai/*",
-    "https://chat.deepseek.com/*",
     "https://*.deepseek.com/*",
-    "https://gemini.google.com/*"
+    "https://*.gemini.google.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
   ],
   "background": {
     "service_worker": "background/service-worker.js",
     "type": "module"
   },
-  "content_scripts": [
-    {
-      "matches": [
-        "https://chatgpt.com/*",
-        "https://claude.ai/*",
-        "https://chat.deepseek.com/*",
-        "https://gemini.google.com/*"
-      ],
-      "js": ["content/url-reporter.js"],
-      "all_frames": true,
-      "run_at": "document_idle"
-    }
-  ],
   "side_panel": {
     "default_path": "sidepanel/sidepanel.html"
   },
@@ -45,6 +33,14 @@
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Open SidePulze"
     }
   },
   "icons": {

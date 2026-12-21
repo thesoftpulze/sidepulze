@@ -1,7 +1,9 @@
-// Runs inside each site loaded in the SidePulze panel and tells the panel
-// which page it's on, so the panel can reopen it next time.
+// Runs inside each site loaded in the SidePulze panel. It tells the panel
+// that the site loaded and which page it's on, so the panel can reopen the
+// same page next time and can tell a loaded site from a blocked one.
 //
-// It only reports when this page is a direct frame of the SidePulze panel.
+// The panel names each frame "sidepulze:<site id>". The script only reports
+// when this page is a direct frame of the SidePulze panel with that name.
 // In a normal browser tab, or nested deeper inside a site, it does nothing.
 (() => {
   const panelOrigin = new URL(chrome.runtime.getURL('/')).origin;
@@ -11,7 +13,8 @@
     window.parent === window.top &&
     ancestors?.length === 1 &&
     ancestors[0] === panelOrigin;
-  if (!inPanel) return;
+  const siteId = window.name.startsWith('sidepulze:') ? window.name.slice('sidepulze:'.length) : null;
+  if (!inPanel || !siteId) return;
 
   let lastReported = null;
 
@@ -19,7 +22,7 @@
     if (location.href === lastReported) return;
     lastReported = location.href;
     chrome.runtime
-      .sendMessage({ type: 'sidepulze:page-url', url: location.href })
+      .sendMessage({ type: 'sidepulze:page', siteId, url: location.href })
       .catch(() => {}); // The panel may already be closing.
   }
 
