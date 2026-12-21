@@ -4,6 +4,10 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 ## Unreleased
 
+### Added
+
+- Reload button in the tab bar: reloads the open site on the page it's on, without touching the others.
+
 ### Changed
 
 - The extensions page and the store now link to the SidePulze website.

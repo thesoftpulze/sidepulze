@@ -266,5 +266,11 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     }
   }
 
-  return { setSites, activate, handleReport };
+  /** Reloads the open site on the page it's on now. */
+  function reloadActive() {
+    const view = views.get(activeId);
+    if (view?.frame) reload(view);
+  }
+
+  return { setSites, activate, handleReport, reloadActive };
 }

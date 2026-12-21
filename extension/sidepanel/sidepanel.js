@@ -51,6 +51,10 @@ async function init() {
   });
 
   settingsButton.addEventListener('click', () => showSettings(settingsPanel.hidden));
+  document.getElementById('reload-button').addEventListener('click', () => {
+    showSettings(false);
+    tabs.reloadActive();
+  });
   document.getElementById('add-button').addEventListener('click', () => {
     showSettings(true);
     settingsPanel.scrollTop = 0;
