@@ -48,6 +48,18 @@ async function init() {
     reporterSeen: state.reporterSeen,
     onOpenSettings: showSettings,
     onTurnOff: (siteId) => saveSites(sites.map((site) => (site.id === siteId ? { ...site, enabled: false } : site))),
+    // Moves a tab past its neighbour among the sites that are turned on.
+    onMove: (siteId, offset) => {
+      const shown = sites.filter((site) => site.enabled);
+      const neighbour = shown[shown.findIndex((site) => site.id === siteId) + offset];
+      if (!neighbour) return;
+      const order = [...sites];
+      const from = order.findIndex((site) => site.id === siteId);
+      const [moved] = order.splice(from, 1);
+      const to = order.findIndex((site) => site.id === neighbour.id) + (offset > 0 ? 1 : 0);
+      order.splice(to, 0, moved);
+      saveSites(order);
+    },
     beforeLoad: syncRules,
   });
 

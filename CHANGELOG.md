@@ -6,7 +6,7 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 ### Added
 
-- Right-click a tab for a menu: Reload, Go to start page, Open in a new tab, Copy page address, and Turn off. With the keyboard, focus a tab and press the menu key or Shift+F10.
+- Right-click a tab for a menu: Reload, Go to start page, Open in a new tab, Copy URL, Copy domain, Move left or right, and Turn off. With the keyboard, focus a tab and press the menu key or Shift+F10.
 
 ### Changed
 

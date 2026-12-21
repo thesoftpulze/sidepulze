@@ -32,7 +32,7 @@ function isOwnPage(site, pageUrl) {
   return Boolean(base && host && (host === base || host.endsWith(`.${base}`)));
 }
 
-export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, onOpenSettings, onTurnOff, beforeLoad }) {
+export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, onOpenSettings, onTurnOff, onMove, beforeLoad }) {
   const views = new Map(); // site id -> { site, frame, notice, lastReport, timer, url }
   let sites = [];
   let activeId = null;
@@ -285,6 +285,8 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     onOpenSettings(false);
     activate(siteId);
     const current = () => view.url ?? lastUrls[siteId] ?? view.site.url;
+    const copy = (text) => navigator.clipboard.writeText(text).catch(() => {});
+    const index = sites.findIndex((site) => site.id === siteId);
     showMenu(
       x,
       y,
@@ -302,8 +304,12 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
         },
         'separator',
         { label: 'Open in a new tab', run: () => chrome.tabs.create({ url: current() }) },
-        { label: 'Copy page address', run: () => navigator.clipboard.writeText(current()).catch(() => {}) },
+        { label: 'Copy URL', run: () => copy(current()) },
+        { label: 'Copy domain', run: () => copy(hostOf(current()) ?? '') },
         'separator',
+        ...(index > 0 ? [{ label: 'Move left', run: () => onMove(siteId, -1) }] : []),
+        ...(index < sites.length - 1 ? [{ label: 'Move right', run: () => onMove(siteId, 1) }] : []),
+        ...(sites.length > 1 ? ['separator'] : []),
         { label: `Turn off ${view.site.name}`, run: () => onTurnOff(siteId) },
       ],
       button,
