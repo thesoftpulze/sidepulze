@@ -2,6 +2,12 @@
 
 What changed in each version of SidePulze. New changes go under **Unreleased**; the release action turns that heading into the version number and uses it as the release notes.
 
+## Unreleased
+
+### Changed
+
+- The extensions page and the store now link to the SidePulze website.
+
 ## 1.1.0 (2026-12-21)
 
 ### Added

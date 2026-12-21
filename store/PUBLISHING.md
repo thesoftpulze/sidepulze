@@ -33,5 +33,20 @@ Expect a slower, closer review than usual: SidePulze asks for access to any site
 
 ## After it's live
 
-- Put the store link on the website's Download button and in the README.
-- For later versions: run the Release action, then upload the new zip under **Package** in the dashboard and submit again.
+- Send Claude the store link, to put on the website's Download button and in the README.
+- For later versions, either upload each new zip under **Package** in the dashboard and submit it, or set up automatic store updates below.
+
+## Automatic store updates (optional)
+
+Once the first version is in the store, the Release action can send every new version to the store and submit it for review by itself. It needs five secrets in the repo, under **Settings → Secrets and variables → Actions**:
+
+| Secret | Where it comes from |
+|---|---|
+| `CWS_PUBLISHER_ID` | Developer dashboard → **Publisher → Settings** |
+| `CWS_EXTENSION_ID` | The item's **Package** tab (32 letters) |
+| `CWS_CLIENT_ID` and `CWS_CLIENT_SECRET` | A Google Cloud project with the **Chrome Web Store API** turned on: create an OAuth client of type **Web application** with `https://developers.google.com/oauthplayground` as a redirect address |
+| `CWS_REFRESH_TOKEN` | In the OAuth Playground (gear icon → use your own client ID and secret), authorize the scope `https://www.googleapis.com/auth/chromewebstore` and exchange the code for a refresh token |
+
+Google's own steps: https://developer.chrome.com/docs/webstore/using-api
+
+Without these secrets the Release action skips the store and only makes the GitHub release.

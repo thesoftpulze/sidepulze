@@ -94,6 +94,47 @@ jobs:
             --title "SidePulze v$VERSION" \
             "${notes[@]}"
 
+      # Sends the new zip to the Chrome Web Store and submits it for review.
+      # Skipped until the CWS_* secrets are set (see store/PUBLISHING.md).
+      # The store's API can't create the item, so the first version has to
+      # be uploaded by hand in the developer dashboard.
+      - name: Publish to the Chrome Web Store
+        env:
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+        run: |
+          if [ -z "$CWS_REFRESH_TOKEN" ] || [ -z "$CWS_EXTENSION_ID" ]; then
+            echo "Chrome Web Store secrets aren't set, so this release isn't sent to the store."
+            exit 0
+          fi
+          token=$(curl -sSf https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$CWS_CLIENT_ID" \
+            --data-urlencode "client_secret=$CWS_CLIENT_SECRET" \
+            --data-urlencode "refresh_token=$CWS_REFRESH_TOKEN" \
+            --data-urlencode "grant_type=refresh_token" | jq -r .access_token)
+          base="https://chromewebstore.googleapis.com"
+          item="publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID"
+
+          upload=$(curl -sS -X POST -H "Authorization: Bearer $token" \
+            --data-binary "@dist/sidepulze-v$VERSION.zip" "$base/upload/v2/$item:upload")
+          echo "$upload"
+          state=$(echo "$upload" | jq -r '.uploadState // empty')
+          for _ in 1 2 3 4 5 6 7 8 9 10; do
+            [ "$state" = "IN_PROGRESS" ] || break
+            sleep 10
+            state=$(curl -sS -H "Authorization: Bearer $token" "$base/v2/$item:fetchStatus" | jq -r '.lastAsyncUploadState // empty')
+          done
+          if [ "$state" != "SUCCEEDED" ]; then
+            echo "::error::The Chrome Web Store didn't accept the upload (state: ${state:-unknown})."
+            exit 1
+          fi
+
+          curl -sSf -X POST -H "Authorization: Bearer $token" -H "Content-Length: 0" "$base/v2/$item:publish"
+          echo "Submitted v$VERSION to the Chrome Web Store for review."
+
       # The release commit is pushed with the workflow's own token, which
       # doesn't start other workflows, so start the website update here to
       # publish the new changelog.
