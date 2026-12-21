@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: release
@@ -92,3 +93,9 @@ jobs:
           gh release create "v$VERSION" "dist/sidepulze-v$VERSION.zip" \
             --title "SidePulze v$VERSION" \
             "${notes[@]}"
+
+      # The release commit is pushed with the workflow's own token, which
+      # doesn't start other workflows, so start the website update here to
+      # publish the new changelog.
+      - name: Update the website
+        run: gh workflow run pages.yml --ref main
