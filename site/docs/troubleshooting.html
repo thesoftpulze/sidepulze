@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SidePulze docs: Troubleshooting</title>
+    <title>SidePulze Docs: Troubleshooting</title>
     <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/site.css?v=5" />
     <script src="../assets/docs.js?v=1" defer></script>
@@ -17,60 +17,60 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="./" aria-current="page">Docs</a>
-        <a href="../changelog.html">What's new</a>
+        <a href="../changelog.html">What's New</a>
         <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
       </nav>
     </header>
     <div class="docs">
       <nav class="docs-nav" aria-label="Docs">
         <ul>
-          <li><a href="index.html">Getting started</a></li>
-          <li><a href="sites.html">Adding your own sites</a></li>
-          <li><a href="settings.html">Settings and backup</a></li>
-          <li><a href="privacy.html">Permissions and privacy</a></li>
+          <li><a href="index.html">Getting Started</a></li>
+          <li><a href="sites.html">Adding Your Own Sites</a></li>
+          <li><a href="settings.html">Settings and Backup</a></li>
+          <li><a href="privacy.html">Permissions and Privacy</a></li>
           <li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-          <li><a href="contributing.html">Releasing and contributing</a></li>
+          <li><a href="contributing.html">Releasing and Contributing</a></li>
         </ul>
       </nav>
       <main id="main" class="prose">
 <h1>Troubleshooting</h1>
 <p class="lede">Most problems come from a site refusing to work inside another page, or from signing in inside the panel.</p>
 
-<h2>"This site didn't open in the panel"</h2>
+<h2>"This Site Didn't Open in the Panel"</h2>
 <p>The site loaded something the panel couldn't show, or refused to be shown inside another page. Try these in order:</p>
 <ol>
-  <li>Click <strong>Open in a new tab</strong> and check that you're signed in there.</li>
-  <li>Come back to the panel and click <strong>Try again</strong>.</li>
+  <li>Click <strong>Open in a New Tab</strong> and check that you're signed in there.</li>
+  <li>Come back to the panel and click <strong>Try Again</strong>.</li>
   <li>If it still doesn't open, the site blocks being shown inside other pages with its own code. Keep using it in a normal tab, and consider turning it off in settings.</li>
 </ol>
-<p>If you think the site did load, click <strong>Show the page anyway</strong> to see what's behind the message.</p>
+<p>If you think the site did load, click <strong>Show the Page Anyway</strong> to see what's behind the message.</p>
 
-<h2>A site shows its own error page, like Google's "403"</h2>
+<h2>A Site Shows Its Own Error Page, like Google's "403"</h2>
 <p>Some sites check, on their own servers, whether they're being shown inside another page and send an error page instead. Google Translate does this. SidePulze can't tell that page from a real one, so it shows it as it is. These sites only work in a normal tab, so turn them off or remove them in settings.</p>
 
-<h2>The panel asks me to sign in</h2>
+<h2>The Panel Asks Me to Sign In</h2>
 <p>Sign in to the site in a normal tab, then click the site's tab in the panel again. Signing in inside the panel often fails, because many sign-in pages, Google's included, refuse to work inside another page.</p>
 
-<h2>My password manager doesn't fill in the panel</h2>
+<h2>My Password Manager Doesn't Fill in the Panel</h2>
 <p>Chrome's password manager doesn't fill forms inside the side panel. Another reason to sign in in a normal tab.</p>
 
-<h2>A tab shows a letter instead of an icon</h2>
+<h2>A Tab Shows a Letter Instead of an Icon</h2>
 <p>SidePulze uses Chrome's own icon cache, which only has an icon for sites you've visited in a normal tab. Visit the site once and the icon appears the next time you open the panel.</p>
 
-<h2>"Allow SidePulze to show this site"</h2>
-<p>SidePulze doesn't have access to that site yet, usually because it came from an imported list or the access was removed in Chrome's extension settings. Click <strong>Allow access</strong> and choose <strong>Allow</strong>.</p>
+<h2>"Allow SidePulze to Show This Site"</h2>
+<p>SidePulze doesn't have access to that site yet, usually because it came from an imported list or the access was removed in Chrome's extension settings. Click <strong>Allow Access</strong> and choose <strong>Allow</strong>.</p>
 
-<h2>Sites reload every time I open the panel</h2>
+<h2>Sites Reload Every Time I Open the Panel</h2>
 <p>Chrome unloads the side panel whenever it closes, and extensions can't stop that. SidePulze reopens each site on the page you were on, but the page itself reloads. To keep sites fully loaded, use the <a href="index.html#keep-everything-loaded-with-the-pop-out-window">pop-out window</a> and minimize it instead of closing it.</p>
 
-<h2>The keyboard shortcut does nothing</h2>
-<p>Another extension may already use <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>. Open settings and click <strong>Change shortcut</strong> to pick a different one.</p>
+<h2>The Keyboard Shortcut Does Nothing</h2>
+<p>Another extension may already use <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>. Open settings and click <strong>Change Shortcut</strong> to pick a different one.</p>
 
-<h2>Something else</h2>
+<h2>Something Else</h2>
 <p>Open an issue on <a href="https://github.com/thesoftpulze/sidepulze/issues">GitHub</a> with the site, your browser and what you see. If a site shows a blank panel, right-click inside the panel, choose <strong>Inspect</strong>, and copy any red errors from the Console tab into the issue.</p>
         <nav class="page-nav" aria-label="Previous and next">
-          <a href="privacy.html">Permissions and privacy</a>
-          <a href="contributing.html">Releasing and contributing</a>
+          <a href="privacy.html">Permissions and Privacy</a>
+          <a href="contributing.html">Releasing and Contributing</a>
         </nav>
       </main>
     </div>
@@ -85,10 +85,10 @@
         </div>
         <nav class="footer-links" aria-label="Footer">
           <a href="../">Home</a>
-          <a href="../changelog.html">What's new</a>
+          <a href="../changelog.html">What's New</a>
           <a href="../brand.html">Brand</a>
           <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
-          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT license</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT License</a>
         </nav>
       </div>
     </footer>

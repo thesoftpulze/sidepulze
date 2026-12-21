@@ -149,7 +149,7 @@ export function createSettingsView({ getSites, getIcons, onAdded }) {
 
     const toggle = document.createElement('label');
     toggle.className = 'toggle';
-    toggle.title = site.enabled ? `Turn off ${site.name}` : `Turn on ${site.name}`;
+    toggle.title = site.enabled ? `Turn Off ${site.name}` : `Turn On ${site.name}`;
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
     checkbox.checked = site.enabled;
@@ -163,8 +163,8 @@ export function createSettingsView({ getSites, getIcons, onAdded }) {
     const actions = document.createElement('div');
     actions.className = 'site-actions';
     actions.append(
-      iconButton(`Move ${site.name} up`, ICONS.up, () => move(site.id, -1), { disabled: index === 0 }),
-      iconButton(`Move ${site.name} down`, ICONS.down, () => move(site.id, 1), { disabled: index === count - 1 }),
+      iconButton(`Move ${site.name} Up`, ICONS.up, () => move(site.id, -1), { disabled: index === 0 }),
+      iconButton(`Move ${site.name} Down`, ICONS.down, () => move(site.id, 1), { disabled: index === count - 1 }),
     );
     if (!site.builtIn) {
       actions.append(

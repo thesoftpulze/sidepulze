@@ -37,7 +37,7 @@
   for (const line of lines.slice(first < 0 ? 0 : first)) {
     if (line.startsWith('## ')) {
       closeList();
-      const title = line.slice(3).trim() === 'Unreleased' ? 'Coming in the next version' : line.slice(3);
+      const title = line.slice(3).trim() === 'Unreleased' ? 'Coming in the Next Version' : line.slice(3);
       html.push(`<h2>${inline(title)}</h2>`);
     } else if (line.startsWith('### ')) {
       closeList();

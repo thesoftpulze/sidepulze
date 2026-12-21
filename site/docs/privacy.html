@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SidePulze docs: Permissions and privacy</title>
+    <title>SidePulze Docs: Permissions and Privacy</title>
     <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/site.css?v=5" />
     <script src="../assets/docs.js?v=1" defer></script>
@@ -17,23 +17,23 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="./" aria-current="page">Docs</a>
-        <a href="../changelog.html">What's new</a>
+        <a href="../changelog.html">What's New</a>
         <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
       </nav>
     </header>
     <div class="docs">
       <nav class="docs-nav" aria-label="Docs">
         <ul>
-          <li><a href="index.html">Getting started</a></li>
-          <li><a href="sites.html">Adding your own sites</a></li>
-          <li><a href="settings.html">Settings and backup</a></li>
-          <li><a href="privacy.html" aria-current="page">Permissions and privacy</a></li>
+          <li><a href="index.html">Getting Started</a></li>
+          <li><a href="sites.html">Adding Your Own Sites</a></li>
+          <li><a href="settings.html">Settings and Backup</a></li>
+          <li><a href="privacy.html" aria-current="page">Permissions and Privacy</a></li>
           <li><a href="troubleshooting.html">Troubleshooting</a></li>
-          <li><a href="contributing.html">Releasing and contributing</a></li>
+          <li><a href="contributing.html">Releasing and Contributing</a></li>
         </ul>
       </nav>
       <main id="main" class="prose">
-<h1>Permissions and privacy</h1>
+<h1>Permissions and Privacy</h1>
 <p class="lede">SidePulze collects nothing. It has no server, no account and no analytics. Here is what each permission it asks for is used for.</p>
 
 <h2>Permissions</h2>
@@ -49,22 +49,22 @@
   </tbody>
 </table>
 
-<h2>How sites load in the panel</h2>
+<h2>How Sites Load in the Panel</h2>
 <p>Most sites send two instructions with their pages, <code>X-Frame-Options</code> and a <code>Content-Security-Policy</code>, that stop other pages from showing them. That protects you from pages that try to trick you into clicking inside a hidden copy of a site.</p>
 <p>SidePulze removes those two instructions only for pages that the SidePulze panel itself opens, and only on the sites in your list that are on. Any other page that tries to show the same sites is still blocked as usual.</p>
 
-<h2>The script inside each site</h2>
+<h2>The Script Inside Each Site</h2>
 <p>When a site loads in the panel, a short script tells the panel the address of the page you're on, so the panel can reopen it next time and can tell when a site failed to load. Along with the address it passes on the address of the site's icon, from the page's own icon tag. It does nothing else: it doesn't read the page's content, your messages or your login. In a normal browser tab it doesn't run at all.</p>
 <p>The script is <a href="https://github.com/thesoftpulze/sidepulze/blob/main/extension/content/url-reporter.js">about 30 lines long</a> if you'd like to check.</p>
 
-<h2>What stays where</h2>
+<h2>What Stays Where</h2>
 <ul>
   <li>Your site list and last pages stay in your browser's extension storage. Nothing is sent anywhere.</li>
   <li>The sites you open talk to their own servers, exactly as they do in a normal tab, under their own privacy policies.</li>
   <li>This website has no analytics and serves its own fonts, so visiting it doesn't contact anyone else either.</li>
 </ul>
         <nav class="page-nav" aria-label="Previous and next">
-          <a href="settings.html">Settings and backup</a>
+          <a href="settings.html">Settings and Backup</a>
           <a href="troubleshooting.html">Troubleshooting</a>
         </nav>
       </main>
@@ -80,10 +80,10 @@
         </div>
         <nav class="footer-links" aria-label="Footer">
           <a href="../">Home</a>
-          <a href="../changelog.html">What's new</a>
+          <a href="../changelog.html">What's New</a>
           <a href="../brand.html">Brand</a>
           <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
-          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT license</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT License</a>
         </nav>
       </div>
     </footer>

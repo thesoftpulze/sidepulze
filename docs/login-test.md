@@ -1,8 +1,8 @@
-# Login test (step 1)
+# Login Test (Step 1)
 
 Goal: find out whether ChatGPT, Claude, DeepSeek and Gemini work inside the side panel with your own login.
 
-## What was checked from the build side
+## What Was Checked from the Build Side
 
 | Site | Blocks framing? | Panel handles it? |
 |------|-----------------|-------------------|
@@ -17,7 +17,7 @@ What Chrome does with cookies here, from Chrome's [Storage and cookies](https://
 - With host permissions for a site, the framed site gets its normal, unpartitioned storage, and its requests count as same-site. So your normal login cookies should be used.
 - That is why the manifest lists host permissions for every built-in site's domains. A site you add later will need its own permission too.
 
-## Known risks
+## Known Risks
 
 1. **Signing in inside the panel.** Google refuses sign-in inside frames, and some sites' sign-in pages may do the same. Sign in in a normal tab first; the panel then reuses that login.
 2. **Sites that check whether they're framed.** A site can refuse to run when it sees it's inside a frame, using its own script. Header removal can't fix that.
@@ -26,7 +26,7 @@ What Chrome does with cookies here, from Chrome's [Storage and cookies](https://
 5. **Missing helper domains.** If a site loads part of itself from a domain the manifest doesn't list, that part may lose its cookies. The fix is adding that domain to the site's `domains` and the manifest.
 6. **Removing the site's CSP.** The rule drops the whole CSP header in panel frames, not just `frame-ancestors`, because Chrome can't edit one directive. This only applies inside the panel.
 
-## Checklist for your own Chrome
+## Checklist for Your Own Chrome
 
 Load the extension (see the README), then for each site:
 

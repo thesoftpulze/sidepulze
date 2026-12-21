@@ -6,11 +6,12 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 ### Added
 
-- Right-click a tab for a menu: Reload, Go to start page, Open in a new tab, Copy URL, Copy domain, Move left or right, and Turn off. With the keyboard, focus a tab and press the menu key or Shift+F10.
+- Right-click a tab for a menu: Reload, Go to Start Page, Open in a New Tab, Copy URL, Copy Domain, Move Left or Right, and Turn Off. With the keyboard, focus a tab and press the menu key or Shift+F10.
 
 ### Changed
 
 - The extensions page and the store now link to the SidePulze website.
+- Titles, headings, buttons and menu items use Title Case, such as "Open in a New Tab".
 
 ## 1.1.0 (2026-12-21)
 

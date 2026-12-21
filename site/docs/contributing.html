@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SidePulze docs: Releasing and contributing</title>
+    <title>SidePulze Docs: Releasing and Contributing</title>
     <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../assets/site.css?v=5" />
     <script src="../assets/docs.js?v=1" defer></script>
@@ -17,32 +17,32 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="./" aria-current="page">Docs</a>
-        <a href="../changelog.html">What's new</a>
+        <a href="../changelog.html">What's New</a>
         <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
       </nav>
     </header>
     <div class="docs">
       <nav class="docs-nav" aria-label="Docs">
         <ul>
-          <li><a href="index.html">Getting started</a></li>
-          <li><a href="sites.html">Adding your own sites</a></li>
-          <li><a href="settings.html">Settings and backup</a></li>
-          <li><a href="privacy.html">Permissions and privacy</a></li>
+          <li><a href="index.html">Getting Started</a></li>
+          <li><a href="sites.html">Adding Your Own Sites</a></li>
+          <li><a href="settings.html">Settings and Backup</a></li>
+          <li><a href="privacy.html">Permissions and Privacy</a></li>
           <li><a href="troubleshooting.html">Troubleshooting</a></li>
-          <li><a href="contributing.html" aria-current="page">Releasing and contributing</a></li>
+          <li><a href="contributing.html" aria-current="page">Releasing and Contributing</a></li>
         </ul>
       </nav>
       <main id="main" class="prose">
-<h1>Releasing and contributing</h1>
+<h1>Releasing and Contributing</h1>
 <p class="lede">SidePulze is plain JavaScript with no build step and no dependencies. The <code>extension</code> folder is exactly what Chrome loads.</p>
 
-<h2>Run it from source</h2>
+<h2>Run It from Source</h2>
 <pre><code>git clone https://github.com/thesoftpulze/sidepulze
 cd sidepulze
 node scripts/check.mjs</code></pre>
 <p>Then load the <code>extension</code> folder with <strong>Load unpacked</strong> in <code>chrome://extensions</code>. After a change, click the reload button on the SidePulze card.</p>
 
-<h2>How the code is laid out</h2>
+<h2>How the Code Is Laid Out</h2>
 <table>
   <thead><tr><th>Folder</th><th>What's in it</th></tr></thead>
   <tbody>
@@ -55,10 +55,10 @@ node scripts/check.mjs</code></pre>
   </tbody>
 </table>
 
-<h2>Add a built-in site</h2>
+<h2>Add a Built-In Site</h2>
 <p>Add an entry to <code>extension/shared/sites.js</code> with its address and every domain it needs, including domains it redirects through. Built-ins that are on by default also need their domains in <code>host_permissions</code> in <code>manifest.json</code>; <code>node scripts/check.mjs</code> checks that. Test the site in the panel before turning it on by default.</p>
 
-<h2>Release a new version</h2>
+<h2>Release a New Version</h2>
 <ol>
   <li>Add what changed under <strong>Unreleased</strong> in <code>CHANGELOG.md</code>.</li>
   <li>On GitHub, open <strong>Actions</strong> and choose <strong>Release</strong>.</li>
@@ -66,7 +66,7 @@ node scripts/check.mjs</code></pre>
 </ol>
 <p>The workflow checks the extension, sets the version in <code>manifest.json</code>, turns <strong>Unreleased</strong> into the version and date, commits and tags it, and publishes a GitHub release with the zip attached and the changelog entry as its notes. The <a href="../changelog.html">What's new</a> page updates by itself.</p>
 
-<h2>The website</h2>
+<h2>The Website</h2>
 <p>This site is in the <code>site</code> folder. Every push to <code>main</code> that changes <code>site</code> or <code>brand</code> publishes it to GitHub Pages.</p>
 
 <h2>Contributing</h2>
@@ -88,10 +88,10 @@ node scripts/check.mjs</code></pre>
         </div>
         <nav class="footer-links" aria-label="Footer">
           <a href="../">Home</a>
-          <a href="../changelog.html">What's new</a>
+          <a href="../changelog.html">What's New</a>
           <a href="../brand.html">Brand</a>
           <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
-          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT license</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT License</a>
         </nav>
       </div>
     </footer>

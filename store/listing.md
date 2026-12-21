@@ -1,8 +1,8 @@
-# Chrome Web Store listing
+# Chrome Web Store Listing
 
 Text and answers to paste into the Chrome Web Store developer dashboard when submitting SidePulze.
 
-## Store listing
+## Store Listing
 
 **Name:** SidePulze
 
@@ -20,7 +20,7 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 >
 > Every tab is the real site, signed in with your own account. No extra accounts and no stripped-down versions: you get each site's own features and your own data.
 >
-> What you get
+> What You Get
 > • A tab for each site. Switching tabs never reloads anything, so you keep your place and your half-typed message.
 > • Add any website and drag tabs into your order.
 > • AI chats ready to go: ChatGPT, Claude, DeepSeek and Gemini built in, with Grok and Le Chat one switch away.
@@ -28,11 +28,11 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 > • Export your site list and import it on another browser.
 > • Open the panel with Alt+Shift+S, or a shortcut you choose.
 >
-> How to start
+> How to Start
 > 1. Sign in to your sites in a normal tab, as you always do.
 > 2. Click the SidePulze icon. Your sites are waiting in the tab bar, signed in.
 >
-> Private by design
+> Private by Design
 > SidePulze has no server, no account and no analytics. Your site list stays in your browser. The code is open source under the MIT license: https://github.com/thesoftpulze/sidepulze
 >
 > Made by The SoftPulze.
@@ -41,7 +41,7 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 
 **Support:** https://github.com/thesoftpulze/sidepulze/issues
 
-## Privacy practices
+## Privacy Practices
 
 **Single purpose:**
 

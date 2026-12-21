@@ -104,14 +104,14 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
 
   function showBlocked(view) {
     showNotice(view, {
-      title: `${view.site.name} didn't open in the panel`,
+      title: `${view.site.name} Didn't Open in the Panel`,
       text:
         'Some sites refuse to be shown inside other pages, and sign-in pages often do too. ' +
         'Open it in a new tab, sign in there if you need to, then try again here.',
       actions: [
-        { label: 'Open in a new tab', primary: true, run: () => openInNewTab(view) },
-        { label: 'Try again', run: () => reload(view) },
-        { label: 'Show the page anyway', run: () => clearNotice(view) },
+        { label: 'Open in a New Tab', primary: true, run: () => openInNewTab(view) },
+        { label: 'Try Again', run: () => reload(view) },
+        { label: 'Show the Page Anyway', run: () => clearNotice(view) },
       ],
     });
   }
@@ -119,11 +119,11 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
   function showNeedsAccess(view) {
     const host = hostOf(view.site.url);
     showNotice(view, {
-      title: `Allow SidePulze to show ${view.site.name}`,
+      title: `Allow SidePulze to Show ${view.site.name}`,
       text: `SidePulze needs access to ${host} to load it here with your own login.`,
       actions: [
         {
-          label: 'Allow access',
+          label: 'Allow Access',
           primary: true,
           run: async () => {
             if (await requestAccess([view.site])) {
@@ -194,13 +194,13 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     const empty = document.createElement('div');
     empty.className = 'notice empty';
     const heading = document.createElement('h2');
-    heading.textContent = 'No sites are turned on';
+    heading.textContent = 'No Sites Are Turned On';
     const text = document.createElement('p');
     text.textContent = 'Turn on a site or add your own in settings.';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'button primary';
-    button.textContent = 'Open settings';
+    button.textContent = 'Open Settings';
     button.addEventListener('click', () => onOpenSettings(true));
     empty.append(heading, text, button);
     frames.append(empty);
@@ -293,7 +293,7 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
       [
         { label: 'Reload', run: () => reload(view) },
         {
-          label: 'Go to start page',
+          label: 'Go to Start Page',
           run: () => {
             delete lastUrls[siteId];
             clearLastUrl(siteId);
@@ -303,14 +303,14 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
           },
         },
         'separator',
-        { label: 'Open in a new tab', run: () => chrome.tabs.create({ url: current() }) },
+        { label: 'Open in a New Tab', run: () => chrome.tabs.create({ url: current() }) },
         { label: 'Copy URL', run: () => copy(current()) },
-        { label: 'Copy domain', run: () => copy(hostOf(current()) ?? '') },
+        { label: 'Copy Domain', run: () => copy(hostOf(current()) ?? '') },
         'separator',
-        ...(index > 0 ? [{ label: 'Move left', run: () => onMove(siteId, -1) }] : []),
-        ...(index < sites.length - 1 ? [{ label: 'Move right', run: () => onMove(siteId, 1) }] : []),
+        ...(index > 0 ? [{ label: 'Move Left', run: () => onMove(siteId, -1) }] : []),
+        ...(index < sites.length - 1 ? [{ label: 'Move Right', run: () => onMove(siteId, 1) }] : []),
         ...(sites.length > 1 ? ['separator'] : []),
-        { label: `Turn off ${view.site.name}`, run: () => onTurnOff(siteId) },
+        { label: `Turn Off ${view.site.name}`, run: () => onTurnOff(siteId) },
       ],
       button,
     );

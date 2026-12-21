@@ -1,4 +1,4 @@
-# v1 test checklist
+# V1 Test Checklist
 
 Run this in **Chrome**, **Edge** and **Brave** before releasing v1. Use a fresh profile in each browser if you can, so you see what a new user sees. Mark each line pass or fail and note anything odd.
 
@@ -8,7 +8,7 @@ Run this in **Chrome**, **Edge** and **Brave** before releasing v1. Use a fresh 
 - [ ] The toolbar icon shows the SidePulze logo. Clicking it opens the side panel.
 - [ ] Alt+Shift+S opens the panel (or the browser picked another shortcut, which settings shows).
 
-## Built-in sites
+## Built-in Sites
 
 For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal tab:
 
@@ -16,12 +16,12 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] The site loads signed in. Sending a message gets a reply.
 - [ ] Switching to another tab and back keeps the conversation without reloading.
 
-## Remembered state
+## Remembered State
 
 - [ ] Open a specific chat in two sites, close the panel, reopen it: same tab, same chats.
 - [ ] Restart the browser and open the panel: same again.
 
-## Pop-out window
+## Pop-out Window
 
 - [ ] The pop-out button opens SidePulze in its own window at the right of the screen and closes the side panel.
 - [ ] Type a message in a site, minimize the window, restore it: the message is still there and nothing reloaded.
@@ -39,13 +39,13 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] Export sites, change something, import the file: the list comes back as exported.
 - [ ] Turn every site off: the panel shows "No sites are turned on" with an Open settings button.
 
-## Sites that don't load
+## Sites That Don't Load
 
 - [ ] Add a site that refuses to be framed with its own code (try `web.whatsapp.com`). After a few seconds the panel says it didn't open, with Open in a new tab and Try again.
 - [ ] Open in a new tab opens the site in a normal tab.
 - [ ] Remove the site's access in the extension's details page, then open its tab: the panel shows Allow access, and allowing it loads the site.
 
-## Dark mode
+## Dark Mode
 
 - [ ] With the system in dark mode, the tab bar and settings are dark and readable.
 

@@ -2,7 +2,7 @@
 
 Everything Claude can prepare is in this folder. The steps below are the ones that need you, in order.
 
-## 1. Set up your developer account (once)
+## 1. Set Up Your Developer Account (Once)
 
 1. Turn on 2-Step Verification on the Google account you'll publish with. The Chrome Web Store requires it.
 2. Open the developer dashboard: https://chrome.google.com/webstore/devconsole
@@ -14,7 +14,7 @@ Everything Claude can prepare is in this folder. The steps below are the ones th
 1. Download `sidepulze-v1.1.0.zip` from https://github.com/thesoftpulze/sidepulze/releases/tag/v1.1.0 (don't unzip it).
 2. In the dashboard, click **New item** and upload that zip.
 
-## 3. Fill in the tabs
+## 3. Fill in the Tabs
 
 Copy each answer from [listing.md](listing.md).
 
@@ -25,18 +25,18 @@ Copy each answer from [listing.md](listing.md).
 | Privacy | Single purpose, one justification per permission, host permission justification, "No" to remote code, no data collected, the three certifications, and the privacy policy URL. |
 | Distribution | Free, public, all regions. |
 
-## 4. Submit for review
+## 4. Submit for Review
 
 Click **Submit for review**. Google emails the developer address with the result.
 
 Expect a slower, closer review than usual: SidePulze asks for access to any site you add and changes two response headers so sites load in the panel. The permission justifications in listing.md explain both.
 
-## After it's live
+## After It's Live
 
 - Send Claude the store link, to put on the website's Download button and in the README.
 - For later versions, either upload each new zip under **Package** in the dashboard and submit it, or set up automatic store updates below.
 
-## Automatic store updates (optional)
+## Automatic Store Updates (Optional)
 
 Once the first version is in the store, the Release action can send every new version to the store and submit it for review by itself. It needs five secrets in the repo, under **Settings → Secrets and variables → Actions**:
 
