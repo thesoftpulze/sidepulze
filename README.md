@@ -5,21 +5,21 @@
 <h1 align="center">SidePulze</h1>
 
 <p align="center">
-  Your AI chats and tools, open beside every page.<br />
+  Any site you need, open beside every page.<br />
   <a href="https://thesoftpulze.github.io/sidepulze/">Website</a> ·
   <a href="https://thesoftpulze.github.io/sidepulze/docs/">Docs</a> ·
   <a href="https://github.com/thesoftpulze/sidepulze/releases/latest">Download</a>
 </p>
 
-SidePulze puts ChatGPT, Claude, Gemini and any site you add into Chrome's side panel, one tab each. Every tab is the real site, signed in with your own account, so you get its own features and your own history. Switching tabs never reloads anything, and reopening the panel brings you back to the same tab and conversation.
+SidePulze keeps the sites you use all day in Chrome's side panel, one tab each: notes, mail, docs, translation, chat, your own dashboards. Every tab is the real site, signed in with your own account, so you get all its features and your own data. Switching tabs never reloads anything, and reopening the panel brings you back to the same tab and page.
 
 Free and open source under the MIT license, by The SoftPulze.
 
 ## Features
 
 - A tab for each site, kept loaded while the panel is open
-- ChatGPT, Claude, DeepSeek and Gemini built in; Perplexity, Copilot, Grok, Le Chat and Google Translate one switch away
 - Add any `https://` site, edit it, remove it, and drag tabs into your order
+- AI chats ready to go: ChatGPT, Claude, DeepSeek and Gemini built in; Perplexity, Copilot, Grok, Le Chat and Google Translate one switch away
 - Remembers your last tab and the page each site was on
 - Export and import your site list
 - Opens with <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>, or a shortcut you pick

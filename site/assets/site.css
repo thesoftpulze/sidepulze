@@ -430,29 +430,43 @@ pre code {
   animation: indicator-move 500ms ease 1300ms both;
 }
 
-.mock-chat {
+.mock-notes {
   flex: 1;
+  padding: 1rem 1rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.mock-heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.mock-item {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 0.6rem;
-  padding: 1rem 0.8rem;
-  font-size: 0.85rem;
+  margin: 0 0 0.6rem;
 }
 
-.mock-bubble {
-  max-width: 85%;
-  padding: 0.55rem 0.75rem;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  line-height: 1.4;
+.mock-item::before {
+  content: '';
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid var(--slate);
 }
 
-.mock-bubble.me {
-  align-self: flex-end;
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
+.mock-item.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.mock-item.done::before {
+  border-color: var(--pulse);
+  background: var(--pulse);
 }
 
 .mock-input {

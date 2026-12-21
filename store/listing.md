@@ -8,7 +8,7 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 
 **Summary** (132 characters max):
 
-> Keep ChatGPT, Claude, Gemini and any site you add open in the side panel, signed in with your own accounts. Free and open source.
+> Keep any website open in the side panel, one tab each, signed in with your own accounts. Notes, mail, docs, chat. Free and open.
 
 **Category:** Productivity → Tools
 
@@ -16,15 +16,15 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 
 **Description:**
 
-> SidePulze puts the sites you use all day into Chrome's side panel, one tab each, right beside the page you're working on.
+> SidePulze puts the sites you use all day into Chrome's side panel, one tab each, right beside the page you're working on: notes, mail, docs, translation, chat, your team's tools.
 >
-> Every tab is the real site, signed in with your own account. No API keys, no extra accounts, no copies: you get each site's own features and your own history.
+> Every tab is the real site, signed in with your own account. No extra accounts and no stripped-down versions: you get each site's own features and your own data.
 >
 > What you get
 > • A tab for each site. Switching tabs never reloads anything, so you keep your place and your half-typed message.
-> • ChatGPT, Claude, DeepSeek and Gemini built in, with Perplexity, Microsoft Copilot, Grok, Le Chat and Google Translate one switch away.
-> • Add any website: notes, translation, docs, your own dashboard. Drag tabs into your order.
-> • Close the panel and come back later to the same tab and the same conversation.
+> • Add any website and drag tabs into your order.
+> • AI chats ready to go: ChatGPT, Claude, DeepSeek and Gemini built in, with Perplexity, Microsoft Copilot, Grok, Le Chat and Google Translate one switch away.
+> • Close the panel and come back later to the same tab and the same page.
 > • Export your site list and import it on another browser.
 > • Open the panel with Alt+Shift+S, or a shortcut you choose.
 >
@@ -74,7 +74,7 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 
 Screenshots to take, each at 1280×800 with the panel open beside a real page:
 
-1. ChatGPT open in the panel beside a page you're working on.
-2. The tab bar with several sites, mid-switch to Claude.
+1. A notes or mail site open in the panel beside a page you're working on.
+2. The tab bar with a mix of sites (notes, mail, translation, an AI chat).
 3. Settings with the site list and the add form.
-4. A custom site (such as a notes app) in its own tab.
+4. An AI chat in the panel, mid-conversation.
