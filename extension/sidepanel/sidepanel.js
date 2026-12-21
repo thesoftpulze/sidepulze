@@ -1,4 +1,5 @@
-import { BUILT_IN_SITES } from '../shared/sites.js';
+import { BUILT_IN_SITES, siteForUrl } from '../shared/sites.js';
+import { loadState, saveActiveSite, saveLastUrl } from '../shared/state.js';
 
 // Permissions a framed site may use. Clipboard is for copy buttons in
 // chat apps, microphone for voice input.
@@ -12,6 +13,7 @@ const frames = document.getElementById('frames');
 // keeps its page, scroll position and half-typed message.
 const loadedFrames = new Map();
 let activeId = null;
+let lastUrls = {};
 
 function faviconUrl(pageUrl) {
   const url = new URL(chrome.runtime.getURL('/_favicon/'));
@@ -30,8 +32,12 @@ function renderTab(site) {
   button.setAttribute('aria-selected', 'false');
 
   const icon = document.createElement('img');
-  icon.src = faviconUrl(site.url);
   icon.alt = site.name;
+  icon.src = site.icon ?? faviconUrl(site.url);
+  if (site.icon) {
+    // If the site's own icon file fails, fall back to Chrome's cached one.
+    icon.addEventListener('error', () => (icon.src = faviconUrl(site.url)), { once: true });
+  }
   button.append(icon);
 
   button.addEventListener('click', () => activate(site));
@@ -42,7 +48,7 @@ function frameFor(site) {
   let frame = loadedFrames.get(site.id);
   if (!frame) {
     frame = document.createElement('iframe');
-    frame.src = site.url;
+    frame.src = lastUrls[site.id] ?? site.url;
     frame.title = site.name;
     frame.allow = FRAME_ALLOW;
     frames.append(frame);
@@ -54,6 +60,7 @@ function frameFor(site) {
 function activate(site) {
   if (activeId === site.id) return;
   activeId = site.id;
+  saveActiveSite(site.id);
 
   const current = frameFor(site);
   for (const frame of loadedFrames.values()) {
@@ -64,9 +71,24 @@ function activate(site) {
   }
 }
 
-function init(sites) {
+// Each framed site reports the page it's on (see content/url-reporter.js),
+// so reopening the panel returns to the same chat. Only pages on the site's
+// own host are saved, so a sign-in page is never what reopens.
+chrome.runtime.onMessage.addListener((message) => {
+  if (message?.type !== 'sidepulze:page-url') return;
+  const site = siteForUrl(BUILT_IN_SITES, message.url);
+  if (!site) return;
+  lastUrls[site.id] = message.url;
+  saveLastUrl(site.id, message.url);
+});
+
+async function init(sites) {
+  const state = await loadState();
+  lastUrls = state.lastUrls;
+
   tabBar.replaceChildren(...sites.map(renderTab));
-  if (sites.length) activate(sites[0]);
+  const start = sites.find((site) => site.id === state.activeSiteId) ?? sites[0];
+  if (start) activate(start);
 }
 
 init(BUILT_IN_SITES);
