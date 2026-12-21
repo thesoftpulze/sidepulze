@@ -1,7 +1,7 @@
 // Starts the panel: loads the sites and what was open last, then wires the
 // tab bar, the frames and the settings view together.
 
-import { loadSites, onSitesChanged } from '../shared/settings.js';
+import { loadSites, onSitesChanged, saveSites } from '../shared/settings.js';
 import { loadState } from '../shared/state.js';
 import { createTabs } from './tabs.js';
 import { createSettingsView } from './settings-view.js';
@@ -47,14 +47,11 @@ async function init() {
     siteIcons: state.siteIcons,
     reporterSeen: state.reporterSeen,
     onOpenSettings: showSettings,
+    onTurnOff: (siteId) => saveSites(sites.map((site) => (site.id === siteId ? { ...site, enabled: false } : site))),
     beforeLoad: syncRules,
   });
 
   settingsButton.addEventListener('click', () => showSettings(settingsPanel.hidden));
-  document.getElementById('reload-button').addEventListener('click', () => {
-    showSettings(false);
-    tabs.reloadActive();
-  });
   document.getElementById('add-button').addEventListener('click', () => {
     showSettings(true);
     settingsPanel.scrollTop = 0;

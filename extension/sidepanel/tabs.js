@@ -15,6 +15,7 @@ import { hostOf } from '../shared/sites.js';
 import { hasAccess, requestAccess } from '../shared/permissions.js';
 import { clearLastUrl, saveActiveSite, saveLastUrl, saveReporterSeen, saveSiteIcon } from '../shared/state.js';
 import { siteIcon } from './site-icon.js';
+import { showMenu } from './context-menu.js';
 
 // Permissions a framed site may use. Clipboard is for copy buttons in
 // chat apps, microphone for voice input.
@@ -31,7 +32,7 @@ function isOwnPage(site, pageUrl) {
   return Boolean(base && host && (host === base || host.endsWith(`.${base}`)));
 }
 
-export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, onOpenSettings, beforeLoad }) {
+export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, onOpenSettings, onTurnOff, beforeLoad }) {
   const views = new Map(); // site id -> { site, frame, notice, lastReport, timer, url }
   let sites = [];
   let activeId = null;
@@ -50,6 +51,17 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     button.addEventListener('click', () => {
       onOpenSettings(false);
       activate(site.id);
+    });
+    button.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
+      openTabMenu(site.id, event.clientX, event.clientY, button);
+    });
+    button.addEventListener('keydown', (event) => {
+      if (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) {
+        event.preventDefault();
+        const box = button.getBoundingClientRect();
+        openTabMenu(site.id, box.left, box.bottom + 4, button);
+      }
     });
     return button;
   }
@@ -266,11 +278,37 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     }
   }
 
-  /** Reloads the open site on the page it's on now. */
-  function reloadActive() {
-    const view = views.get(activeId);
-    if (view?.frame) reload(view);
+  /** The right-click menu for one tab. Opening it also switches to that tab. */
+  function openTabMenu(siteId, x, y, button) {
+    const view = views.get(siteId);
+    if (!view) return;
+    onOpenSettings(false);
+    activate(siteId);
+    const current = () => view.url ?? lastUrls[siteId] ?? view.site.url;
+    showMenu(
+      x,
+      y,
+      [
+        { label: 'Reload', run: () => reload(view) },
+        {
+          label: 'Go to start page',
+          run: () => {
+            delete lastUrls[siteId];
+            clearLastUrl(siteId);
+            view.url = null;
+            clearNotice(view);
+            loadFrame(view, view.site.url);
+          },
+        },
+        'separator',
+        { label: 'Open in a new tab', run: () => chrome.tabs.create({ url: current() }) },
+        { label: 'Copy page address', run: () => navigator.clipboard.writeText(current()).catch(() => {}) },
+        'separator',
+        { label: `Turn off ${view.site.name}`, run: () => onTurnOff(siteId) },
+      ],
+      button,
+    );
   }
 
-  return { setSites, activate, handleReport, reloadActive };
+  return { setSites, activate, handleReport };
 }

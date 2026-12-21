@@ -6,7 +6,7 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 ### Added
 
-- Reload button in the tab bar: reloads the open site on the page it's on, without touching the others.
+- Right-click a tab for a menu: Reload, Go to start page, Open in a new tab, Copy page address, and Turn off. With the keyboard, focus a tab and press the menu key or Shift+F10.
 
 ### Changed
 
