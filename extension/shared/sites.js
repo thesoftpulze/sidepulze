@@ -11,6 +11,8 @@
 //
 // `enabled` is the default for a fresh install. The first four were tested
 // in Chrome on 2026-12-21; the rest are off until someone turns them on.
+// Google Translate was removed: Google answers 403 to any request that
+// comes from inside a frame, so it can't work in the panel.
 
 export const BUILT_IN_SITES = [
   {
@@ -68,13 +70,6 @@ export const BUILT_IN_SITES = [
     name: 'Le Chat',
     url: 'https://chat.mistral.ai/chat',
     domains: ['chat.mistral.ai'],
-    enabled: false,
-  },
-  {
-    id: 'translate',
-    name: 'Google Translate',
-    url: 'https://translate.google.com/',
-    domains: ['translate.google.com'],
     enabled: false,
   },
 ];

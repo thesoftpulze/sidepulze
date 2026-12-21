@@ -8,6 +8,10 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 - Pop-out window: the new button next to settings opens SidePulze in its own window. Minimize it to hide SidePulze and every site stays exactly as you left it, half-typed messages included.
 
+### Removed
+
+- Google Translate from the built-in sites. Google refuses to show it inside another page and answers with a 403 error, so it can't work in the panel. If you had turned it on, its tab goes away.
+
 ## 1.0.0 (2026-12-21)
 
 ### Added
