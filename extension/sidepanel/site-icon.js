@@ -1,6 +1,7 @@
-// A site's icon for the tab bar and settings list. Tries the site's own
-// icon file (if it names one), then Chrome's favicon cache, then shows the
-// first letter of the site's name.
+// A site's icon for the tab bar and settings list. Tries the icon file the
+// built-in list names, then the icon found on the site's own page the last
+// time it loaded in the panel, then Chrome's favicon cache (which only has
+// sites you've visited), then shows the first letter of the site's name.
 
 function faviconUrl(pageUrl) {
   const url = new URL(chrome.runtime.getURL('/_favicon/'));
@@ -9,8 +10,8 @@ function faviconUrl(pageUrl) {
   return url.toString();
 }
 
-export function siteIcon(site, className) {
-  const sources = [site.icon, faviconUrl(site.url)].filter(Boolean);
+export function siteIcon(site, className, foundIcon) {
+  const sources = [site.icon, foundIcon, faviconUrl(site.url)].filter(Boolean);
   const img = document.createElement('img');
   img.className = className;
   img.alt = '';

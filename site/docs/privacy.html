@@ -45,7 +45,7 @@
     <tr><td>Declarative net request</td><td>To let your sites load inside the panel. See below.</td></tr>
     <tr><td>Scripting</td><td>To run a small script inside each site in the panel that tells SidePulze which page you're on. See below.</td></tr>
     <tr><td>Storage</td><td>To keep your site list, order, last tab and last pages in your browser.</td></tr>
-    <tr><td>Favicon</td><td>To show each site's icon from Chrome's own icon cache. The one exception is ChatGPT, whose icon is loaded from chatgpt.com itself.</td></tr>
+    <tr><td>Favicon</td><td>To show each site's icon from Chrome's own icon cache. Sites Chrome has no icon for yet show the icon named on their own page, loaded from the site itself.</td></tr>
   </tbody>
 </table>
 
@@ -54,7 +54,7 @@
 <p>SidePulze removes those two instructions only for pages that the SidePulze panel itself opens, and only on the sites in your list that are on. Any other page that tries to show the same sites is still blocked as usual.</p>
 
 <h2>The script inside each site</h2>
-<p>When a site loads in the panel, a short script tells the panel the address of the page you're on, so the panel can reopen it next time and can tell when a site failed to load. It does nothing else: it doesn't read the page, your messages or your login. In a normal browser tab it doesn't run at all.</p>
+<p>When a site loads in the panel, a short script tells the panel the address of the page you're on, so the panel can reopen it next time and can tell when a site failed to load. Along with the address it passes on the address of the site's icon, from the page's own icon tag. It does nothing else: it doesn't read the page's content, your messages or your login. In a normal browser tab it doesn't run at all.</p>
 <p>The script is <a href="https://github.com/thesoftpulze/sidepulze/blob/main/extension/content/url-reporter.js">about 30 lines long</a> if you'd like to check.</p>
 
 <h2>What stays where</h2>

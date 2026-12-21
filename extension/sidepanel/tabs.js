@@ -13,7 +13,7 @@
 
 import { hostOf } from '../shared/sites.js';
 import { hasAccess, requestAccess } from '../shared/permissions.js';
-import { clearLastUrl, saveActiveSite, saveLastUrl, saveReporterSeen } from '../shared/state.js';
+import { clearLastUrl, saveActiveSite, saveLastUrl, saveReporterSeen, saveSiteIcon } from '../shared/state.js';
 import { siteIcon } from './site-icon.js';
 
 // Permissions a framed site may use. Clipboard is for copy buttons in
@@ -22,7 +22,7 @@ const FRAME_ALLOW = 'clipboard-read; clipboard-write; microphone; fullscreen';
 
 // How long after a frame's load event the site has to report in before
 // the panel says it didn't open.
-const LOAD_GRACE_MS = 4000;
+const LOAD_GRACE_MS = 6000;
 
 /** Whether a page belongs to the site itself, not a sign-in page elsewhere. */
 function isOwnPage(site, pageUrl) {
@@ -31,7 +31,7 @@ function isOwnPage(site, pageUrl) {
   return Boolean(base && host && (host === base || host.endsWith(`.${base}`)));
 }
 
-export function createTabs({ tabBar, frames, lastUrls, reporterSeen, onOpenSettings, beforeLoad }) {
+export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, onOpenSettings, beforeLoad }) {
   const views = new Map(); // site id -> { site, frame, notice, lastReport, timer, url }
   let sites = [];
   let activeId = null;
@@ -46,7 +46,7 @@ export function createTabs({ tabBar, frames, lastUrls, reporterSeen, onOpenSetti
     button.setAttribute('aria-selected', String(site.id === activeId));
 
     button.setAttribute('aria-label', site.name);
-    button.append(siteIcon(site, 'tab-icon'));
+    button.append(siteIcon(site, 'tab-icon', siteIcons[site.id]));
     button.addEventListener('click', () => {
       onOpenSettings(false);
       activate(site.id);
@@ -99,6 +99,7 @@ export function createTabs({ tabBar, frames, lastUrls, reporterSeen, onOpenSetti
       actions: [
         { label: 'Open in a new tab', primary: true, run: () => openInNewTab(view) },
         { label: 'Try again', run: () => reload(view) },
+        { label: 'Show the page anyway', run: () => clearNotice(view) },
       ],
     });
   }
@@ -241,7 +242,7 @@ export function createTabs({ tabBar, frames, lastUrls, reporterSeen, onOpenSetti
   }
 
   /** A report from a site's content script: it loaded, and it's on this page. */
-  function handleReport(siteId, url) {
+  function handleReport(siteId, url, icon) {
     const view = viewForReport(siteId, url);
     if (!view) return;
     siteId = view.site.id;
@@ -255,6 +256,13 @@ export function createTabs({ tabBar, frames, lastUrls, reporterSeen, onOpenSetti
     if (isOwnPage(view.site, url)) {
       lastUrls[siteId] = url;
       saveLastUrl(siteId, url);
+      // Remember the site's own icon and show it now if it's new.
+      if (!view.site.icon && typeof icon === 'string' && icon.startsWith('https://') && siteIcons[siteId] !== icon) {
+        siteIcons[siteId] = icon;
+        saveSiteIcon(siteId, icon);
+        const tab = [...tabBar.children].find((button) => button.dataset.siteId === siteId);
+        tab?.replaceChildren(siteIcon(view.site, 'tab-icon', icon));
+      }
     }
   }
 

@@ -20,7 +20,7 @@ Free and open source under the MIT license, by The SoftPulze.
 
 - A tab for each site, kept loaded while the panel is open
 - Add any `https://` site, edit it, remove it, and drag tabs into your order
-- AI chats ready to go: ChatGPT, Claude, DeepSeek and Gemini built in; Perplexity, Copilot, Grok and Le Chat one switch away
+- AI chats ready to go: ChatGPT, Claude, DeepSeek and Gemini built in; Grok and Le Chat one switch away
 - Remembers your last tab and the page each site was on
 - Pop-out window you can minimize, so every site stays loaded exactly as you left it
 - Export and import your site list

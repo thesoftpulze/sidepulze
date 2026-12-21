@@ -29,7 +29,7 @@ const ICONS = {
   remove: 'M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13',
 };
 
-export function createSettingsView({ getSites }) {
+export function createSettingsView({ getSites, getIcons, onAdded }) {
   const list = $('site-list');
   const addForm = $('add-form');
   let editingId = null;
@@ -135,7 +135,7 @@ export function createSettingsView({ getSites }) {
       save(sites);
     });
 
-    const icon = siteIcon(site, 'site-icon');
+    const icon = siteIcon(site, 'site-icon', getIcons()[site.id]);
 
     const label = document.createElement('div');
     label.className = 'site-label';
@@ -202,6 +202,24 @@ export function createSettingsView({ getSites }) {
     list.replaceChildren(...sites.map((site, index) => renderRow(site, index, sites.length)));
   }
 
+  // Live preview while typing: the site's icon (or its first letter) and the
+  // exact address it will open, so a typo shows up before you add it.
+  const preview = addForm.querySelector('.add-preview');
+  const note = addForm.querySelector('.add-note');
+  function updatePreview() {
+    showError(addForm, '');
+    let site = null;
+    try {
+      site = buildCustomSite({ name: addForm.name.value, url: addForm.url.value });
+    } catch {
+      // Not a usable address yet.
+    }
+    preview.replaceChildren(site ? siteIcon(site, 'add-icon') : '');
+    note.textContent = site ? `Opens ${site.url.replace(/\/$/, '')} as "${site.name}"` : '';
+  }
+  addForm.url.addEventListener('input', updatePreview);
+  addForm.name.addEventListener('input', updatePreview);
+
   addForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     showError(addForm, '');
@@ -216,6 +234,8 @@ export function createSettingsView({ getSites }) {
       }
       await save([...getSites(), site]);
       addForm.reset();
+      updatePreview();
+      onAdded?.(site.id);
     } catch (error) {
       showError(addForm, error.message);
     }
@@ -260,5 +280,9 @@ export function createSettingsView({ getSites }) {
 
   $('version').textContent = chrome.runtime.getManifest().version;
 
-  return { render };
+  function focusAdd() {
+    addForm.url.focus();
+  }
+
+  return { render, focusAdd };
 }

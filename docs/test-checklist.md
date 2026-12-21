@@ -29,7 +29,8 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 
 ## Settings
 
-- [ ] Turn Perplexity on: the browser asks for access; after Allow, its tab appears and loads.
+- [ ] Turn Grok on: the browser asks for access; after Allow, its tab appears. Note whether it loads.
+- [ ] Turn Le Chat on and note whether it loads.
 - [ ] Turn a built-in off: its tab disappears. Turn it back on: it returns.
 - [ ] Add a site (for example `notion.so`): access prompt, new tab at the end, the site loads.
 - [ ] Edit the site's address: the tab reloads on the new address.

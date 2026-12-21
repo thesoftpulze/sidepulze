@@ -10,7 +10,16 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 ### Removed
 
-- Google Translate from the built-in sites. Google refuses to show it inside another page and answers with a 403 error, so it can't work in the panel. If you had turned it on, its tab goes away.
+- Google Translate, Perplexity and Microsoft Copilot from the built-in sites. They refuse to load inside another page (Google Translate answers with a 403 error), so they can't work in the panel. If you had turned one on, its tab goes away.
+
+### Fixed
+
+- Sites you hadn't visited in a normal tab showed a plain globe instead of their icon. SidePulze now uses the icon from the site's own page once it has loaded in the panel.
+
+### Changed
+
+- Adding a site is quicker: a new **+** button in the tab bar goes straight to the add form, which now sits at the top of settings, shows the address it will open as you type, and opens the new site as soon as it's added.
+- The "didn't open in the panel" message waits a little longer before it appears, and has a "Show the page anyway" button for sites that loaded fine but didn't check in.
 
 ## 1.0.0 (2026-12-21)
 

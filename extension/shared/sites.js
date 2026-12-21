@@ -11,8 +11,9 @@
 //
 // `enabled` is the default for a fresh install. The first four were tested
 // in Chrome on 2026-12-21; the rest are off until someone turns them on.
-// Google Translate was removed: Google answers 403 to any request that
-// comes from inside a frame, so it can't work in the panel.
+// Removed after testing in Chrome on 2026-12-21, because they refuse to
+// load inside the panel: Google Translate (Google answers 403 to requests
+// from inside a frame), Perplexity and Microsoft Copilot.
 
 export const BUILT_IN_SITES = [
   {
@@ -43,20 +44,6 @@ export const BUILT_IN_SITES = [
     url: 'https://gemini.google.com/app',
     domains: ['gemini.google.com'],
     enabled: true,
-  },
-  {
-    id: 'perplexity',
-    name: 'Perplexity',
-    url: 'https://www.perplexity.ai/',
-    domains: ['perplexity.ai'],
-    enabled: false,
-  },
-  {
-    id: 'copilot',
-    name: 'Microsoft Copilot',
-    url: 'https://copilot.microsoft.com/',
-    domains: ['copilot.microsoft.com'],
-    enabled: false,
   },
   {
     id: 'grok',

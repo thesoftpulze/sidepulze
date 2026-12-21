@@ -26,22 +26,36 @@ function syncRules() {
   return chrome.runtime.sendMessage({ type: 'sidepulze:sync' }).catch(() => {});
 }
 
-const settingsView = createSettingsView({ getSites: () => sites });
+let siteIcons = {};
+let pendingSiteId = null;
+const settingsView = createSettingsView({
+  getSites: () => sites,
+  getIcons: () => siteIcons,
+  // A newly added site opens straight away, once the site list updates.
+  onAdded: (siteId) => (pendingSiteId = siteId),
+});
 
 async function init() {
   const [loadedSites, state] = await Promise.all([loadSites(), loadState()]);
   sites = loadedSites;
+  siteIcons = state.siteIcons;
 
   const tabs = createTabs({
     tabBar: document.getElementById('tab-bar'),
     frames,
     lastUrls: state.lastUrls,
+    siteIcons: state.siteIcons,
     reporterSeen: state.reporterSeen,
     onOpenSettings: showSettings,
     beforeLoad: syncRules,
   });
 
   settingsButton.addEventListener('click', () => showSettings(settingsPanel.hidden));
+  document.getElementById('add-button').addEventListener('click', () => {
+    showSettings(true);
+    settingsPanel.scrollTop = 0;
+    settingsView.focusAdd();
+  });
 
   // In the side panel, the pop-out button opens SidePulze in its own window
   // and closes the panel. In that window the button isn't needed.
@@ -57,14 +71,20 @@ async function init() {
   }
 
   chrome.runtime.onMessage.addListener((message) => {
-    if (message?.type === 'sidepulze:page') tabs.handleReport(message.siteId, message.url);
+    if (message?.type === 'sidepulze:page') tabs.handleReport(message.siteId, message.url, message.icon);
   });
 
   onSitesChanged(async (nextSites) => {
     sites = nextSites;
     await syncRules();
     tabs.setSites(sites.filter((site) => site.enabled));
-    if (!settingsPanel.hidden) settingsView.render();
+    if (pendingSiteId) {
+      showSettings(false);
+      tabs.activate(pendingSiteId);
+      pendingSiteId = null;
+    } else if (!settingsPanel.hidden) {
+      settingsView.render();
+    }
   });
 
   tabs.setSites(sites.filter((site) => site.enabled), state.activeSiteId);
