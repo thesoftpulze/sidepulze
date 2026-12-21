@@ -21,3 +21,10 @@ export async function saveLastUrl(siteId, url) {
   if (urls[siteId] === url) return;
   await chrome.storage.local.set({ [KEYS.urls]: { ...urls, [siteId]: url } });
 }
+
+export async function clearLastUrl(siteId) {
+  const { [KEYS.urls]: urls = {} } = await chrome.storage.local.get(KEYS.urls);
+  if (!(siteId in urls)) return;
+  const { [siteId]: _removed, ...rest } = urls;
+  await chrome.storage.local.set({ [KEYS.urls]: rest });
+}

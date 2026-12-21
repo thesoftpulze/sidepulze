@@ -21,6 +21,16 @@ for (const file of referenced) {
   if (!existsSync(join(root, file))) problems.push(`manifest points to a missing file: ${file}`);
 }
 
+// Built-ins that are on by default must be covered by host_permissions, or
+// they'd ask for access on a fresh install instead of just working.
+const { BUILT_IN_SITES, matchPatterns } = await import(join(root, 'shared/sites.js'));
+const granted = new Set(manifest.host_permissions ?? []);
+for (const site of BUILT_IN_SITES.filter((s) => s.enabled)) {
+  for (const pattern of matchPatterns([site])) {
+    if (!granted.has(pattern)) problems.push(`host_permissions is missing ${pattern} for ${site.name}`);
+  }
+}
+
 function jsFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);

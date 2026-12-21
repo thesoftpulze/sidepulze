@@ -10,7 +10,7 @@
 
 import { hostOf } from '../shared/sites.js';
 import { hasAccess, requestAccess } from '../shared/permissions.js';
-import { saveActiveSite, saveLastUrl } from '../shared/state.js';
+import { clearLastUrl, saveActiveSite, saveLastUrl } from '../shared/state.js';
 import { siteIcon } from './site-icon.js';
 
 // Permissions a framed site may use. Clipboard is for copy buttons in
@@ -199,6 +199,11 @@ export function createTabs({ tabBar, frames, lastUrls, onOpenSettings, beforeLoa
       const site = next.get(id);
       if (!site || site.url !== view.site.url) {
         // Removed, turned off, or its address changed: drop the old frame.
+        // A changed address also forgets the old last page.
+        if (site) {
+          delete lastUrls[id];
+          clearLastUrl(id);
+        }
         clearTimeout(view.timer);
         view.frame?.remove();
         view.notice?.remove();
