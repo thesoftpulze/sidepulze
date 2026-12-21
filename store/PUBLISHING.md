@@ -11,7 +11,7 @@ Everything Claude can prepare is in this folder. The steps below are the ones th
 
 ## 2. Upload SidePulze
 
-1. Download `sidepulze-v1.1.0.zip` from https://github.com/thesoftpulze/sidepulze/releases/tag/v1.1.0 (don't unzip it).
+1. Download `sidepulze-v1.2.0.zip` from https://github.com/thesoftpulze/sidepulze/releases/tag/v1.2.0 (don't unzip it).
 2. In the dashboard, click **New item** and upload that zip.
 
 ## 3. Fill in the Tabs
