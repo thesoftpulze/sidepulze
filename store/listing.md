@@ -70,11 +70,9 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 |---|---|---|
 | Store icon | 128×128 | `extension/icons/icon-128.png` |
 | Small promo tile | 440×280 | `store/promo-tile-440x280.png` |
-| Screenshots | 1280×800, 1 to 5 | To take in Chrome: see below |
+| Screenshots | 1280×800, 1 to 5 | `screenshot-1-sites.png`, `screenshot-2-add.png` ready; take 1 or 2 more in Chrome |
 
-Screenshots to take, each at 1280×800 with the panel open beside a real page:
+The two ready screenshots show the real settings view. Add one or two taken in Chrome at 1280×800 with the panel open beside a real page, for example:
 
 1. A notes or mail site open in the panel beside a page you're working on.
-2. The tab bar with a mix of sites (notes, mail, translation, an AI chat).
-3. Settings with the site list and the add form.
-4. An AI chat in the panel, mid-conversation.
+2. An AI chat in the panel, mid-conversation.
