@@ -1,0 +1,76 @@
+# Manual release: Actions > Release > Run workflow, enter a version like 0.2.0.
+# It sets that version in extension/manifest.json, commits it, tags vX.Y.Z,
+# zips the extension folder and publishes a GitHub release with the zip.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, like 0.2.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the version
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version must look like 1.2.3, got '$VERSION'"
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null; then
+            echo "::error::Tag v$VERSION already exists"
+            exit 1
+          fi
+
+      - name: Check the extension
+        run: node scripts/check.mjs
+
+      - name: Set the manifest version
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "extension/manifest.json";
+            const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+            manifest.version = process.env.VERSION;
+            fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
+          '
+
+      - name: Commit and tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extension/manifest.json
+          git diff --cached --quiet || git commit -m "Release v$VERSION"
+          git tag "v$VERSION"
+          git push origin HEAD "v$VERSION"
+
+      - name: Build the zip
+        run: |
+          mkdir -p dist
+          (cd extension && zip -r "../dist/sidepulze-v$VERSION.zip" . -x '.*')
+
+      - name: Publish the release
+        run: |
+          gh release create "v$VERSION" "dist/sidepulze-v$VERSION.zip" \
+            --title "SidePulze v$VERSION" \
+            --generate-notes

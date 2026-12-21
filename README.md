@@ -48,6 +48,10 @@ There is no build step and no dependencies: the `extension` folder is what Chrom
 
 Most sites send `X-Frame-Options` or a CSP `frame-ancestors` rule so other pages can't embed them. SidePulze removes those two headers with `declarativeNetRequest`, but only for frames the panel itself opens (or that those sites open while signing in). Any other page that tries to frame the same sites is still blocked.
 
+## Releasing
+
+Releases are made by hand from GitHub: open **Actions**, pick **Release**, click **Run workflow** and enter a version like `0.2.0`. The workflow checks the extension, sets that version in `manifest.json`, commits and tags it, and publishes a GitHub release with `sidepulze-vX.Y.Z.zip` attached. That zip is what you load unpacked or upload to the Chrome Web Store.
+
 ## License
 
 [MIT](LICENSE)
