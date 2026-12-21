@@ -46,7 +46,7 @@ export function createSettingsView({ getSites }) {
     if (from < 0 || to < 0 || to >= sites.length) return;
     const [site] = sites.splice(from, 1);
     sites.splice(to, 0, site);
-    save(sites).then(() => list.querySelector(`[data-site-id="${id}"] .toggle input`)?.focus());
+    save(sites);
   }
 
   async function setEnabled(site, enabled, checkbox) {
@@ -173,9 +173,22 @@ export function createSettingsView({ getSites }) {
           render();
         }),
         iconButton(`Remove ${site.name}`, ICONS.remove, () => {
-          if (confirm(`Remove ${site.name} from SidePulze?`)) {
-            save(getSites().filter((item) => item.id !== site.id));
-          }
+          // Ask on the row itself: the side panel can't rely on confirm().
+          const confirmRow = document.createElement('div');
+          confirmRow.className = 'button-row confirm-row';
+          const yes = document.createElement('button');
+          yes.type = 'button';
+          yes.className = 'button danger';
+          yes.textContent = 'Remove';
+          yes.addEventListener('click', () => save(getSites().filter((item) => item.id !== site.id)));
+          const no = document.createElement('button');
+          no.type = 'button';
+          no.className = 'button';
+          no.textContent = 'Keep';
+          no.addEventListener('click', render);
+          confirmRow.append(yes, no);
+          actions.replaceWith(confirmRow);
+          yes.focus();
         }),
       );
     }

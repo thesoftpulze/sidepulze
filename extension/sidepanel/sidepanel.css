@@ -218,6 +218,20 @@ input {
   background: #0e8f80;
 }
 
+.button.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.confirm-row {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.confirm-row .button {
+  padding: 3px 9px;
+}
+
 .icon-button {
   display: grid;
   place-items: center;

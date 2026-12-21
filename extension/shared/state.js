@@ -2,14 +2,22 @@
 //   activeSiteId  the tab that was open last
 //   lastUrls      { [siteId]: url } the page each tab was on last
 
-const KEYS = { active: 'activeSiteId', urls: 'lastUrls' };
+//   reporterSeen  true once any site in the panel has reported in, which
+//                 shows the content script runs inside panel frames
+
+const KEYS = { active: 'activeSiteId', urls: 'lastUrls', reporter: 'reporterSeen' };
 
 export async function loadState() {
-  const stored = await chrome.storage.local.get([KEYS.active, KEYS.urls]);
+  const stored = await chrome.storage.local.get([KEYS.active, KEYS.urls, KEYS.reporter]);
   return {
     activeSiteId: stored[KEYS.active] ?? null,
     lastUrls: stored[KEYS.urls] ?? {},
+    reporterSeen: stored[KEYS.reporter] === true,
   };
+}
+
+export async function saveReporterSeen() {
+  await chrome.storage.local.set({ [KEYS.reporter]: true });
 }
 
 export async function saveActiveSite(siteId) {

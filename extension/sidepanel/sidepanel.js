@@ -35,6 +35,7 @@ async function init() {
     tabBar: document.getElementById('tab-bar'),
     frames,
     lastUrls: state.lastUrls,
+    reporterSeen: state.reporterSeen,
     onOpenSettings: showSettings,
     beforeLoad: syncRules,
   });

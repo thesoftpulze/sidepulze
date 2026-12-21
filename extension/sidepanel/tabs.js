@@ -7,10 +7,13 @@
 // A site that doesn't load shows a short message instead of a blank frame:
 // either the extension has no access to it yet, or the site refused to be
 // shown in the panel (no report from content/url-reporter.js after load).
+// The second check only runs once some site has reported in at least once,
+// so a browser that doesn't run the script in panel frames never sees a
+// false "didn't open" message.
 
 import { hostOf } from '../shared/sites.js';
 import { hasAccess, requestAccess } from '../shared/permissions.js';
-import { clearLastUrl, saveActiveSite, saveLastUrl } from '../shared/state.js';
+import { clearLastUrl, saveActiveSite, saveLastUrl, saveReporterSeen } from '../shared/state.js';
 import { siteIcon } from './site-icon.js';
 
 // Permissions a framed site may use. Clipboard is for copy buttons in
@@ -28,7 +31,7 @@ function isOwnPage(site, pageUrl) {
   return Boolean(base && host && (host === base || host.endsWith(`.${base}`)));
 }
 
-export function createTabs({ tabBar, frames, lastUrls, onOpenSettings, beforeLoad }) {
+export function createTabs({ tabBar, frames, lastUrls, reporterSeen, onOpenSettings, beforeLoad }) {
   const views = new Map(); // site id -> { site, frame, notice, lastReport, timer, url }
   let sites = [];
   let activeId = null;
@@ -127,7 +130,7 @@ export function createTabs({ tabBar, frames, lastUrls, onOpenSettings, beforeLoa
     view.timer = setTimeout(() => {
       // A report from just before the load event counts too: the content
       // script can run a moment before the frame's load event fires.
-      if (!(view.lastReport >= loadedAt - LOAD_GRACE_MS)) showBlocked(view);
+      if (reporterSeen && !(view.lastReport >= loadedAt - LOAD_GRACE_MS)) showBlocked(view);
     }, LOAD_GRACE_MS);
   }
 
@@ -226,10 +229,26 @@ export function createTabs({ tabBar, frames, lastUrls, onOpenSettings, beforeLoa
     }
   }
 
+  /** The site a report came from: by frame name, or else by address. */
+  function viewForReport(siteId, url) {
+    if (siteId && views.has(siteId)) return views.get(siteId);
+    const host = hostOf(url);
+    if (!host) return null;
+    for (const view of views.values()) {
+      if (view.site.domains.some((domain) => host === domain || host.endsWith(`.${domain}`))) return view;
+    }
+    return null;
+  }
+
   /** A report from a site's content script: it loaded, and it's on this page. */
   function handleReport(siteId, url) {
-    const view = views.get(siteId);
+    const view = viewForReport(siteId, url);
     if (!view) return;
+    siteId = view.site.id;
+    if (!reporterSeen) {
+      reporterSeen = true;
+      saveReporterSeen();
+    }
     view.lastReport = Date.now();
     view.url = url;
     if (view.notice && view.frame) clearNotice(view);

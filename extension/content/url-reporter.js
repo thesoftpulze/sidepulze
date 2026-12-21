@@ -2,9 +2,10 @@
 // that the site loaded and which page it's on, so the panel can reopen the
 // same page next time and can tell a loaded site from a blocked one.
 //
-// The panel names each frame "sidepulze:<site id>". The script only reports
-// when this page is a direct frame of the SidePulze panel with that name.
-// In a normal browser tab, or nested deeper inside a site, it does nothing.
+// The panel names each frame "sidepulze:<site id>". If a site has renamed
+// its window, the panel matches the page by its address instead. The script
+// only reports when this page is a direct frame of the SidePulze panel. In a
+// normal browser tab, or nested deeper inside a site, it does nothing.
 (() => {
   const panelOrigin = new URL(chrome.runtime.getURL('/')).origin;
   const ancestors = location.ancestorOrigins;
@@ -14,7 +15,7 @@
     ancestors?.length === 1 &&
     ancestors[0] === panelOrigin;
   const siteId = window.name.startsWith('sidepulze:') ? window.name.slice('sidepulze:'.length) : null;
-  if (!inPanel || !siteId) return;
+  if (!inPanel) return;
 
   let lastReported = null;
 
