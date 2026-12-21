@@ -55,11 +55,28 @@ jobs:
             fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
           '
 
+      - name: Date the changelog and take the release notes from it
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "CHANGELOG.md";
+            if (!fs.existsSync(file)) process.exit(0);
+            const today = new Date().toISOString().slice(0, 10);
+            let text = fs.readFileSync(file, "utf8");
+            text = text.replace(/^## Unreleased[ \t]*$/m, `## ${process.env.VERSION} (${today})`);
+            fs.writeFileSync(file, text);
+            const start = text.indexOf(`## ${process.env.VERSION} `);
+            if (start < 0) process.exit(0);
+            const rest = text.slice(start).split("\n").slice(1).join("\n");
+            const end = rest.search(/^## /m);
+            fs.writeFileSync("release-notes.md", (end < 0 ? rest : rest.slice(0, end)).trim() + "\n");
+          '
+
       - name: Commit and tag
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add extension/manifest.json
+          git add extension/manifest.json CHANGELOG.md
           git diff --cached --quiet || git commit -m "Release v$VERSION"
           git tag "v$VERSION"
           git push origin HEAD "v$VERSION"
@@ -71,6 +88,7 @@ jobs:
 
       - name: Publish the release
         run: |
+          if [ -s release-notes.md ]; then notes=(--notes-file release-notes.md); else notes=(--generate-notes); fi
           gh release create "v$VERSION" "dist/sidepulze-v$VERSION.zip" \
             --title "SidePulze v$VERSION" \
-            --generate-notes
+            "${notes[@]}"

@@ -8,6 +8,7 @@
   Any site you need, open beside every page.<br />
   <a href="https://thesoftpulze.github.io/sidepulze/">Website</a> ·
   <a href="https://thesoftpulze.github.io/sidepulze/docs/">Docs</a> ·
+  <a href="CHANGELOG.md">What's new</a> ·
   <a href="https://github.com/thesoftpulze/sidepulze/releases/latest">Download</a>
 </p>
 
@@ -59,7 +60,7 @@ Run `node scripts/check.mjs` before committing. See [Releasing and contributing]
 
 ## Releasing
 
-Open **Actions → Release → Run workflow** on GitHub and enter a version like `1.0.1`. The workflow checks the extension, sets that version in `manifest.json`, commits and tags it, and publishes a GitHub release with the zip attached.
+Add your changes under **Unreleased** in [CHANGELOG.md](CHANGELOG.md). Then open **Actions → Release → Run workflow** on GitHub and enter a version like `1.0.1`. The workflow checks the extension, sets that version in `manifest.json`, turns **Unreleased** into the version and date, commits and tags it, and publishes a GitHub release with the zip attached and the changelog entry as its notes.
 
 The website publishes itself from `site/` on every push to `main` that changes it.
 
