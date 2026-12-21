@@ -21,6 +21,12 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] Open a specific chat in two sites, close the panel, reopen it: same tab, same chats.
 - [ ] Restart the browser and open the panel: same again.
 
+## Pop-out window
+
+- [ ] The pop-out button opens SidePulze in its own window at the right of the screen and closes the side panel.
+- [ ] Type a message in a site, minimize the window, restore it: the message is still there and nothing reloaded.
+- [ ] Clicking the pop-out button again (from the side panel) brings back the same window, not a second one.
+
 ## Settings
 
 - [ ] Turn Perplexity on: the browser asks for access; after Allow, its tab appears and loads.

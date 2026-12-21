@@ -5,6 +5,7 @@ import { loadSites, onSitesChanged } from '../shared/settings.js';
 import { loadState } from '../shared/state.js';
 import { createTabs } from './tabs.js';
 import { createSettingsView } from './settings-view.js';
+import { inPopout, openPopout } from './popout.js';
 
 const settingsButton = document.getElementById('settings-button');
 const settingsPanel = document.getElementById('settings');
@@ -41,6 +42,19 @@ async function init() {
   });
 
   settingsButton.addEventListener('click', () => showSettings(settingsPanel.hidden));
+
+  // In the side panel, the pop-out button opens SidePulze in its own window
+  // and closes the panel. In that window the button isn't needed.
+  const popoutButton = document.getElementById('popout-button');
+  if (inPopout) {
+    popoutButton.hidden = true;
+    document.title = 'SidePulze';
+  } else {
+    popoutButton.addEventListener('click', async () => {
+      await openPopout();
+      window.close();
+    });
+  }
 
   chrome.runtime.onMessage.addListener((message) => {
     if (message?.type === 'sidepulze:page') tabs.handleReport(message.siteId, message.url);

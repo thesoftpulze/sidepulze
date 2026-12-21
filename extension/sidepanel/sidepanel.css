@@ -132,6 +132,10 @@ input {
   stroke-linecap: round;
 }
 
+.bar-button[hidden] {
+  display: none;
+}
+
 .bar-button[aria-pressed='true'] {
   background: var(--hover);
   color: var(--pulse);
