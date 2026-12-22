@@ -2,7 +2,7 @@
 
 What changed in each version of SidePulze. New changes go under **Unreleased**; the release action turns that heading into the version number and uses it as the release notes.
 
-## Unreleased
+## 1.3.0 (2026-12-22)
 
 ### Added
 
