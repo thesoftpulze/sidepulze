@@ -743,3 +743,105 @@ img[data-tone='dark'] {
     transition: none;
   }
 }
+
+/* A small letter on a tab that shares its site with another tab. */
+.tab-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 3px;
+  min-width: 12px;
+  height: 12px;
+  padding: 0 2px;
+  border-radius: 6px;
+  background: var(--pulse-fill);
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 12px;
+  text-align: center;
+  box-shadow: 0 0 0 1.5px var(--bar);
+}
+
+.letter-icon.small-text {
+  font-size: 9px;
+  letter-spacing: -0.02em;
+}
+
+/* Choosing a site's icon in the edit form. */
+.icon-choice {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.icon-choice legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.icon-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.site-form .icon-modes label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+}
+
+.icon-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-text[hidden],
+.icon-image[hidden] {
+  display: none;
+}
+
+.site-form .icon-text input {
+  width: 92px;
+}
+
+.icon-colors {
+  display: flex;
+  gap: 5px;
+}
+
+.swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.swatch[aria-pressed='true'] {
+  border-color: var(--paper);
+  box-shadow: 0 0 0 2px var(--pulse-fill);
+}
+
+.icon-preview {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The ⋯ button at the end of each site row: three bold dots. */
+.more-button svg {
+  stroke-width: 3.2;
+}

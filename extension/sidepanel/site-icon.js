@@ -1,4 +1,5 @@
-// A site's icon for the tab bar and settings list. Tries the icon file the
+// A site's icon for the tab bar and settings list. Uses the icon the user
+// chose if there is one. Otherwise it tries the icon file the
 // built-in list names, then the icon found on the site's own page the last
 // time it loaded in the panel, then Chrome's favicon cache (which only has
 // sites you've visited), then shows the first letter of the site's name.
@@ -15,7 +16,30 @@ function faviconUrl(pageUrl) {
   return url.toString();
 }
 
+function letterIcon(className, text, color) {
+  const letter = document.createElement('span');
+  letter.className = `${className} letter-icon`;
+  letter.setAttribute('aria-hidden', 'true');
+  letter.textContent = text;
+  if (color) {
+    letter.style.background = color;
+    letter.style.color = color === '#f5a524' ? '#17203d' : '#ffffff';
+  }
+  if ([...text].length > 1 || /\p{Extended_Pictographic}/u.test(text)) letter.classList.add('small-text');
+  return letter;
+}
+
 export function siteIcon(site, className, foundIcon) {
+  // An icon the user chose wins over everything else.
+  if (site.customIcon?.text) return letterIcon(className, site.customIcon.text, site.customIcon.color);
+  if (site.customIcon?.image) {
+    const img = document.createElement('img');
+    img.className = className;
+    img.alt = '';
+    img.draggable = false;
+    img.src = site.customIcon.image;
+    return img;
+  }
   const sources = [site.icon, foundIcon, faviconUrl(site.url)].filter(Boolean);
   const img = document.createElement('img');
   img.className = className;
@@ -29,11 +53,7 @@ export function siteIcon(site, className, foundIcon) {
       img.src = next;
       return;
     }
-    const letter = document.createElement('span');
-    letter.className = `${className} letter-icon`;
-    letter.setAttribute('aria-hidden', 'true');
-    letter.textContent = site.name.trim().charAt(0).toUpperCase();
-    img.replaceWith(letter);
+    img.replaceWith(letterIcon(className, site.name.trim().charAt(0).toUpperCase()));
   });
   return img;
 }

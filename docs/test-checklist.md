@@ -37,6 +37,13 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] Drag a site up or down in the settings list: a line shows where it lands, and the tab bar follows.
 - [ ] Focus a row's handle with Tab and press the up or down arrow: the site moves and the handle keeps focus.
 
+## Site Icons and the ⋯ Menu
+
+- [ ] Every site row ends with its switch and a ⋯ button, and the switches line up.
+- [ ] ⋯ on a built-in site offers Change Icon; on an added site, Edit and Remove. Remove asks once more.
+- [ ] Add a second page of a site you already have (like claude.ai/duet): its tab gets a letter badge.
+- [ ] Change an icon to letters with a colour, then to a picture, then back to Site's Own; the tab and the list follow, and the choice survives reopening the panel and an export and import.
+
 ## Reset to Defaults
 
 - [ ] Reset to Defaults asks once more (Reset Now or Keep My Sites). Keep My Sites changes nothing.

@@ -4,7 +4,8 @@
 // Stored entries stay small. A built-in entry is { id, builtIn: true,
 // enabled }; its name, URL and domains always come from BUILT_IN_SITES, so
 // updates to the built-ins reach existing installs. A custom entry holds
-// the whole site: { id, name, url, domains, enabled }.
+// the whole site: { id, name, url, domains, enabled }. Either kind can also
+// carry customIcon, the icon the user chose (see cleanCustomIcon).
 
 import { BUILT_IN_SITES, hostOf } from './sites.js';
 
@@ -33,13 +34,39 @@ function withNewBuiltIns(entries) {
 function resolve(entries) {
   return entries.map((entry) =>
     entry.builtIn
-      ? { ...builtInById.get(entry.id), builtIn: true, enabled: entry.enabled }
-      : { ...entry, builtIn: false },
+      ? { ...builtInById.get(entry.id), builtIn: true, enabled: entry.enabled, customIcon: cleanCustomIcon(entry.customIcon) }
+      : { ...entry, builtIn: false, customIcon: cleanCustomIcon(entry.customIcon) },
   );
 }
 
+/** Colours a letter icon can have, from the brand and a few clear ones. */
+export const ICON_COLORS = ['#17203d', '#12a594', '#3d63dd', '#7b5cd6', '#d4483b', '#f5a524'];
+const MAX_IMAGE_LENGTH = 40000;
+
+/**
+ * The icon a user chose for a site, checked: { text, color } for one or two
+ * letters or an emoji on a coloured square, or { image } for a small picture
+ * stored as a PNG data address. Anything else gives null (the site's own icon).
+ */
+export function cleanCustomIcon(icon) {
+  if (!icon || typeof icon !== 'object') return null;
+  if (typeof icon.image === 'string') {
+    return icon.image.startsWith('data:image/png;base64,') && icon.image.length <= MAX_IMAGE_LENGTH
+      ? { image: icon.image }
+      : null;
+  }
+  if (typeof icon.text === 'string') {
+    const text = [...new Intl.Segmenter().segment(icon.text.trim())].slice(0, 2).map((part) => part.segment).join('');
+    if (!text) return null;
+    const color = ICON_COLORS.includes(icon.color) ? icon.color : ICON_COLORS[0];
+    return { text, color };
+  }
+  return null;
+}
+
 function toEntry(site) {
-  return site.builtIn
+  const customIcon = cleanCustomIcon(site.customIcon);
+  const base = site.builtIn
     ? { id: site.id, builtIn: true, enabled: site.enabled }
     : {
         id: site.id,
@@ -48,6 +75,7 @@ function toEntry(site) {
         domains: site.domains,
         enabled: site.enabled,
       };
+  return customIcon ? { ...base, customIcon } : base;
 }
 
 /** All sites, in tab order, with `enabled` and `builtIn` set. */
@@ -89,6 +117,7 @@ export function buildCustomSite({ name, url }, existing = {}) {
     domains: [hostname],
     enabled: existing.enabled ?? true,
     builtIn: false,
+    customIcon: cleanCustomIcon(existing.customIcon),
   };
 }
 
@@ -122,12 +151,16 @@ export function importSites(text) {
     if (!entry || typeof entry.id !== 'string' || seen.has(entry.id)) continue;
     if (entry.builtIn) {
       if (!builtInById.has(entry.id)) continue;
-      entries.push({ id: entry.id, builtIn: true, enabled: entry.enabled !== false });
+      entries.push(toEntry({ id: entry.id, builtIn: true, enabled: entry.enabled !== false, customIcon: entry.customIcon }));
     } else {
       try {
         const site = buildCustomSite(
           { name: String(entry.name ?? ''), url: String(entry.url ?? '') },
-          { id: entry.id.startsWith('custom-') ? entry.id : undefined, enabled: entry.enabled !== false },
+          {
+            id: entry.id.startsWith('custom-') ? entry.id : undefined,
+            enabled: entry.enabled !== false,
+            customIcon: entry.customIcon,
+          },
         );
         entries.push(toEntry(site));
       } catch {

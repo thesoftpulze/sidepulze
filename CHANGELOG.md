@@ -2,6 +2,17 @@
 
 What changed in each version of SidePulze. New changes go under **Unreleased**; the release action turns that heading into the version number and uses it as the release notes.
 
+## Unreleased
+
+### Added
+
+- Choose any site's icon: its own icon, one or two letters or an emoji on a coloured square, or a picture from your computer. Open the site's ⋯ menu in settings and choose Edit, or Change Icon for a built-in site.
+- When two tabs are on the same site, like Claude and Claude Duet, the one you added gets a small letter badge so you can tell them apart.
+
+### Changed
+
+- In the settings site list, Edit and Remove moved into a ⋯ menu at the end of each row, so every switch lines up.
+
 ## 1.4.0 (2026-12-22)
 
 ### Added

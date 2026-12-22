@@ -81,6 +81,27 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     });
   }
 
+  // When two tabs are on the same site, they usually show the same icon.
+  // A site the user added then gets a small badge with the first letter of
+  // its name, unless they chose its icon themselves.
+  function sharesSite(site) {
+    if (site.builtIn || site.customIcon) return false;
+    const host = hostOf(site.url)?.replace(/^www\./, '');
+    return sites.some((other) => other.id !== site.id && hostOf(other.url)?.replace(/^www\./, '') === host);
+  }
+
+  function tabFace(site, icon) {
+    const face = [siteIcon(site, 'tab-icon', icon)];
+    if (sharesSite(site)) {
+      const badge = document.createElement('span');
+      badge.className = 'tab-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = [...site.name.trim()][0]?.toUpperCase() ?? '';
+      face.push(badge);
+    }
+    return face;
+  }
+
   function renderTab(site) {
     const button = document.createElement('button');
     button.className = 'tab';
@@ -91,7 +112,7 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     button.setAttribute('aria-selected', String(site.id === activeId));
 
     button.setAttribute('aria-label', site.name);
-    button.append(siteIcon(site, 'tab-icon', siteIcons[site.id]));
+    button.append(...tabFace(site, siteIcons[site.id]));
     addDragAndDrop(button, site);
     button.addEventListener('click', () => {
       onOpenSettings(false);
@@ -318,7 +339,7 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
         siteIcons[siteId] = icon;
         saveSiteIcon(siteId, icon);
         const tab = [...tabBar.children].find((button) => button.dataset.siteId === siteId);
-        tab?.replaceChildren(siteIcon(view.site, 'tab-icon', icon));
+        tab?.replaceChildren(...tabFace(view.site, icon));
       }
     }
   }

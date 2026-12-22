@@ -5,9 +5,10 @@
 // pick it up from there.
 
 import { hostOf } from '../shared/sites.js';
-import { buildCustomSite, exportSites, importSites, saveSites } from '../shared/settings.js';
+import { ICON_COLORS, buildCustomSite, cleanCustomIcon, exportSites, importSites, saveSites } from '../shared/settings.js';
 import { hasAccess, requestAccess } from '../shared/permissions.js';
 import { siteIcon } from './site-icon.js';
+import { showMenu } from './context-menu.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -42,8 +43,7 @@ function iconButton(label, path, onClick, { disabled = false } = {}) {
 }
 
 const ICONS = {
-  edit: 'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4',
-  remove: 'M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
 };
 
 export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) {
@@ -91,11 +91,119 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
     error.hidden = !message;
   }
 
+  // Turns a picture the user picked into a small square PNG, so it stays
+  // light enough to keep with the site list.
+  async function iconFromFile(file) {
+    const bitmap = await createImageBitmap(file);
+    const size = 64;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext('2d');
+    const scale = Math.max(size / bitmap.width, size / bitmap.height);
+    const width = bitmap.width * scale;
+    const height = bitmap.height * scale;
+    context.drawImage(bitmap, (size - width) / 2, (size - height) / 2, width, height);
+    return canvas.toDataURL('image/png');
+  }
+
+  // The icon part of the edit form: the site's own icon, letters or an
+  // emoji on a coloured square, or a picture of your own.
+  function renderIconChoice(site, onChange) {
+    let choice = site.customIcon ? { ...site.customIcon } : null;
+    const box = document.createElement('fieldset');
+    box.className = 'icon-choice';
+    box.innerHTML = `
+      <legend>Icon</legend>
+      <div class="icon-modes" role="radiogroup" aria-label="Icon">
+        <label><input type="radio" name="icon-mode" value="site"> Site's Own</label>
+        <label><input type="radio" name="icon-mode" value="text"> Letters</label>
+        <label><input type="radio" name="icon-mode" value="image"> Picture</label>
+      </div>
+      <div class="icon-text" hidden>
+        <input name="icon-text" type="text" maxlength="8" placeholder="Like D or 🤝" aria-label="Letters or emoji" autocomplete="off">
+        <div class="icon-colors" role="radiogroup" aria-label="Colour"></div>
+      </div>
+      <div class="icon-image" hidden>
+        <button class="button" type="button" data-pick>Choose a Picture</button>
+        <input name="icon-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+      </div>
+      <div class="icon-preview" aria-hidden="true"></div>`;
+    const modes = box.querySelectorAll('input[name="icon-mode"]');
+    const textPart = box.querySelector('.icon-text');
+    const imagePart = box.querySelector('.icon-image');
+    const textInput = box.querySelector('input[name="icon-text"]');
+    const colors = box.querySelector('.icon-colors');
+    const fileInput = box.querySelector('input[name="icon-file"]');
+    const preview = box.querySelector('.icon-preview');
+    let color = choice?.color ?? ICON_COLORS[0];
+
+    for (const value of ICON_COLORS) {
+      const swatch = document.createElement('button');
+      swatch.type = 'button';
+      swatch.className = 'swatch';
+      swatch.style.background = value;
+      swatch.setAttribute('aria-label', `Colour ${ICON_COLORS.indexOf(value) + 1}`);
+      swatch.addEventListener('click', () => {
+        color = value;
+        update();
+      });
+      colors.append(swatch);
+    }
+
+    function mode() {
+      return [...modes].find((input) => input.checked)?.value ?? 'site';
+    }
+
+    function update() {
+      const current = mode();
+      textPart.hidden = current !== 'text';
+      imagePart.hidden = current !== 'image';
+      [...colors.children].forEach((swatch, index) => swatch.setAttribute('aria-pressed', String(ICON_COLORS[index] === color)));
+      if (current === 'text') choice = cleanCustomIcon({ text: textInput.value, color });
+      else if (current === 'site') choice = null;
+      else if (!choice?.image) choice = null;
+      preview.replaceChildren(siteIcon({ ...site, customIcon: choice }, 'site-icon', getIcons()[site.id]));
+      onChange(choice);
+    }
+
+    const start = site.customIcon?.image ? 'image' : site.customIcon?.text ? 'text' : 'site';
+    for (const input of modes) {
+      input.checked = input.value === start;
+      input.addEventListener('change', update);
+    }
+    textInput.value = site.customIcon?.text ?? [...site.name.trim()][0]?.toUpperCase() ?? '';
+    textInput.addEventListener('input', update);
+    box.querySelector('[data-pick]').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files[0];
+      fileInput.value = '';
+      if (!file) return;
+      try {
+        choice = { image: await iconFromFile(file) };
+      } catch {
+        choice = null;
+      }
+      update();
+    });
+    update();
+    return box;
+  }
+
   function renderEditForm(site) {
     const form = document.createElement('form');
     form.className = 'site-form inline';
     form.noValidate = true;
-    form.innerHTML = `
+    // Built-in sites keep their address and name; only the icon can change.
+    form.innerHTML = site.builtIn
+      ? `
+      <p class="form-title"></p>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="button-row">
+        <button class="button primary" type="submit">Save</button>
+        <button class="button" type="button" data-cancel>Cancel</button>
+      </div>`
+      : `
       <label><span>Address</span> <input name="url" type="text" inputmode="url" autocomplete="off" required></label>
       <label><span>Name</span> <input name="name" type="text" autocomplete="off"></label>
       <p class="form-error" role="alert" hidden></p>
@@ -103,16 +211,26 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
         <button class="button primary" type="submit">Save</button>
         <button class="button" type="button" data-cancel>Cancel</button>
       </div>`;
-    form.url.value = site.url;
-    form.name.value = site.name;
+    if (site.builtIn) form.querySelector('.form-title').textContent = site.name;
+    let customIcon = site.customIcon ?? null;
+    form.querySelector('.form-error').before(renderIconChoice(site, (icon) => (customIcon = icon)));
+    if (!site.builtIn) {
+      form.url.value = site.url;
+      form.name.value = site.name;
+    }
     form.querySelector('[data-cancel]').addEventListener('click', () => {
       editingId = null;
       render();
     });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (site.builtIn) {
+        editingId = null;
+        await save(getSites().map((item) => (item.id === site.id ? { ...item, customIcon } : item)));
+        return;
+      }
       try {
-        const updated = buildCustomSite({ name: form.name.value, url: form.url.value }, site);
+        const updated = buildCustomSite({ name: form.name.value, url: form.url.value }, { ...site, customIcon });
         const same = findSameAddress(getSites(), updated.url, site.id);
         if (same) {
           showError(form, `That address is already in your list as ${same.name}.`);
@@ -128,7 +246,7 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
         showError(form, error.message);
       }
     });
-    queueMicrotask(() => form.url.focus());
+    queueMicrotask(() => (site.builtIn ? form.querySelector('input[name="icon-mode"]:checked') : form.url)?.focus());
     return form;
   }
 
@@ -225,36 +343,50 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
     track.setAttribute('aria-hidden', 'true');
     toggle.append(checkbox, track);
 
-    const actions = document.createElement('div');
-    actions.className = 'site-actions';
-    if (!site.builtIn) {
-      actions.append(
-        iconButton(`Edit ${site.name}`, ICONS.edit, () => {
-          editingId = site.id;
-          render();
-        }),
-        iconButton(`Remove ${site.name}`, ICONS.remove, () => {
-          // Ask on the row itself: the side panel can't rely on confirm().
-          const confirmRow = document.createElement('div');
-          confirmRow.className = 'button-row confirm-row';
-          const yes = document.createElement('button');
-          yes.type = 'button';
-          yes.className = 'button danger';
-          yes.textContent = 'Remove';
-          yes.addEventListener('click', () => save(getSites().filter((item) => item.id !== site.id)));
-          const no = document.createElement('button');
-          no.type = 'button';
-          no.className = 'button';
-          no.textContent = 'Keep';
-          no.addEventListener('click', render);
-          confirmRow.append(yes, no);
-          actions.replaceWith(confirmRow);
-          yes.focus();
-        }),
+    // Every row ends with its switch and a ⋯ menu, so the switches line up.
+    // The menu holds Edit (or Change Icon for a built-in site) and Remove.
+    const more = iconButton(`More for ${site.name}`, ICONS.more, () => {
+      const box = more.getBoundingClientRect();
+      showMenu(
+        box.left,
+        box.bottom + 4,
+        [
+          {
+            label: site.builtIn ? 'Change Icon' : 'Edit',
+            run: () => {
+              editingId = site.id;
+              render();
+            },
+          },
+          ...(site.builtIn ? [] : ['separator', { label: `Remove ${site.name}`, run: () => askRemove() }]),
+        ],
+        more,
       );
+    });
+    more.classList.add('more-button');
+    more.setAttribute('aria-haspopup', 'menu');
+
+    // Ask on the row itself: the side panel can't rely on confirm().
+    function askRemove() {
+      const confirmRow = document.createElement('div');
+      confirmRow.className = 'button-row confirm-row';
+      const yes = document.createElement('button');
+      yes.type = 'button';
+      yes.className = 'button danger';
+      yes.textContent = 'Remove';
+      yes.addEventListener('click', () => save(getSites().filter((item) => item.id !== site.id)));
+      const no = document.createElement('button');
+      no.type = 'button';
+      no.className = 'button';
+      no.textContent = 'Keep';
+      no.addEventListener('click', render);
+      confirmRow.append(yes, no);
+      toggle.replaceWith(confirmRow);
+      more.remove();
+      queueMicrotask(() => yes.focus());
     }
 
-    row.append(handle, icon, label, toggle, actions);
+    row.append(handle, icon, label, toggle, more);
     return row;
   }
 

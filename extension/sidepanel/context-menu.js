@@ -1,5 +1,5 @@
-// A small menu that opens on a tab with right-click, or with the menu key
-// or Shift+F10 when the tab has focus. Arrow keys move, Enter picks, Escape
+// A small menu: the tab menu (right-click, or the menu key or Shift+F10 on
+// a focused tab) and the ⋯ menu on each site in settings. Arrow keys move, Enter picks, Escape
 // or a click anywhere else closes it.
 
 let open = null;
