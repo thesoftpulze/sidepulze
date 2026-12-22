@@ -11,8 +11,8 @@
     <meta property="og:title" content="SidePulze" />
     <meta property="og:description" content="Any site you need, open beside every page. Free and open source." />
     <link rel="icon" href="assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/site.css?v=5" />
-    <script src="assets/demo.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=6" />
+    <script src="assets/demo.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -50,11 +50,12 @@
           </div>
 
           <div class="mock-panel">
-            <div class="mock-title">
+            <div class="mock-chrome" aria-hidden="true">
               <img src="assets/brand/sidepulze-mark.svg" alt="" />
-              SidePulze
-              <span class="mock-hint">Try the Tabs</span>
+              <span>SidePulze</span>
+              <svg class="mock-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </div>
+            <div class="mock-bar">
             <div class="mock-tabs" role="tablist" aria-label="Example sites">
               <button class="mock-tab mock-tab-mail" type="button" role="tab" id="demo-tab-mail" aria-controls="demo-mail" aria-selected="false" tabindex="-1" title="Mail">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span class="visually-hidden">Mail</span>
@@ -69,6 +70,12 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg><span class="visually-hidden">Translate</span>
               </button>
               <span class="mock-indicator" aria-hidden="true"></span>
+            </div>
+            <div class="mock-tools" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+              <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+              <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
+            </div>
             </div>
 
             <div class="mock-view" role="tabpanel" id="demo-mail" aria-labelledby="demo-tab-mail" hidden>
@@ -103,6 +110,7 @@
             <div class="mock-input" aria-hidden="true">Your sites, one click apart</div>
           </div>
         </div>
+        <p class="mock-hint">Click the tabs in the panel to switch sites, as you would in SidePulze.</p>
       </section>
 
       <section class="section" aria-labelledby="features-title">
