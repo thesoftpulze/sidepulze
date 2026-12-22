@@ -89,7 +89,10 @@ jobs:
 
       - name: Publish the release
         run: |
-          if [ -s release-notes.md ]; then notes=(--notes-file release-notes.md); else notes=(--generate-notes); fi
+          # Every release page ends with the install and update steps, so
+          # nobody downloads the source code zip by mistake.
+          sed "s/VERSION/$VERSION/g" .github/release-install.md >> release-notes.md
+          notes=(--notes-file release-notes.md)
           gh release create "v$VERSION" "dist/sidepulze-v$VERSION.zip" \
             --title "SidePulze v$VERSION" \
             "${notes[@]}"
