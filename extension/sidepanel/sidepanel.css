@@ -235,8 +235,13 @@ img[data-tone='dark'] {
   cursor: pointer;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
   background: var(--hover);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .button.primary {
@@ -392,6 +397,40 @@ img[data-tone='dark'] {
 
 .site-row.dragging {
   opacity: 0.5;
+}
+
+.site-row.drop-before {
+  box-shadow: inset 0 2px 0 var(--pulse-fill);
+}
+
+.site-row.drop-after {
+  box-shadow: inset 0 -2px 0 var(--pulse-fill);
+}
+
+.drag-handle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 26px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: grab;
+}
+
+.drag-handle svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.site-row:hover .drag-handle,
+.drag-handle:focus-visible {
+  color: var(--ink);
 }
 
 .site-icon {
@@ -625,4 +664,82 @@ img[data-tone='dark'] {
 
 .in-popout .icon-dock {
   display: block;
+}
+
+/* Tips: a dimmed panel with a cut-out around the part being explained, and
+   a card with the tip. */
+.tips-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.tips-layer.dim {
+  background: rgb(10 14 30 / 0.55);
+}
+
+.tips-spot {
+  position: fixed;
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgb(10 14 30 / 0.55);
+  outline: 2px solid var(--pulse-fill);
+  pointer-events: none;
+  transition: left 180ms ease, top 180ms ease, width 180ms ease, height 180ms ease;
+}
+
+.tips-card {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+.tips-count {
+  margin: 0 0 4px;
+  color: var(--pulse);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tips-card h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.tips-card h2:focus {
+  outline: none;
+}
+
+.tips-text {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.tips-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tips-nav {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.tips-buttons .button[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tips-spot {
+    transition: none;
+  }
 }

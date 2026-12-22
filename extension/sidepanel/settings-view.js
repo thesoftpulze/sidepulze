@@ -1,5 +1,6 @@
 // The settings view inside the panel: the site list (on/off, order, edit,
-// remove), the add form, export and import, and the keyboard shortcut.
+// remove), the add form, export and import, the keyboard shortcut, tips and
+// reset.
 // Every change is saved to storage; the panel and the background worker
 // pick it up from there.
 
@@ -23,13 +24,11 @@ function iconButton(label, path, onClick, { disabled = false } = {}) {
 }
 
 const ICONS = {
-  up: 'M12 19V5M6 11l6-6 6 6',
-  down: 'M12 5v14M6 13l6 6 6-6',
   edit: 'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4',
   remove: 'M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13',
 };
 
-export function createSettingsView({ getSites, getIcons, onAdded }) {
+export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) {
   const list = $('site-list');
   const addForm = $('add-form');
   let editingId = null;
@@ -39,6 +38,8 @@ export function createSettingsView({ getSites, getIcons, onAdded }) {
     await saveSites(sites);
   }
 
+  let focusHandleOf = null; // after a keyboard move, focus that row's handle again
+
   function move(id, offset) {
     const sites = [...getSites()];
     const from = sites.findIndex((site) => site.id === id);
@@ -46,7 +47,14 @@ export function createSettingsView({ getSites, getIcons, onAdded }) {
     if (from < 0 || to < 0 || to >= sites.length) return;
     const [site] = sites.splice(from, 1);
     sites.splice(to, 0, site);
+    focusHandleOf = id;
     save(sites);
+  }
+
+  function clearDropMarks() {
+    for (const row of list.querySelectorAll('.drop-before, .drop-after')) {
+      row.classList.remove('drop-before', 'drop-after');
+    }
   }
 
   async function setEnabled(site, enabled, checkbox) {
@@ -111,28 +119,62 @@ export function createSettingsView({ getSites, getIcons, onAdded }) {
       return row;
     }
 
+    // Drag a row up or down to change the order. It lands above or below the
+    // row it's dropped on, depending on which half it was over.
     row.draggable = true;
     row.addEventListener('dragstart', (event) => {
       dragId = site.id;
       row.classList.add('dragging');
       event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', site.name);
     });
     row.addEventListener('dragend', () => {
       dragId = null;
       row.classList.remove('dragging');
+      clearDropMarks();
     });
     row.addEventListener('dragover', (event) => {
-      if (dragId && dragId !== site.id) event.preventDefault();
+      if (!dragId || dragId === site.id) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      const box = row.getBoundingClientRect();
+      const below = event.clientY > box.top + box.height / 2;
+      clearDropMarks();
+      row.classList.add(below ? 'drop-after' : 'drop-before');
+    });
+    row.addEventListener('dragleave', (event) => {
+      if (!row.contains(event.relatedTarget)) row.classList.remove('drop-before', 'drop-after');
     });
     row.addEventListener('drop', (event) => {
+      if (!dragId || dragId === site.id) return;
       event.preventDefault();
+      const below = row.classList.contains('drop-after');
+      clearDropMarks();
       const sites = [...getSites()];
       const from = sites.findIndex((item) => item.id === dragId);
-      const to = sites.findIndex((item) => item.id === site.id);
-      if (from < 0 || to < 0) return;
+      let to = sites.findIndex((item) => item.id === site.id) + (below ? 1 : 0);
+      if (from < 0) return;
+      if (from < to) to -= 1;
+      if (to === from) return;
       const [moved] = sites.splice(from, 1);
       sites.splice(to, 0, moved);
       save(sites);
+    });
+
+    // The handle shows the row can be dragged. With the keyboard, focus it
+    // and press the up or down arrow to move the site.
+    const handle = document.createElement('button');
+    handle.type = 'button';
+    handle.className = 'drag-handle';
+    handle.title = `Drag to Move ${site.name}`;
+    handle.setAttribute('aria-label', `Move ${site.name}. Press the up or down arrow to move it, ${index + 1} of ${count}.`);
+    handle.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg>';
+    handle.addEventListener('keydown', (event) => {
+      const offset = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+      if (!offset) return;
+      event.preventDefault();
+      move(site.id, offset);
     });
 
     const icon = siteIcon(site, 'site-icon', getIcons()[site.id]);
@@ -162,10 +204,6 @@ export function createSettingsView({ getSites, getIcons, onAdded }) {
 
     const actions = document.createElement('div');
     actions.className = 'site-actions';
-    actions.append(
-      iconButton(`Move ${site.name} Up`, ICONS.up, () => move(site.id, -1), { disabled: index === 0 }),
-      iconButton(`Move ${site.name} Down`, ICONS.down, () => move(site.id, 1), { disabled: index === count - 1 }),
-    );
     if (!site.builtIn) {
       actions.append(
         iconButton(`Edit ${site.name}`, ICONS.edit, () => {
@@ -193,13 +231,17 @@ export function createSettingsView({ getSites, getIcons, onAdded }) {
       );
     }
 
-    row.append(icon, label, toggle, actions);
+    row.append(handle, icon, label, toggle, actions);
     return row;
   }
 
   function render() {
     const sites = getSites();
     list.replaceChildren(...sites.map((site, index) => renderRow(site, index, sites.length)));
+    if (focusHandleOf) {
+      list.querySelector(`[data-site-id="${CSS.escape(focusHandleOf)}"] .drag-handle`)?.focus();
+      focusHandleOf = null;
+    }
   }
 
   // Live preview while typing: the site's icon (or its first letter) and the
@@ -276,6 +318,36 @@ export function createSettingsView({ getSites, getIcons, onAdded }) {
   });
   $('shortcut-button').addEventListener('click', () => {
     chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+  });
+
+  $('tips-button').addEventListener('click', () => onShowTips?.());
+
+  // Reset asks on the spot first, like removing a site. Clearing storage puts
+  // back the built-in sites and forgets everything else, then the panel
+  // starts again.
+  const resetRow = $('reset-row');
+  const resetButton = $('reset-button');
+  resetButton.addEventListener('click', () => {
+    const confirmRow = document.createElement('div');
+    confirmRow.className = 'button-row';
+    const yes = document.createElement('button');
+    yes.type = 'button';
+    yes.className = 'button danger';
+    yes.textContent = 'Reset Now';
+    yes.addEventListener('click', async () => {
+      await chrome.storage.local.clear();
+      location.reload();
+    });
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'button';
+    no.textContent = 'Keep My Sites';
+    no.addEventListener('click', () => {
+      resetRow.replaceChildren(resetButton);
+      resetButton.focus();
+    });
+    resetRow.replaceChildren(yes, no);
+    no.focus();
   });
 
   $('version').textContent = chrome.runtime.getManifest().version;

@@ -28,6 +28,7 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 > • Close the panel and come back later to the same tab and the same page, or pop SidePulze out into its own window and minimize it to keep everything loaded.
 > • Export your site list and import it on another browser.
 > • Open the panel with Alt+Shift+S, or a shortcut you choose.
+> • A short tour of tips the first time you open it, and Reset to Defaults whenever you want a fresh start.
 >
 > How to Start
 > 1. Sign in to your sites in a normal tab, as you always do.
@@ -71,9 +72,9 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 |---|---|---|
 | Store icon | 128×128 | `extension/icons/icon-128.png` |
 | Small promo tile | 440×280 | `store/promo-tile-440x280.png` |
-| Screenshots | 1280×800, 1 to 5 | `screenshot-1-sites.png`, `screenshot-2-add.png` ready; take 1 or 2 more in Chrome |
+| Screenshots | 1280×800, 1 to 5 | `screenshot-1-sites.png`, `screenshot-2-add.png`, `screenshot-3-tips.png` ready; take 1 or 2 more in Chrome |
 
-The two ready screenshots show the real settings view. Add one or two taken in Chrome at 1280×800 with the panel open beside a real page, for example:
+The three ready screenshots show the real settings view and the tips. Add one or two taken in Chrome at 1280×800 with the panel open beside a real page, for example:
 
 1. A notes or mail site open in the panel beside a page you're working on.
 2. An AI chat in the panel, mid-conversation.

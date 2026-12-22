@@ -26,6 +26,22 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] Drag a tab to another place in the tab bar: a teal line shows where it lands, and the order sticks after closing and reopening the panel.
 - [ ] Dropping a tab on itself, or next to where it already is, changes nothing.
 
+## Tips
+
+- [ ] On a fresh install (or after Reset to Defaults), the tips open by themselves and point at each part of the tab bar in turn.
+- [ ] Next, Back, the arrow keys, Skip Tips and Esc all work, and the tips don't open again on the next visit.
+- [ ] Settings > Show Tips opens them again from the first tip.
+
+## Settings List Order
+
+- [ ] Drag a site up or down in the settings list: a line shows where it lands, and the tab bar follows.
+- [ ] Focus a row's handle with Tab and press the up or down arrow: the site moves and the handle keeps focus.
+
+## Reset to Defaults
+
+- [ ] Reset to Defaults asks once more (Reset Now or Keep My Sites). Keep My Sites changes nothing.
+- [ ] Reset Now brings back the built-in sites in their first order, removes added sites, and the tips open again.
+
 ## Pop-out Window
 
 - [ ] The pop-out button opens SidePulze in its own window at the right of the screen and closes the side panel.
@@ -41,7 +57,7 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] Turn a built-in off: its tab disappears. Turn it back on: it returns.
 - [ ] Add a site (for example `notion.so`): access prompt, new tab at the end, the site loads.
 - [ ] Edit the site's address: the tab reloads on the new address.
-- [ ] Drag a site to a new place, and use the arrow buttons: the tab bar follows the order, and the order survives reopening the panel.
+- [ ] Drag a site to a new place: the tab bar follows the order, and the order survives reopening the panel.
 - [ ] Remove the added site: its tab goes away.
 - [ ] Export sites, change something, import the file: the list comes back as exported.
 - [ ] Turn every site off: the panel shows "No sites are turned on" with an Open settings button.

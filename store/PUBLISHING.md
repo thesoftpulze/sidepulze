@@ -21,7 +21,7 @@ Copy each answer from [listing.md](listing.md).
 | Dashboard tab | What to enter |
 |---|---|
 | Store listing | Description, category, language, website and support links from listing.md. Icon: the 128px icon is read from the zip. |
-| Store listing → Graphic assets | Screenshots: `screenshot-1-sites.png`, `screenshot-2-add.png`, plus one or two you take in Chrome (1280×800) of a real site open in the panel. Small promo tile: `promo-tile-440x280.png`. |
+| Store listing → Graphic assets | Screenshots: `screenshot-1-sites.png`, `screenshot-2-add.png`, `screenshot-3-tips.png`, plus one or two you take in Chrome (1280×800) of a real site open in the panel. Small promo tile: `promo-tile-440x280.png`. |
 | Privacy | Single purpose, one justification per permission, host permission justification, "No" to remote code, no data collected, the three certifications, and the privacy policy URL. |
 | Distribution | Free, public, all regions. |
 

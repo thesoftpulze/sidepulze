@@ -63,7 +63,7 @@
 
         <section class="settings-group" aria-labelledby="sites-title">
           <h2 id="sites-title">Sites</h2>
-          <p class="hint">Turn sites on or off. Drag a site, or use its arrows, to change the tab order.</p>
+          <p class="hint">Turn sites on or off. Drag a site up or down to change the tab order.</p>
           <ul id="site-list" class="site-list"></ul>
         </section>
 
@@ -83,6 +83,23 @@
           <h2 id="shortcut-title">Keyboard Shortcut</h2>
           <p class="hint" id="shortcut-text">Open SidePulze with a keyboard shortcut.</p>
           <button id="shortcut-button" class="button" type="button">Change Shortcut</button>
+        </section>
+
+        <section class="settings-group" aria-labelledby="tips-title">
+          <h2 id="tips-title">Tips</h2>
+          <p class="hint">A quick tour of the tab bar and what each button does.</p>
+          <button id="tips-button" class="button" type="button">Show Tips</button>
+        </section>
+
+        <section class="settings-group" aria-labelledby="reset-title">
+          <h2 id="reset-title">Reset SidePulze</h2>
+          <p class="hint">
+            Go back to the built-in sites in their first order. This removes the sites you added and forgets the
+            page each site was on. Export your sites first if you want to keep them.
+          </p>
+          <div id="reset-row" class="button-row">
+            <button id="reset-button" class="button danger" type="button">Reset to Defaults</button>
+          </div>
         </section>
 
         <footer class="settings-footer">

@@ -2,6 +2,17 @@
 
 What changed in each version of SidePulze. New changes go under **Unreleased**; the release action turns that heading into the version number and uses it as the release notes.
 
+## Unreleased
+
+### Added
+
+- Tips: a short tour of the tab bar opens the first time you use SidePulze. Skip it, move forward and back, and open it again from Settings > Show Tips.
+- Reset to Defaults in settings puts back the built-in sites and removes the ones you added, after asking once more.
+
+### Changed
+
+- Change the order in the settings site list by dragging a site up or down. The arrow buttons are gone; each row has a drag handle, and with the keyboard you focus the handle and press the up or down arrow.
+
 ## 1.3.0 (2026-12-22)
 
 ### Added

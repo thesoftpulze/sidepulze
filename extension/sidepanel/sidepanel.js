@@ -6,6 +6,7 @@ import { loadState } from '../shared/state.js';
 import { createTabs } from './tabs.js';
 import { createSettingsView } from './settings-view.js';
 import { backToSidePanel, closePopout, inPopout, openPopout, trackReturnWindow } from './popout.js';
+import { showTips, tipsSeen } from './tips.js';
 
 const settingsButton = document.getElementById('settings-button');
 const settingsPanel = document.getElementById('settings');
@@ -33,6 +34,10 @@ const settingsView = createSettingsView({
   getIcons: () => siteIcons,
   // A newly added site opens straight away, once the site list updates.
   onAdded: (siteId) => (pendingSiteId = siteId),
+  onShowTips: () => {
+    showSettings(false);
+    showTips({ inPopout });
+  },
 });
 
 async function init() {
@@ -118,6 +123,9 @@ async function init() {
   });
 
   tabs.setSites(sites.filter((site) => site.enabled), state.activeSiteId);
+
+  // The tips open by themselves once, the first time the panel opens.
+  if (!(await tipsSeen())) setTimeout(() => showTips({ inPopout }), 400);
 }
 
 init();
