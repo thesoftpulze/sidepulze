@@ -23,6 +23,7 @@ Text and answers to paste into the Chrome Web Store developer dashboard when sub
 > What You Get
 > • A tab for each site. Switching tabs never reloads anything, so you keep your place and your half-typed message.
 > • Add any website and drag tabs into your order.
+> • Right-click a tab to reload it, go back to its start page, or copy its address.
 > • AI chats ready to go: ChatGPT, Claude, DeepSeek and Gemini built in, with Grok and Le Chat one switch away.
 > • Close the panel and come back later to the same tab and the same page, or pop SidePulze out into its own window and minimize it to keep everything loaded.
 > • Export your site list and import it on another browser.
