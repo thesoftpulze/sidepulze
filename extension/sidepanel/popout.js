@@ -3,11 +3,51 @@
 // which keeps every site exactly as it was. There is at most one such window;
 // asking again brings the existing one back. From the window, "Back to Side
 // Panel" reopens the side panel in the browser window you used last and
-// closes the pop-out.
+// closes the pop-out. The window has two widths: Wide (a setting, 400 by
+// default) and Narrow, a thin strip of tab icons at the edge of the screen.
 
 const WINDOW_KEY = 'popoutWindowId';
 const RETURN_KEY = 'popoutReturnWindowId';
-const WIDTH = 420;
+const WIDTH_KEY = 'popoutWidth';
+export const DEFAULT_WIDE_WIDTH = 400;
+export const MIN_WIDE_WIDTH = 360;
+export const MAX_WIDE_WIDTH = 1200;
+// Narrow asks for a thin strip; Chrome may keep the window a little wider.
+const NARROW_WIDTH = 64;
+/** Below this width the panel shows the narrow strip of tab icons. */
+export const NARROW_BELOW = 240;
+
+/** The width the pop-out window opens at, and goes back to from Narrow. */
+export async function wideWidth() {
+  const { [WIDTH_KEY]: width } = await chrome.storage.local.get(WIDTH_KEY);
+  return Number.isFinite(width) ? Math.min(MAX_WIDE_WIDTH, Math.max(MIN_WIDE_WIDTH, width)) : DEFAULT_WIDE_WIDTH;
+}
+
+export async function saveWideWidth(width) {
+  const clean = Math.min(MAX_WIDE_WIDTH, Math.max(MIN_WIDE_WIDTH, Math.round(width)));
+  await chrome.storage.local.set({ [WIDTH_KEY]: clean });
+  return clean;
+}
+
+/** True while the pop-out window is narrow enough to show only icons. */
+export function isNarrow() {
+  return window.innerWidth < NARROW_BELOW;
+}
+
+/**
+ * Switches the pop-out window between Wide and Narrow, keeping its right
+ * edge where it is, so it stays docked to the side of the screen.
+ */
+export async function setNarrow(narrow) {
+  const win = await chrome.windows.getCurrent();
+  const right = (win.left ?? 0) + (win.width ?? 0);
+  const width = narrow ? NARROW_WIDTH : await wideWidth();
+  await chrome.windows.update(win.id, {
+    state: 'normal',
+    width,
+    left: Math.max(screen.availLeft ?? 0, right - width),
+  });
+}
 
 /** True when this page is running in the pop-out window, not the side panel. */
 export const inPopout = new URLSearchParams(location.search).get('mode') === 'window';
@@ -81,12 +121,13 @@ export async function openPopout() {
   const from = await chrome.windows.getCurrent();
   await chrome.storage.session.set({ [RETURN_KEY]: from.id });
   const height = Math.min(900, screen.availHeight);
+  const width = await wideWidth();
   const created = await chrome.windows.create({
     url: chrome.runtime.getURL('sidepanel/sidepanel.html?mode=window'),
     type: 'popup',
-    width: WIDTH,
+    width,
     height,
-    left: Math.max(0, screen.availLeft + screen.availWidth - WIDTH),
+    left: Math.max(0, screen.availLeft + screen.availWidth - width),
     top: screen.availTop,
     focused: true,
   });

@@ -21,6 +21,12 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] Open a specific chat in two sites, close the panel, reopen it: same tab, same chats.
 - [ ] Restart the browser and open the panel: same again.
 
+## Narrow Tab Bar
+
+- [ ] Drag the side panel narrow: tabs that don't fit go behind a +N button; widening it brings them back.
+- [ ] The +N menu lists the hidden sites with their icons; picking one opens it and keeps its tab in the bar.
+- [ ] In the pop-out's Narrow layout there is no +N button; every site shows as a tile.
+
 ## Reorder Tabs
 
 - [ ] Drag a tab to another place in the tab bar: a teal line shows where it lands, and the order sticks after closing and reopening the panel.
@@ -57,7 +63,22 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] In the pop-out window, the same button reads Back to Side Panel. Clicking it opens the side panel in the last browser window you used and closes the pop-out window.
 - [ ] With the pop-out window open, opening the side panel from the toolbar or with the shortcut closes the pop-out window.
 
+## Pop-Out Widths
+
+- [ ] The pop-out window opens 400 pixels wide, or at the Wide Width set in settings.
+- [ ] The arrow button shrinks the window to Chrome's narrowest size, showing sites as tiles with names, keeping its right edge in place; nothing reloads.
+- [ ] Clicking a tile opens the window wide on that site; the arrow button also goes back to wide.
+
+## Update Check
+
+- [ ] Loaded from a folder, settings shows an Updates group with Check for Updates on.
+- [ ] With an older version in the folder (edit the manifest's version to 1.0.0 and reload), opening the panel shows the orange dot on the settings button and "SidePulze x.y.z is out" at the top of settings; both links open.
+- [ ] Check Now with the current version says you have the newest version.
+- [ ] Turning Check for Updates off hides the dot and the note, and reopening the panel makes no request (DevTools Network tab of the panel).
+
 ## Settings
+
+- [ ] Add a Site is folded; clicking its heading opens it, and + opens it and puts the cursor in the address box.
 
 - [x] Turn Grok on: the browser asks for access; after Allow, its tab appears. Loads (Ashok, 2026-12-22).
 - [x] Turn Le Chat on and note whether it loads. Loads (Ashok, 2026-12-22).

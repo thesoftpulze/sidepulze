@@ -8,7 +8,16 @@
   </head>
   <body>
     <header id="bar">
+      <div class="rail-head" aria-hidden="true">
+        <img src="../icons/icon-32.png" alt="" />
+        <span>SidePulze</span>
+      </div>
       <nav id="tab-bar" role="tablist" aria-label="Sites"></nav>
+      <button id="more-tabs" class="bar-button more-tabs" type="button" aria-haspopup="menu" hidden>
+        <span class="more-count" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+        <span class="visually-hidden more-label"></span>
+      </button>
       <button id="add-button" class="bar-button" type="button" title="Add a Site">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         <span class="visually-hidden">Add a Site</span>
@@ -23,6 +32,12 @@
           <path d="M15 4v16M8 12h4M10 10l2 2-2 2" />
         </svg>
         <span class="visually-hidden">Open in Its Own Window</span>
+      </button>
+      <button id="width-button" class="bar-button" type="button" title="Narrow" hidden>
+        <svg class="icon-narrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6" /></svg>
+        <svg class="icon-wide" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6" /></svg>
+        <span class="visually-hidden">Narrow</span>
+        <span class="width-label" aria-hidden="true">Wide</span>
       </button>
       <button id="settings-button" class="bar-button" type="button" aria-pressed="false" title="Settings">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -40,8 +55,17 @@
       <div class="settings-inner">
         <h1 id="settings-title">Settings</h1>
 
-        <form id="add-form" class="add-card" novalidate aria-labelledby="add-title">
-          <h2 id="add-title">Add a Site</h2>
+        <div id="update-note" class="update-note" role="status" hidden>
+          <p><strong id="update-title"></strong> <span id="update-text"></span></p>
+          <p class="update-links">
+            <a id="update-howto" target="_blank" rel="noopener">How to Update</a>
+            <a id="update-changes" target="_blank" rel="noopener">What's New</a>
+          </p>
+        </div>
+
+        <details id="add-details" class="add-card">
+        <summary><h2 id="add-title">Add a Site</h2></summary>
+        <form id="add-form" class="add-form" novalidate aria-labelledby="add-title">
           <div class="add-field">
             <span class="add-preview" aria-hidden="true"></span>
             <input
@@ -60,6 +84,7 @@
           <p class="form-error" role="alert" hidden></p>
           <button class="button primary wide" type="submit">Add Site</button>
         </form>
+        </details>
 
         <section class="settings-group" aria-labelledby="sites-title">
           <h2 id="sites-title">Sites</h2>
@@ -83,6 +108,39 @@
           <h2 id="shortcut-title">Keyboard Shortcut</h2>
           <p class="hint" id="shortcut-text">Open SidePulze with a keyboard shortcut.</p>
           <button id="shortcut-button" class="button" type="button">Change Shortcut</button>
+        </section>
+
+        <section class="settings-group" aria-labelledby="window-title">
+          <h2 id="window-title">Pop-Out Window</h2>
+          <p class="hint">
+            The pop-out window has two widths. Wide shows your sites; Narrow shows only their icons along the edge of the
+            screen. Switch with the arrow button in the window, or click an icon to open it wide.
+          </p>
+          <label class="inline-field">
+            <span>Wide Width</span>
+            <input id="wide-width" type="number" min="360" max="1200" step="10" inputmode="numeric" />
+            <span class="unit">pixels</span>
+          </label>
+          <p id="width-message" class="form-note" role="status" hidden></p>
+        </section>
+
+        <section class="settings-group" aria-labelledby="updates-title">
+          <h2 id="updates-title">Updates</h2>
+          <p class="hint" id="updates-hint">
+            While SidePulze is installed from a folder, Chrome can't update it. Once a day, SidePulze can ask GitHub for
+            the newest version number and tell you here. Nothing about you or your sites is sent.
+          </p>
+          <label class="switch-row">
+            <span>Check for Updates</span>
+            <span class="toggle">
+              <input id="update-switch" type="checkbox" aria-label="Check for updates" />
+              <span class="toggle-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <div class="button-row">
+            <button id="update-now" class="button" type="button">Check Now</button>
+          </div>
+          <p id="update-status" class="form-note" role="status" hidden></p>
         </section>
 
         <section class="settings-group" aria-labelledby="tips-title">

@@ -14,8 +14,8 @@ function close() {
 }
 
 /**
- * Shows a menu at (x, y). Each item is { label, run } or the string
- * 'separator'. `returnFocus` gets focus back when the menu closes.
+ * Shows a menu at (x, y). Each item is { label, run, icon? } or the string
+ * 'separator'. `icon` is an element shown before the label. `returnFocus` gets focus back when the menu closes.
  */
 export function showMenu(x, y, items, returnFocus) {
   close();
@@ -36,7 +36,15 @@ export function showMenu(x, y, items, returnFocus) {
     button.type = 'button';
     button.role = 'menuitem';
     button.tabIndex = -1;
-    button.textContent = item.label;
+    if (item.icon) {
+      button.classList.add('with-icon');
+      const label = document.createElement('span');
+      label.textContent = item.label;
+      button.append(item.icon, label);
+    } else {
+      button.textContent = item.label;
+    }
+    if (item.current) button.setAttribute('aria-current', 'true');
     button.addEventListener('click', () => {
       close();
       item.run();

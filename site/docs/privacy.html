@@ -35,7 +35,7 @@
       </nav>
       <main id="main" class="prose">
 <h1>Permissions and Privacy</h1>
-<p class="lede">SidePulze collects nothing. It has no server, no account and no analytics. Here is what each permission it asks for is used for.</p>
+<p class="lede">SidePulze collects nothing. It has no server, no account and no analytics. Here is what each permission it asks for is used for, and the one request SidePulze makes by itself.</p>
 
 <h2>Permissions</h2>
 <table>
@@ -57,6 +57,10 @@
 <h2>The Script Inside Each Site</h2>
 <p>When a site loads in the panel, a short script tells the panel the address of the page you're on, so the panel can reopen it next time and can tell when a site failed to load. Along with the address it passes on the address of the site's icon, from the page's own icon tag. It does nothing else: it doesn't read the page's content, your messages or your login. In a normal browser tab it doesn't run at all.</p>
 <p>The script is <a href="https://github.com/thesoftpulze/sidepulze/blob/main/extension/content/url-reporter.js">about 30 lines long</a> if you'd like to check.</p>
+
+<h2>The Update Check</h2>
+<p>When SidePulze is installed from a folder, it asks GitHub once a day for the number of the newest release, so it can tell you when there's an update. That is the only request SidePulze makes by itself. It goes to <code>api.github.com</code>, sends no cookies, and carries nothing about you or your sites. GitHub sees the request as it sees any visit, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>. You can turn it off in settings under <strong>Updates</strong>. A copy from the Chrome Web Store never checks, because the store updates it.</p>
+<p>The check is <a href="https://github.com/thesoftpulze/sidepulze/blob/main/extension/shared/updates.js">a short file</a> if you'd like to read it.</p>
 
 <h2>What Stays Where</h2>
 <ul>

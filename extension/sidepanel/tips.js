@@ -25,7 +25,7 @@ function steps({ inPopout, shortcut }) {
       ? {
           target: '#popout-button',
           title: 'Back to the Side Panel',
-          text: 'This window keeps every site loaded while it is minimized. Click this button to go back to the side panel.',
+          text: 'This window keeps every site loaded while it is minimized. The arrow button next to it switches the window to a narrow strip of icons and back. Click this button to go back to the side panel.',
         }
       : {
           target: '#popout-button',
