@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SidePulze",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Keep your favourite sites open in the browser side panel, logged in, one tab each. Free and MIT, by The SoftPulze.",
   "homepage_url": "https://thesoftpulze.github.io/sidepulze/",
   "minimum_chrome_version": "116",
