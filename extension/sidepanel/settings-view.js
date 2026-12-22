@@ -93,14 +93,34 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
 
   // Turns a picture the user picked into a small square PNG, so it stays
   // light enough to keep with the site list.
+  // Chrome can't decode SVG with createImageBitmap, so an SVG is drawn
+  // through an <img> first. Either way the result is a plain PNG.
+  async function loadPicture(file) {
+    if (file.type !== 'image/svg+xml') return createImageBitmap(file);
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      if (!img.naturalWidth || !img.naturalHeight) {
+        // An SVG without its own size: draw it as a square.
+        img.width = 64;
+        img.height = 64;
+      }
+      return img;
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  }
+
   async function iconFromFile(file) {
-    const bitmap = await createImageBitmap(file);
+    const bitmap = await loadPicture(file);
     const size = 64;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
     const context = canvas.getContext('2d');
-    const scale = Math.max(size / bitmap.width, size / bitmap.height);
+    const scale = Math.max(size / (bitmap.width || size), size / (bitmap.height || size));
     const width = bitmap.width * scale;
     const height = bitmap.height * scale;
     context.drawImage(bitmap, (size - width) / 2, (size - height) / 2, width, height);
