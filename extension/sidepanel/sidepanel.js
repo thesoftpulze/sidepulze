@@ -5,7 +5,7 @@ import { loadSites, onSitesChanged, saveSites } from '../shared/settings.js';
 import { loadState } from '../shared/state.js';
 import { createTabs } from './tabs.js';
 import { createSettingsView } from './settings-view.js';
-import { inPopout, openPopout } from './popout.js';
+import { backToSidePanel, closePopout, inPopout, openPopout, trackReturnWindow } from './popout.js';
 
 const settingsButton = document.getElementById('settings-button');
 const settingsPanel = document.getElementById('settings');
@@ -71,12 +71,28 @@ async function init() {
   });
 
   // In the side panel, the pop-out button opens SidePulze in its own window
-  // and closes the panel. In that window the button isn't needed.
+  // and closes the panel. In that window the same button goes back to the
+  // side panel. Opening the side panel closes any pop-out window, so only one
+  // SidePulze runs at a time.
   const popoutButton = document.getElementById('popout-button');
   if (inPopout) {
-    popoutButton.hidden = true;
     document.title = 'SidePulze';
+    document.body.classList.add('in-popout');
+    const label = 'Back to Side Panel';
+    popoutButton.title = label;
+    popoutButton.querySelector('.visually-hidden').textContent = label;
+    trackReturnWindow();
+    popoutButton.addEventListener('click', async () => {
+      try {
+        if (!(await backToSidePanel())) {
+          popoutButton.title = 'Open a Browser Window First';
+        }
+      } catch (error) {
+        console.warn('SidePulze: could not open the side panel', error);
+      }
+    });
   } else {
+    closePopout();
     popoutButton.addEventListener('click', async () => {
       await openPopout();
       window.close();

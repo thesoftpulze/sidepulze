@@ -603,3 +603,13 @@ img[data-tone='dark'] {
     transition: none;
   }
 }
+
+/* The pop-out button turns into Back to Side Panel in the pop-out window. */
+.icon-dock,
+.in-popout .icon-popout {
+  display: none;
+}
+
+.in-popout .icon-dock {
+  display: block;
+}

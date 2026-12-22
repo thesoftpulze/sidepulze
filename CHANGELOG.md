@@ -4,6 +4,10 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 ## Unreleased
 
+### Added
+
+- Back to Side Panel: in the pop-out window, the pop-out button turns into a button that opens the side panel again and closes the window. Opening the side panel any other way also closes the pop-out window, so only one SidePulze runs at a time.
+
 ### Fixed
 
 - Icons drawn only in white, like ChatGPT's, now sit on a small dark tile in the light theme so you can see them. Icons drawn only in black get a light tile in the dark theme.

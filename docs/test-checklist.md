@@ -26,6 +26,8 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] The pop-out button opens SidePulze in its own window at the right of the screen and closes the side panel.
 - [ ] Type a message in a site, minimize the window, restore it: the message is still there and nothing reloaded.
 - [ ] Clicking the pop-out button again (from the side panel) brings back the same window, not a second one.
+- [ ] In the pop-out window, the same button reads Back to Side Panel. Clicking it opens the side panel in the last browser window you used and closes the pop-out window.
+- [ ] With the pop-out window open, opening the side panel from the toolbar or with the shortcut closes the pop-out window.
 
 ## Settings
 
