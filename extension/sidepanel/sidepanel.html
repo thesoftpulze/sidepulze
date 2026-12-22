@@ -24,6 +24,11 @@
         </svg>
         <span class="visually-hidden">Open in Its Own Window</span>
       </button>
+      <button id="width-button" class="bar-button" type="button" title="Narrow" hidden>
+        <svg class="icon-narrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6" /></svg>
+        <svg class="icon-wide" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6" /></svg>
+        <span class="visually-hidden">Narrow</span>
+      </button>
       <button id="settings-button" class="bar-button" type="button" aria-pressed="false" title="Settings">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
@@ -40,8 +45,9 @@
       <div class="settings-inner">
         <h1 id="settings-title">Settings</h1>
 
-        <form id="add-form" class="add-card" novalidate aria-labelledby="add-title">
-          <h2 id="add-title">Add a Site</h2>
+        <details id="add-details" class="add-card">
+        <summary><h2 id="add-title">Add a Site</h2></summary>
+        <form id="add-form" class="add-form" novalidate aria-labelledby="add-title">
           <div class="add-field">
             <span class="add-preview" aria-hidden="true"></span>
             <input
@@ -60,6 +66,7 @@
           <p class="form-error" role="alert" hidden></p>
           <button class="button primary wide" type="submit">Add Site</button>
         </form>
+        </details>
 
         <section class="settings-group" aria-labelledby="sites-title">
           <h2 id="sites-title">Sites</h2>
@@ -83,6 +90,20 @@
           <h2 id="shortcut-title">Keyboard Shortcut</h2>
           <p class="hint" id="shortcut-text">Open SidePulze with a keyboard shortcut.</p>
           <button id="shortcut-button" class="button" type="button">Change Shortcut</button>
+        </section>
+
+        <section class="settings-group" aria-labelledby="window-title">
+          <h2 id="window-title">Pop-Out Window</h2>
+          <p class="hint">
+            The pop-out window has two widths. Wide shows your sites; Narrow shows only their icons along the edge of the
+            screen. Switch with the arrow button in the window, or click an icon to open it wide.
+          </p>
+          <label class="inline-field">
+            <span>Wide Width</span>
+            <input id="wide-width" type="number" min="360" max="1200" step="10" inputmode="numeric" />
+            <span class="unit">pixels</span>
+          </label>
+          <p id="width-message" class="form-note" role="status" hidden></p>
         </section>
 
         <section class="settings-group" aria-labelledby="tips-title">

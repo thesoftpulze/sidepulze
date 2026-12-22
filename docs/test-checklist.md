@@ -57,7 +57,16 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] In the pop-out window, the same button reads Back to Side Panel. Clicking it opens the side panel in the last browser window you used and closes the pop-out window.
 - [ ] With the pop-out window open, opening the side panel from the toolbar or with the shortcut closes the pop-out window.
 
+## Pop-Out Widths
+
+- [ ] The pop-out window opens 400 pixels wide, or at the Wide Width set in settings.
+- [ ] The arrow button makes the window a narrow strip of icons at the screen edge, keeping its right edge in place; nothing reloads.
+- [ ] Clicking an icon in the strip opens the window wide on that site; the arrow button also goes back to wide.
+- [ ] Note the narrowest width Chrome allows for the window, in case the strip looks too wide.
+
 ## Settings
+
+- [ ] Add a Site is folded; clicking its heading opens it, and + opens it and puts the cursor in the address box.
 
 - [x] Turn Grok on: the browser asks for access; after Allow, its tab appears. Loads (Ashok, 2026-12-22).
 - [x] Turn Le Chat on and note whether it loads. Loads (Ashok, 2026-12-22).

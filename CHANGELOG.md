@@ -2,6 +2,17 @@
 
 What changed in each version of SidePulze. New changes go under **Unreleased**; the release action turns that heading into the version number and uses it as the release notes.
 
+## Unreleased
+
+### Added
+
+- The pop-out window has two widths, Wide and Narrow, switched with an arrow button. Narrow is a thin strip of tab icons at the edge of the screen with every site still loaded; click an icon to open it wide.
+- Set how wide the pop-out window opens in settings, under Pop-Out Window. It now opens 400 pixels wide by default.
+
+### Changed
+
+- Add a Site in settings folds away. Click its heading to open it, or use the + button.
+
 ## 1.5.0 (2026-12-22)
 
 ### Added

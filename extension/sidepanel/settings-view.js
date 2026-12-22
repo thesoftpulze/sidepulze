@@ -9,6 +9,7 @@ import { ICON_COLORS, buildCustomSite, cleanCustomIcon, exportSites, importSites
 import { hasAccess, requestAccess } from '../shared/permissions.js';
 import { siteIcon } from './site-icon.js';
 import { showMenu } from './context-menu.js';
+import { MAX_WIDE_WIDTH, MIN_WIDE_WIDTH, saveWideWidth, wideWidth } from './popout.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -528,7 +529,30 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
 
   $('version').textContent = chrome.runtime.getManifest().version;
 
+  // Pop-out window: the width it opens at, and goes back to from Narrow.
+  const widthInput = $('wide-width');
+  const widthMessage = $('width-message');
+  wideWidth().then((width) => (widthInput.value = String(width)));
+  widthInput.addEventListener('change', async () => {
+    const asked = Number(widthInput.value);
+    if (!Number.isFinite(asked) || !widthInput.value) {
+      widthInput.value = String(await wideWidth());
+      return;
+    }
+    const saved = await saveWideWidth(asked);
+    widthInput.value = String(saved);
+    widthMessage.textContent =
+      saved === asked
+        ? `Saved. The pop-out window opens ${saved} pixels wide.`
+        : `Width can be ${MIN_WIDE_WIDTH} to ${MAX_WIDE_WIDTH} pixels, so it's set to ${saved}.`;
+    widthMessage.hidden = false;
+  });
+
+  // Add a Site folds away once you know it's there; the + button opens it.
+  const addDetails = $('add-details');
+
   function focusAdd() {
+    addDetails.open = true;
     addForm.url.focus();
   }
 

@@ -5,7 +5,7 @@ import { loadSites, onSitesChanged, saveSites } from '../shared/settings.js';
 import { loadState } from '../shared/state.js';
 import { createTabs } from './tabs.js';
 import { createSettingsView } from './settings-view.js';
-import { backToSidePanel, closePopout, inPopout, openPopout, trackReturnWindow } from './popout.js';
+import { backToSidePanel, closePopout, inPopout, isNarrow, openPopout, setNarrow, trackReturnWindow } from './popout.js';
 import { showTips, tipsSeen } from './tips.js';
 
 const settingsButton = document.getElementById('settings-button');
@@ -96,6 +96,22 @@ async function init() {
       } catch (error) {
         console.warn('SidePulze: could not open the side panel', error);
       }
+    });
+    // Wide and Narrow: one button switches the window between your sites and
+    // a thin strip of their icons. Clicking an icon in the strip opens the
+    // window wide again on that site.
+    const widthButton = document.getElementById('width-button');
+    widthButton.hidden = false;
+    const showWidthLabel = () => {
+      const label = isNarrow() ? 'Wide' : 'Narrow';
+      widthButton.title = label;
+      widthButton.querySelector('.visually-hidden').textContent = label;
+    };
+    showWidthLabel();
+    window.addEventListener('resize', showWidthLabel);
+    widthButton.addEventListener('click', () => setNarrow(!isNarrow()).catch(() => {}));
+    document.getElementById('tab-bar').addEventListener('click', (event) => {
+      if (isNarrow() && event.target.closest('.tab')) setNarrow(false).catch(() => {});
     });
   } else {
     closePopout();

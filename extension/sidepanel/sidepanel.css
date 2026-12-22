@@ -523,8 +523,48 @@ img[data-tone='dark'] {
 }
 
 .add-card h2 {
-  margin: 0 0 2px;
+  margin: 0;
   font-size: 14px;
+}
+
+/* Add a Site opens and closes from its heading. */
+.add-card {
+  padding: 0;
+  gap: 0;
+}
+
+.add-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.add-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.add-card summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 150ms;
+}
+
+.add-card[open] summary::after {
+  transform: rotate(-135deg) translate(-2px, -1px);
+}
+
+.add-form {
+  display: grid;
+  gap: 8px;
+  padding: 0 14px 14px;
 }
 
 .add-field {
@@ -844,4 +884,82 @@ img[data-tone='dark'] {
 /* The ⋯ button at the end of each site row: three bold dots. */
 .more-button svg {
   stroke-width: 3.2;
+}
+
+/* Pop-out width setting */
+.inline-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.inline-field input {
+  width: 84px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font-weight: 400;
+}
+
+.inline-field .unit {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* The width button shows the arrows for the width it switches to. */
+.icon-wide {
+  display: none;
+}
+
+/* Narrow: the pop-out window becomes a thin strip of tab icons. The sites
+   stay loaded underneath, just out of sight. */
+@media (max-width: 239px) {
+  body {
+    flex-direction: row;
+  }
+
+  #bar {
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 6px 0;
+    border-bottom: 0;
+  }
+
+  #tab-bar {
+    flex-direction: column;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    gap: 4px;
+  }
+
+  .tab[aria-selected='true']::after {
+    top: 8px;
+    bottom: 8px;
+    left: -6px;
+    right: auto;
+    width: 3px;
+    height: auto;
+    border-radius: 0 3px 3px 0;
+  }
+
+  #add-button,
+  #popout-button,
+  #settings-button,
+  #frames,
+  #settings,
+  .notice {
+    display: none !important;
+  }
+
+  .icon-narrow {
+    display: none;
+  }
+
+  .icon-wide {
+    display: block;
+  }
 }
