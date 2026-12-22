@@ -32,7 +32,7 @@ function isOwnPage(site, pageUrl) {
   return Boolean(base && host && (host === base || host.endsWith(`.${base}`)));
 }
 
-export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, onOpenSettings, onTurnOff, onMove, beforeLoad }) {
+export function createTabs({ tabBar, moreButton, frames, lastUrls, siteIcons, reporterSeen, onOpenSettings, onTurnOff, onMove, beforeLoad }) {
   const views = new Map(); // site id -> { site, frame, notice, lastReport, timer, url }
   let sites = [];
   let activeId = null;
@@ -137,6 +137,55 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     });
     return button;
   }
+
+  // When the panel is too narrow for every tab, the tabs that don't fit
+  // move into a menu behind the "more" button at the end of the bar. The
+  // open site always keeps its place in the bar.
+  function fitTabs() {
+    const tabs = [...tabBar.children];
+    for (const tab of tabs) tab.hidden = false;
+    moreButton.hidden = true;
+    // The pop-out's narrow layout shows every site as a tile.
+    if (!tabs.length || getComputedStyle(tabBar).display === 'grid') return;
+    if (tabBar.scrollWidth <= tabBar.clientWidth + 1) return;
+
+    moreButton.hidden = false;
+    const gap = parseFloat(getComputedStyle(tabBar).columnGap) || 0;
+    const fit = Math.max(1, Math.floor((tabBar.clientWidth + gap) / (tabs[0].offsetWidth + gap)));
+    let shown = tabs.slice(0, fit);
+    const active = tabs.find((tab) => tab.dataset.siteId === activeId);
+    if (active && !shown.includes(active)) shown = [...shown.slice(0, fit - 1), active];
+    for (const tab of tabs) tab.hidden = !shown.includes(tab);
+
+    const hiddenCount = tabs.length - shown.length;
+    moreButton.querySelector('.more-count').textContent = `+${hiddenCount}`;
+    const label = hiddenCount === 1 ? '1 More Site' : `${hiddenCount} More Sites`;
+    moreButton.title = label;
+    moreButton.querySelector('.more-label').textContent = label;
+  }
+
+  moreButton.addEventListener('click', () => {
+    const hiddenIds = new Set([...tabBar.children].filter((tab) => tab.hidden).map((tab) => tab.dataset.siteId));
+    const box = moreButton.getBoundingClientRect();
+    showMenu(
+      box.right - 180,
+      box.bottom + 4,
+      sites
+        .filter((site) => hiddenIds.has(site.id))
+        .map((site) => ({
+          label: site.name,
+          icon: siteIcon(site, 'menu-icon', siteIcons[site.id]),
+          run: () => {
+            onOpenSettings(false);
+            activate(site.id);
+          },
+        })),
+      moreButton,
+    );
+  });
+
+  // Fit the tabs again whenever the bar changes width.
+  new ResizeObserver(() => fitTabs()).observe(tabBar.parentElement);
 
   function showNotice(view, { title, text, actions }) {
     view.notice?.remove();
@@ -257,6 +306,7 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
     for (const tab of tabBar.children) {
       tab.setAttribute('aria-selected', String(tab.dataset.siteId === siteId));
     }
+    fitTabs();
     open(view);
   }
 
@@ -306,6 +356,7 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
 
     tabBar.replaceChildren(...nextSites.map(renderTab));
     showEmpty();
+    fitTabs();
 
     const target = views.has(activeId) ? activeId : views.has(preferredId) ? preferredId : nextSites[0]?.id;
     if (target) {

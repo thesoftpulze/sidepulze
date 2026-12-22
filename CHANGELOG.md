@@ -12,6 +12,7 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 ### Changed
 
+- When the panel is too narrow for every tab, the tabs that don't fit move into a menu behind a +N button at the end of the tab bar, and the open site always keeps its tab. Before, they were cut off at the edge.
 - Add a Site in settings folds away. Click its heading to open it, or use the + button.
 
 ## 1.5.0 (2026-12-22)

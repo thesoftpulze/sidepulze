@@ -21,6 +21,12 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 - [ ] Open a specific chat in two sites, close the panel, reopen it: same tab, same chats.
 - [ ] Restart the browser and open the panel: same again.
 
+## Narrow Tab Bar
+
+- [ ] Drag the side panel narrow: tabs that don't fit go behind a +N button; widening it brings them back.
+- [ ] The +N menu lists the hidden sites with their icons; picking one opens it and keeps its tab in the bar.
+- [ ] In the pop-out's Narrow layout there is no +N button; every site shows as a tile.
+
 ## Reorder Tabs
 
 - [ ] Drag a tab to another place in the tab bar: a teal line shows where it lands, and the order sticks after closing and reopening the panel.

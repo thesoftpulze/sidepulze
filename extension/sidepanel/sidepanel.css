@@ -296,6 +296,51 @@ img[data-tone='dark'] {
   outline: none;
 }
 
+.context-menu button.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.menu-icon.letter-icon {
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+
+.tab[hidden] {
+  display: none;
+}
+
+/* Tabs that don't fit wait behind this button. */
+.more-tabs {
+  display: flex;
+  gap: 0;
+  width: auto;
+  min-width: 32px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.more-tabs[hidden] {
+  display: none;
+}
+
+.more-tabs svg {
+  width: 14px;
+  height: 14px;
+}
+
 .context-separator {
   height: 1px;
   margin: 4px 6px;
@@ -1031,6 +1076,7 @@ img[data-tone='dark'] {
   }
 
   .in-popout #add-button,
+  .in-popout #more-tabs,
   .in-popout #popout-button,
   .in-popout #settings-button,
   .in-popout #frames,

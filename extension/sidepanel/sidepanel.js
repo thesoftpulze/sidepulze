@@ -47,6 +47,7 @@ async function init() {
 
   const tabs = createTabs({
     tabBar: document.getElementById('tab-bar'),
+    moreButton: document.getElementById('more-tabs'),
     frames,
     lastUrls: state.lastUrls,
     siteIcons: state.siteIcons,
