@@ -107,6 +107,19 @@ input {
   background: var(--pulse-fill);
 }
 
+/* Dragging a tab: the tab fades, and a line shows where it will land. */
+.tab.dragging {
+  opacity: 0.4;
+}
+
+.tab.drop-before {
+  box-shadow: inset 2px 0 0 var(--pulse-fill);
+}
+
+.tab.drop-after {
+  box-shadow: inset -2px 0 0 var(--pulse-fill);
+}
+
 .tab-icon {
   width: 18px;
   height: 18px;

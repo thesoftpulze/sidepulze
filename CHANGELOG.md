@@ -2,6 +2,12 @@
 
 What changed in each version of SidePulze. New changes go under **Unreleased**; the release action turns that heading into the version number and uses it as the release notes.
 
+## Unreleased
+
+### Added
+
+- Drag a tab along the tab bar to change the order. A line shows where it will land.
+
 ## 1.2.1 (2026-12-22)
 
 ### Added

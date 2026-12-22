@@ -20,6 +20,7 @@ export function siteIcon(site, className, foundIcon) {
   const img = document.createElement('img');
   img.className = className;
   img.alt = '';
+  img.draggable = false; // the tab itself is what gets dragged
   img.src = sources.shift();
   img.addEventListener('load', () => markTone(img));
   img.addEventListener('error', () => {

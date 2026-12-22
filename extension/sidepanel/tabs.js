@@ -36,6 +36,50 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
   const views = new Map(); // site id -> { site, frame, notice, lastReport, timer, url }
   let sites = [];
   let activeId = null;
+  let dragId = null; // the tab being dragged to a new place
+
+  function clearDropMarks() {
+    for (const tab of tabBar.querySelectorAll('.drop-before, .drop-after')) {
+      tab.classList.remove('drop-before', 'drop-after');
+    }
+  }
+
+  // Drag a tab along the bar to change the order. The tab lands before or
+  // after the one it is dropped on, depending on which half it was over.
+  function addDragAndDrop(button, site) {
+    button.draggable = true;
+    button.addEventListener('dragstart', (event) => {
+      dragId = site.id;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', site.name);
+      button.classList.add('dragging');
+    });
+    button.addEventListener('dragend', () => {
+      dragId = null;
+      button.classList.remove('dragging');
+      clearDropMarks();
+    });
+    button.addEventListener('dragover', (event) => {
+      if (!dragId || dragId === site.id) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      const box = button.getBoundingClientRect();
+      const after = event.clientX > box.left + box.width / 2;
+      clearDropMarks();
+      button.classList.add(after ? 'drop-after' : 'drop-before');
+    });
+    button.addEventListener('dragleave', () => button.classList.remove('drop-before', 'drop-after'));
+    button.addEventListener('drop', (event) => {
+      if (!dragId || dragId === site.id) return;
+      event.preventDefault();
+      const after = button.classList.contains('drop-after');
+      clearDropMarks();
+      const from = sites.findIndex((item) => item.id === dragId);
+      let to = sites.findIndex((item) => item.id === site.id) + (after ? 1 : 0);
+      if (from < to) to -= 1;
+      if (from >= 0 && to !== from) onMove(dragId, to - from);
+    });
+  }
 
   function renderTab(site) {
     const button = document.createElement('button');
@@ -48,6 +92,7 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
 
     button.setAttribute('aria-label', site.name);
     button.append(siteIcon(site, 'tab-icon', siteIcons[site.id]));
+    addDragAndDrop(button, site);
     button.addEventListener('click', () => {
       onOpenSettings(false);
       activate(site.id);

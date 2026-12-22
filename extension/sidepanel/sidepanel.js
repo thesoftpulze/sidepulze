@@ -48,7 +48,8 @@ async function init() {
     reporterSeen: state.reporterSeen,
     onOpenSettings: showSettings,
     onTurnOff: (siteId) => saveSites(sites.map((site) => (site.id === siteId ? { ...site, enabled: false } : site))),
-    // Moves a tab past its neighbour among the sites that are turned on.
+    // Moves a tab past the neighbour that many places away, among the sites
+    // that are turned on (from the tab menu, or by dragging the tab).
     onMove: (siteId, offset) => {
       const shown = sites.filter((site) => site.enabled);
       const neighbour = shown[shown.findIndex((site) => site.id === siteId) + offset];
