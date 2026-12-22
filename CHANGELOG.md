@@ -2,6 +2,12 @@
 
 What changed in each version of SidePulze. New changes go under **Unreleased**; the release action turns that heading into the version number and uses it as the release notes.
 
+## Unreleased
+
+### Fixed
+
+- No more CORS error in Chrome's extension errors for site icons kept on another host, like Gemini's. SidePulze now only checks an icon's colours when it has access to the icon's host.
+
 ## 1.6.0 (2026-12-22)
 
 ### Added

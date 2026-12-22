@@ -82,10 +82,14 @@ function blend(pixel, alpha, bg) {
 
 // Icons from other sites can't be read from an <img> directly, so fetch them
 // (the panel can, for sites it has access to). Chrome's own favicon cache and
-// packaged files are same-origin and read as they are.
+// packaged files are same-origin and read as they are. An icon kept on another
+// host, like Gemini's on gstatic.com, is skipped rather than fetched, because
+// without access Chrome blocks the request and logs a CORS error.
 async function readableSource(img) {
   const src = img.currentSrc || img.src;
   if (src.startsWith(location.origin) || src.startsWith('data:')) return img;
+  const { origin } = new URL(src);
+  if (!(await chrome.permissions.contains({ origins: [`${origin}/*`] }))) throw new Error('No access to the icon');
   const response = await fetch(src);
   if (!response.ok) throw new Error(`icon ${response.status}`);
   return createImageBitmap(await response.blob());
