@@ -1120,3 +1120,288 @@ pre code {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Landing: branding in the header */
+
+.wordmark span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.wordmark-by {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.site-nav {
+  align-items: center;
+}
+
+.site-nav a.nav-cta {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.site-nav a.nav-cta:hover {
+  background: #232e55;
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-nav a.nav-cta {
+    background: var(--pulse);
+    color: #08121f;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--link);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+/* Landing: the three things SidePulze is */
+
+.pillars-section {
+  padding-top: 0;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pillars li {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.pillars svg {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 0.9rem;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--pulse);
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pillars h2 {
+  margin: 0 0 0.4rem;
+  font-size: var(--step-1);
+}
+
+.pillars p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Landing: behind the scenes note */
+
+.how-note {
+  max-width: 48rem;
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--pulse);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface);
+}
+
+.how-note h3 {
+  margin: 0 0 0.4rem;
+}
+
+.how-note p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Landing: install */
+
+.install-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr);
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+.install-steps {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.install-steps li::marker {
+  color: var(--link);
+  font-weight: 800;
+}
+
+.install-card {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.install-card img {
+  width: 44px;
+  height: 44px;
+}
+
+.install-version {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--step-1);
+}
+
+.install-links {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 46rem) {
+  .install-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Landing: privacy list in the dark band */
+
+.band-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 44rem;
+}
+
+.band-list li {
+  color: #c3cbda;
+}
+
+.band-list strong {
+  color: #ffffff;
+}
+
+/* Landing: questions */
+
+.faq {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 48rem;
+}
+
+.faq details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.faq summary {
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+';
+  color: var(--link);
+  font-weight: 800;
+}
+
+.faq details[open] summary::after {
+  content: '–';
+}
+
+.faq details p {
+  margin: 0;
+  padding: 0 1.25rem 1.1rem;
+  color: var(--muted);
+}
+
+/* Landing: closing call to action */
+
+.closing-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.closing-card img {
+  width: 56px;
+  height: 56px;
+}
+
+.closing-card > div:first-of-type {
+  flex: 1;
+  min-width: 14rem;
+}
+
+.closing-card h2 {
+  margin: 0 0 0.3rem;
+}
+
+.closing-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.maker-note {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .site-nav a[href='#how'] {
+    display: none;
+  }
+}

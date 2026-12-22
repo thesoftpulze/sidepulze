@@ -9,10 +9,11 @@
       content="SidePulze keeps any website open in Chrome's side panel, one tab each, signed in with your own accounts: notes, mail, docs, chat, dashboards. Free and open source."
     />
     <meta property="og:title" content="SidePulze" />
-    <meta property="og:description" content="Any site you need, open beside every page. Free and open source." />
+    <meta property="og:description" content="Any site you need, open beside every page. Free and open source, by The SoftPulze." />
     <link rel="icon" href="assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/site.css?v=6" />
+    <link rel="stylesheet" href="assets/site.css?v=7" />
     <script src="assets/demo.js?v=4" defer></script>
+    <script src="assets/latest.js?v=1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -20,12 +21,14 @@
     <header class="site-header">
       <a class="wordmark" href="./">
         <img src="assets/brand/sidepulze-mark.svg" alt="" />
-        SidePulze
+        <span>SidePulze <small class="wordmark-by">by The SoftPulze</small></span>
       </a>
       <nav class="site-nav" aria-label="Main">
+        <a href="#how">How It Works</a>
         <a href="docs/">Docs</a>
         <a href="changelog.html">What's New</a>
         <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+        <a class="nav-cta" href="#install">Get SidePulze</a>
       </nav>
     </header>
 
@@ -37,16 +40,19 @@
             <span class="address">the page you're working on</span>
           </div>
           <div class="browser-page">
+            <p class="eyebrow">Free Chrome extension, by The SoftPulze</p>
             <h1 id="hero-title">Any Site You Need, Open Beside Every Page.</h1>
             <p class="lede">
-              SidePulze keeps the sites you reach for all day in Chrome's side panel: notes, mail, docs, translation, chat,
-              your own dashboards. Each one is the real site, signed in with your own account, and stays where you left it.
+              SidePulze puts the sites you use all day in Chrome's side panel, one tab each: notes, mail, docs, AI chat,
+              your team's dashboards. They're the real sites, signed in as you, right next to whatever you're working on.
             </p>
             <div class="button-row">
-              <a class="button primary" href="https://github.com/thesoftpulze/sidepulze/releases/latest">Download for Chrome</a>
-              <a class="button" href="docs/">Read the Docs</a>
+              <a class="button primary" href="#install">Get SidePulze for Chrome</a>
+              <a class="button" href="#how">See How It Works</a>
             </div>
-            <p class="hero-note">Free and open source, made for Chrome.</p>
+            <p class="hero-note">
+              <span class="latest-version" data-template="Version {v} · Free and open source (MIT)">Free and open source (MIT)</span> · No account · No tracking
+            </p>
           </div>
 
           <div class="mock-panel">
@@ -113,80 +119,199 @@
         <p class="mock-hint">Click the tabs in the panel to switch sites, as you would in SidePulze.</p>
       </section>
 
-      <section class="section" aria-labelledby="features-title">
-        <div class="section-head">
-          <h2 id="features-title">The Real Sites, Not a Copy</h2>
-          <p>
-            No extra accounts and no stripped-down versions. SidePulze shows each site as it is, so you get all its
-            features and your own data.
-          </p>
-        </div>
-        <ul class="features">
+      <section class="section pillars-section" aria-label="What SidePulze is">
+        <ul class="pillars">
           <li>
-            <h3>One Tab per Site</h3>
-            <p>Switch sites with one click. Each one keeps its page, its scroll position and whatever you were typing.</p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M14 4v16" /></svg>
+            <h2>A Second Screen in Your Browser</h2>
+            <p>Chrome's side panel stays open beside every tab. SidePulze fills it with the sites you keep coming back to.</p>
           </li>
           <li>
-            <h3>Signed in as You</h3>
-            <p>Sign in once in a normal tab. The panel uses the same login, so nothing new to set up.</p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+            <h2>The Real Sites, as You</h2>
+            <p>No copies and no extra accounts. Each tab is the site itself, with your own sign-in, data and features.</p>
           </li>
           <li>
-            <h3>Add Any Site</h3>
-            <p>Notes, mail, docs, translation, your team's tools. Add a web address and it gets its own tab.</p>
-          </li>
-          <li>
-            <h3>Picks Up Where You Left Off</h3>
-            <p>Close the panel and open it later on the same tab and page. Or pop it out into its own window and minimize it to keep everything loaded.</p>
-          </li>
-          <li>
-            <h3>Your List, Your Order</h3>
-            <p>Turn sites on or off, drag them into order, and copy your list to another browser.</p>
-          </li>
-          <li>
-            <h3>AI Chats Ready to Go</h3>
-            <p>ChatGPT, Claude, DeepSeek and Gemini come built in, with more one switch away. Turn off any you don't use.</p>
-          </li>
-          <li>
-            <h3>One Shortcut Away</h3>
-            <p>Open the panel with <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>, or pick your own shortcut.</p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2" /><circle cx="12" cy="12" r="9" /></svg>
+            <h2>Right Where You Left Off</h2>
+            <p>Switching tabs never reloads a site, and the panel reopens on the same tab and page each time.</p>
           </li>
         </ul>
       </section>
 
-      <section class="section" aria-labelledby="steps-title">
+      <section class="section" id="how" aria-labelledby="how-title">
         <div class="section-head">
-          <h2 id="steps-title">Set Up in a Minute</h2>
+          <h2 id="how-title">How It Works</h2>
+          <p>Three steps, and the first two happen only once.</p>
         </div>
         <ol class="steps">
           <li>
-            <h3>Install SidePulze</h3>
-            <p>Download the latest release and load it in Chrome. The <a href="docs/">getting started guide</a> shows how.</p>
+            <h3>Sign in as Usual</h3>
+            <p>Open each site you want in a normal Chrome tab and sign in. The panel uses the same sign-in.</p>
           </li>
           <li>
-            <h3>Sign in like You Always Do</h3>
-            <p>Open each site you want in a normal tab and sign in. You only do this once.</p>
+            <h3>Pick Your Sites</h3>
+            <p>ChatGPT, Claude, DeepSeek and Gemini are ready. Turn on Grok or Le Chat, or add any site by its address.</p>
           </li>
           <li>
             <h3>Open the Panel</h3>
-            <p>Click the SidePulze icon. Your sites are waiting in the tab bar, signed in.</p>
+            <p>Click the SidePulze icon or press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>. Click a tab to switch sites.</p>
           </li>
         </ol>
+        <div class="how-note">
+          <h3>What Happens Behind the Scenes</h3>
+          <p>
+            Many sites tell the browser not to show them inside another page. SidePulze lifts that rule only for its own
+            panel and only for the sites you turned on, so they load there as they do in a tab. Everything else in
+            Chrome stays exactly as it was. <a href="docs/privacy.html">Read how each permission is used</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="features-title">
+        <div class="section-head">
+          <h2 id="features-title">Everything in the Panel</h2>
+          <p>Small touches that make the panel feel like part of Chrome.</p>
+        </div>
+        <ul class="features">
+          <li>
+            <h3>One Tab per Site</h3>
+            <p>Each site keeps its page, its scroll position and whatever you were typing while you switch.</p>
+          </li>
+          <li>
+            <h3>Add Any Site</h3>
+            <p>Type an address and it gets its own tab. Two pages of the same site, like Claude and Claude Duet, work too.</p>
+          </li>
+          <li>
+            <h3>Right-Click a Tab</h3>
+            <p>Reload it, go back to its start page, open it in a normal tab, or copy its address or domain.</p>
+          </li>
+          <li>
+            <h3>Drag into Order</h3>
+            <p>Drag tabs along the bar, or sites in settings, and the order sticks.</p>
+          </li>
+          <li>
+            <h3>Pop It Out</h3>
+            <p>Move SidePulze into its own window and minimize it to keep every site loaded. One click brings it back to the side.</p>
+          </li>
+          <li>
+            <h3>Your Own Icons</h3>
+            <p>Give any site letters, an emoji or a picture of your own, so similar tabs are easy to tell apart.</p>
+          </li>
+          <li>
+            <h3>Back Up and Move</h3>
+            <p>Export your site list to a file and import it on another computer. Reset to the defaults any time.</p>
+          </li>
+          <li>
+            <h3>Quick Tips Built In</h3>
+            <p>A short tour shows each button the first time, and you can open it again from settings.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section install" id="install" aria-labelledby="install-title">
+        <div class="section-head">
+          <h2 id="install-title">Install SidePulze</h2>
+          <p>
+            SidePulze is on its way to the Chrome Web Store. Until then, you install it from GitHub in about a minute.
+          </p>
+        </div>
+        <div class="install-grid">
+          <ol class="install-steps">
+            <li>
+              Download <a class="latest-zip" href="https://github.com/thesoftpulze/sidepulze/releases/latest"><code class="latest-zip-name" data-template="sidepulze-v{v}.zip">sidepulze-vX.Y.Z.zip</code></a>
+              from the latest release. The "Source code" files there are the project's code, not the extension.
+            </li>
+            <li>Unzip it into a folder you'll keep, such as <code>SidePulze</code> in your Documents.</li>
+            <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong> at the top right.</li>
+            <li>Click <strong>Load unpacked</strong> and choose that folder.</li>
+            <li>Pin SidePulze from the puzzle icon in the toolbar, then click it to open the panel.</li>
+          </ol>
+          <div class="install-card">
+            <img src="assets/brand/sidepulze-mark.svg" alt="" />
+            <p class="install-version latest-version" data-template="Version {v}">Latest release</p>
+            <a class="button primary" href="https://github.com/thesoftpulze/sidepulze/releases/latest">Download from GitHub</a>
+            <p class="install-links">
+              <a href="docs/updating.html">How to update</a> · <a href="changelog.html">What's new</a>
+            </p>
+          </div>
+        </div>
       </section>
 
       <div class="band">
         <section class="section" aria-labelledby="privacy-title">
           <h2 id="privacy-title">Nothing Leaves Your Browser</h2>
-          <div>
-            <p>
-              SidePulze has no server and no analytics. Your site list stays in your browser, and the sites you open talk
-              to their own servers exactly as they do in a normal tab.
-            </p>
-            <p>
-              The code is open, so you can check every line. <a href="docs/privacy.html">See what each permission is for</a>.
-            </p>
-          </div>
+          <ul class="band-list">
+            <li><strong>No server, no account, no analytics.</strong> SidePulze has nowhere to send your data.</li>
+            <li><strong>Your list stays on your computer.</strong> Sites, order and icons are saved in your browser only.</li>
+            <li><strong>Sites talk only to themselves.</strong> Each one works with its own servers, exactly as in a normal tab.</li>
+            <li><strong>Open source.</strong> Every line is on <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a> under the MIT license.</li>
+          </ul>
         </section>
       </div>
+
+      <section class="section" aria-labelledby="faq-title">
+        <div class="section-head">
+          <h2 id="faq-title">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is SidePulze free?</summary>
+            <p>Yes. It's free and open source under the MIT license, with no paid plan and no account.</p>
+          </details>
+          <details>
+            <summary>Can SidePulze see my passwords or messages?</summary>
+            <p>
+              No. SidePulze never asks for a password and has no server to send anything to. You sign in on each site
+              yourself, and the site's own page handles everything you type. The only thing SidePulze reads from a page
+              is its address and icon, so it can reopen the same page and show the right icon.
+            </p>
+          </details>
+          <details>
+            <summary>Which sites work in the panel?</summary>
+            <p>
+              Most sites do, including ChatGPT, Claude, DeepSeek, Gemini, Grok and Le Chat. A few refuse to load inside
+              another page, or block sign-in there. When that happens, SidePulze says so and offers to open the site in a
+              normal tab. <a href="docs/troubleshooting.html">See troubleshooting</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Why does Chrome ask me to turn on Developer mode?</summary>
+            <p>
+              Because, for now, SidePulze is installed from a folder rather than the Chrome Web Store. Developer mode is
+              what lets Chrome load an extension from a folder. Once SidePulze is in the store, you won't need it.
+            </p>
+          </details>
+          <details>
+            <summary>What happens when I close the side panel?</summary>
+            <p>
+              Chrome unloads the panel when it closes, so the sites reload the next time you open it, on the same tab and
+              page. To keep everything loaded, pop SidePulze out into its own window and minimize it instead.
+            </p>
+          </details>
+          <details>
+            <summary>Does it work in Edge, Brave or Firefox?</summary>
+            <p>
+              SidePulze is made for Chrome. Edge and Brave run Chrome extensions and are being tested now. Firefox isn't
+              supported yet.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section closing" aria-labelledby="closing-title">
+        <div class="closing-card">
+          <img src="assets/brand/sidepulze-mark.svg" alt="" />
+          <div>
+            <h2 id="closing-title">Keep Your Sites One Click Away</h2>
+            <p>Free, open source and made by The SoftPulze.</p>
+          </div>
+          <div class="button-row">
+            <a class="button primary" href="#install">Get SidePulze for Chrome</a>
+            <a class="button" href="docs/">Read the Docs</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -196,6 +321,7 @@
           <div>
             <strong>The SoftPulze</strong>
             The pulse of modern development
+            <span class="maker-note">SidePulze is a free, open source product of The SoftPulze.</span>
           </div>
         </div>
         <nav class="footer-links" aria-label="Footer">
