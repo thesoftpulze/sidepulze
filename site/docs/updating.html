@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SidePulze Docs: Updating SidePulze</title>
+    <link rel="icon" href="../assets/brand/sidepulze-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css?v=6" />
+    <script src="../assets/docs.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="../">
+        <img src="../assets/brand/sidepulze-mark.svg" alt="" />
+        SidePulze
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page">Docs</a>
+        <a href="../changelog.html">What's New</a>
+        <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+      </nav>
+    </header>
+    <div class="docs">
+      <nav class="docs-nav" aria-label="Docs">
+        <ul>
+          <li><a href="index.html">Getting Started</a></li>
+          <li><a href="updating.html" aria-current="page">Updating SidePulze</a></li>
+          <li><a href="sites.html">Adding Your Own Sites</a></li>
+          <li><a href="settings.html">Settings and Backup</a></li>
+          <li><a href="privacy.html">Permissions and Privacy</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="contributing.html">Releasing and Contributing</a></li>
+        </ul>
+      </nav>
+      <main id="main" class="prose">
+<h1>Updating SidePulze</h1>
+<p class="lede">Until SidePulze is in the Chrome Web Store, Chrome doesn't update it for you. Updating by hand takes a minute and keeps your sites and settings, as long as you keep using the same folder.</p>
+
+<h2>Keep One SidePulze Folder</h2>
+<p>Chrome remembers an extension you load yourself by the folder it came from. Your site list, settings and last pages are saved with it. If you load a new version from a different folder, Chrome treats it as a new extension and it starts with the default sites.</p>
+<p>So keep SidePulze in one folder with a plain name, such as <code>SidePulze</code> in your Documents folder, and put each new version's files into that same folder.</p>
+<div class="callout"><p>Before you update, you can make a backup: open settings in the panel and click <strong>Export Sites</strong>. If anything goes wrong, <strong>Import Sites</strong> brings your list back. See <a href="settings.html">Settings and Backup</a>.</p></div>
+
+<h2>Check Which Version You Have</h2>
+<p>Open <code>chrome://extensions</code>. The version number is under the SidePulze name. Compare it with the newest one on the <a href="../changelog.html">What's New</a> page or the <a href="https://github.com/thesoftpulze/sidepulze/releases/latest">latest release</a>.</p>
+
+<h2>Update on a Mac</h2>
+<ol>
+  <li>Open the <a href="https://github.com/thesoftpulze/sidepulze/releases/latest">latest release</a> and, under <strong>Assets</strong>, download <code>sidepulze-vX.Y.Z.zip</code>. The two "Source code" files are the project's code, not the extension.</li>
+  <li>Double-click the zip in your Downloads folder. Finder unzips it into a new folder named <code>sidepulze-vX.Y.Z</code>.</li>
+  <li>Open that new folder, select everything inside it with <kbd>Command</kbd> <kbd>A</kbd> and copy it with <kbd>Command</kbd> <kbd>C</kbd>.</li>
+  <li>Open your SidePulze folder, paste with <kbd>Command</kbd> <kbd>V</kbd> and click <strong>Replace</strong> when Finder asks.</li>
+  <li>Open <code>chrome://extensions</code> and click the reload arrow on SidePulze.</li>
+  <li>Close the side panel and open it again. The version number on <code>chrome://extensions</code> now shows the new version.</li>
+</ol>
+
+<h2>Update on Windows</h2>
+<ol>
+  <li>Download <code>sidepulze-vX.Y.Z.zip</code> from the <a href="https://github.com/thesoftpulze/sidepulze/releases/latest">latest release</a>, under <strong>Assets</strong>.</li>
+  <li>Right-click the zip and choose <strong>Extract All</strong>. Click <strong>Browse</strong>, pick your SidePulze folder, and click <strong>Extract</strong>.</li>
+  <li>When Windows asks about files that already exist, choose <strong>Replace the files in the destination</strong>.</li>
+  <li>Open <code>chrome://extensions</code> and click the reload arrow on SidePulze, then close and reopen the side panel.</li>
+</ol>
+
+<h2>Update on Linux</h2>
+<p>Unzip the new version over your folder, replacing the files, then click the reload arrow on SidePulze in <code>chrome://extensions</code>:</p>
+<pre><code>unzip -o ~/Downloads/sidepulze-vX.Y.Z.zip -d ~/SidePulze</code></pre>
+
+<h2>If Your Sites Are Gone After Updating</h2>
+<p>This means the new version was loaded from a different folder, so Chrome now has two copies of SidePulze, or a new one in place of the old one.</p>
+<ul>
+  <li><strong>The old SidePulze is still on <code>chrome://extensions</code>:</strong> your sites are still in it. Turn the new one off, open the old one's panel and click <strong>Export Sites</strong>. Then remove the old one, turn the new one on and use <strong>Import Sites</strong>. Or remove the new one and update the old folder as described above.</li>
+  <li><strong>You removed the old SidePulze:</strong> Chrome deleted its sites with it. Import a backup if you have one, or add your sites again. Your sign-ins to the sites themselves are not affected.</li>
+</ul>
+
+<h2>Developer Mode Notice</h2>
+<p>Because SidePulze is loaded from a folder, <strong>Developer mode</strong> has to stay on in <code>chrome://extensions</code>. Chrome may sometimes show a notice about extensions in developer mode. Choose to keep SidePulze if it asks. This goes away once SidePulze is in the Chrome Web Store.</p>
+
+<h2>Moving to the Chrome Web Store Version</h2>
+<p>When SidePulze is in the Chrome Web Store, the store version is a separate extension and updates by itself. To move over, export your sites from the folder version, install SidePulze from the store, import the file there, then remove the folder version.</p>
+
+        <nav class="page-nav" aria-label="Previous and next">
+          <a href="index.html">Getting Started</a>
+          <a href="sites.html">Adding Your Own Sites</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <div class="inner">
+        <div class="maker">
+          <img src="../assets/brand/thesoftpulze-mark.svg" alt="" />
+          <div>
+            <strong>The SoftPulze</strong>
+            The pulse of modern development
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../">Home</a>
+          <a href="../changelog.html">What's New</a>
+          <a href="../brand.html">Brand</a>
+          <a href="https://github.com/thesoftpulze/sidepulze">GitHub</a>
+          <a href="https://github.com/thesoftpulze/sidepulze/blob/main/LICENSE">MIT License</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

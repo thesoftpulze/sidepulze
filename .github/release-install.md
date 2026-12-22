@@ -13,7 +13,10 @@ Sign in to your sites in a normal tab first. The panel uses the same login.
 
 ## How to Update
 
-1. Download the new `sidepulze-vVERSION.zip` and unzip it over your old SidePulze folder, replacing its files.
-2. Open `chrome://extensions` and click the reload arrow on SidePulze.
+Your sites and settings stay as long as you keep loading SidePulze from the same folder.
 
-Your sites and settings stay. Full guide: https://thesoftpulze.github.io/sidepulze/docs/
+1. Download `sidepulze-vVERSION.zip` from **Assets** below and unzip it.
+2. Copy everything inside the unzipped folder into your SidePulze folder, replacing the old files.
+3. Open `chrome://extensions` and click the reload arrow on SidePulze.
+
+Step by step for Mac, Windows and Linux: https://thesoftpulze.github.io/sidepulze/docs/updating.html

@@ -32,12 +32,22 @@ Free and open source under the MIT license, by The SoftPulze.
 
 SidePulze isn't in the Chrome Web Store yet.
 
-1. Download `sidepulze-vX.Y.Z.zip` from the [latest release](https://github.com/thesoftpulze/sidepulze/releases/latest) and unzip it.
+1. Download `sidepulze-vX.Y.Z.zip` from the [latest release](https://github.com/thesoftpulze/sidepulze/releases/latest) and unzip it into a folder you'll keep, such as `SidePulze`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the unzipped folder.
 4. Sign in to your sites in a normal tab, then click the SidePulze icon.
 
 More in the [getting started guide](https://thesoftpulze.github.io/sidepulze/docs/).
+
+## Update
+
+Chrome doesn't update SidePulze by itself until it's in the Chrome Web Store. Your sites stay as long as you keep loading SidePulze from the same folder.
+
+1. Download the new `sidepulze-vX.Y.Z.zip` from the [latest release](https://github.com/thesoftpulze/sidepulze/releases/latest).
+2. Copy its files into your SidePulze folder, replacing the old ones.
+3. Open `chrome://extensions` and click the reload arrow on SidePulze.
+
+Step by step for Mac, Windows and Linux, and what to do if your sites are gone: [Updating SidePulze](https://thesoftpulze.github.io/sidepulze/docs/updating.html).
 
 ## Develop
 
