@@ -46,9 +46,11 @@ Tested by Ashok in Chrome on 2026-12-21 with v0.1.0.
 
 | Site | Result | Notes |
 |------|--------|-------|
-| ChatGPT | Works | Signed in, replies come back. Tab icon showed blank (fix in the next release, not yet tested) |
+| ChatGPT | Works | Signed in, replies come back. Tab icon showed blank; fixed by finding the page's own icon, and a white icon now gets a dark tile (v1.2.1) |
 | Claude | Works | Signed in, replies come back |
 | DeepSeek | Works | Signed in, replies come back |
 | Gemini | Works | Signed in, replies come back |
+| Grok | Works | Tested by Ashok on 2026-12-22 (v1.2.1) |
+| Le Chat | Works | Tested by Ashok on 2026-12-22 (v1.2.1) |
 
 All sites: each loads only when its tab is first opened, and switching tabs keeps the page as it was. Closing and reopening the panel kept the logins but loaded every site fresh. The next release should reopen your last tab on the page each site was on (not yet tested).
