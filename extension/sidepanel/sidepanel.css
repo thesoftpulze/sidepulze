@@ -112,6 +112,20 @@ input {
   height: 18px;
 }
 
+/* An all-white or all-black icon gets a small tile where it would vanish. */
+img[data-tone] {
+  padding: 2px;
+  border-radius: 5px;
+}
+
+img[data-tone='light'] {
+  background: light-dark(#17203d, transparent);
+}
+
+img[data-tone='dark'] {
+  background: light-dark(transparent, #e8edf3);
+}
+
 .letter-icon {
   display: grid;
   place-items: center;

@@ -2,6 +2,12 @@
 
 What changed in each version of SidePulze. New changes go under **Unreleased**; the release action turns that heading into the version number and uses it as the release notes.
 
+## Unreleased
+
+### Fixed
+
+- Icons drawn only in white, like ChatGPT's, now sit on a small dark tile in the light theme so you can see them. Icons drawn only in black get a light tile in the dark theme.
+
 ## 1.2.0 (2026-12-21)
 
 ### Added
