@@ -50,6 +50,14 @@
       <div class="settings-inner">
         <h1 id="settings-title">Settings</h1>
 
+        <div id="update-note" class="update-note" role="status" hidden>
+          <p><strong id="update-title"></strong> <span id="update-text"></span></p>
+          <p class="update-links">
+            <a id="update-howto" target="_blank" rel="noopener">How to Update</a>
+            <a id="update-changes" target="_blank" rel="noopener">What's New</a>
+          </p>
+        </div>
+
         <details id="add-details" class="add-card">
         <summary><h2 id="add-title">Add a Site</h2></summary>
         <form id="add-form" class="add-form" novalidate aria-labelledby="add-title">
@@ -109,6 +117,25 @@
             <span class="unit">pixels</span>
           </label>
           <p id="width-message" class="form-note" role="status" hidden></p>
+        </section>
+
+        <section class="settings-group" aria-labelledby="updates-title">
+          <h2 id="updates-title">Updates</h2>
+          <p class="hint" id="updates-hint">
+            While SidePulze is installed from a folder, Chrome can't update it. Once a day, SidePulze can ask GitHub for
+            the newest version number and tell you here. Nothing about you or your sites is sent.
+          </p>
+          <label class="switch-row">
+            <span>Check for Updates</span>
+            <span class="toggle">
+              <input id="update-switch" type="checkbox" aria-label="Check for updates" />
+              <span class="toggle-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <div class="button-row">
+            <button id="update-now" class="button" type="button">Check Now</button>
+          </div>
+          <p id="update-status" class="form-note" role="status" hidden></p>
         </section>
 
         <section class="settings-group" aria-labelledby="tips-title">

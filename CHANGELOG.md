@@ -8,6 +8,7 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 - The pop-out window has two widths, Wide and Narrow, switched with an arrow button. Narrow shrinks the window to Chrome's narrowest size and shows your sites as tiles with their names, with every site still loaded; click a tile to open that site wide.
 - Set how wide the pop-out window opens in settings, under Pop-Out Window. It now opens 400 pixels wide by default.
+- Update check. When SidePulze is installed from a folder, it asks GitHub once a day for the newest version number. If there's a newer one, a dot appears on the settings button and settings links to the update steps. It sends nothing about you or your sites, and you can turn it off under Updates in settings.
 
 ### Changed
 

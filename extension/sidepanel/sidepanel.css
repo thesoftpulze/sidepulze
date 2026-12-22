@@ -1047,3 +1047,49 @@ img[data-tone='dark'] {
     display: block;
   }
 }
+
+/* A newer version is out: a note at the top of settings and a dot on the
+   settings button. */
+.update-note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--pulse-fill);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pulse-fill) 10%, var(--paper));
+}
+
+.update-note p {
+  margin: 0;
+}
+
+.update-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px !important;
+}
+
+.update-links a {
+  color: var(--pulse);
+  font-weight: 600;
+}
+
+#settings-button.has-update::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5a524;
+  box-shadow: 0 0 0 2px var(--bar);
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}

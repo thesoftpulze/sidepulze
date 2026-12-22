@@ -10,6 +10,15 @@ import { hasAccess, requestAccess } from '../shared/permissions.js';
 import { siteIcon } from './site-icon.js';
 import { showMenu } from './context-menu.js';
 import { MAX_WIDE_WIDTH, MIN_WIDE_WIDTH, saveWideWidth, wideWidth } from './popout.js';
+import {
+  CHANGELOG_URL,
+  UPDATING_URL,
+  checkForUpdate,
+  currentVersion,
+  installedFromFolder,
+  setUpdateCheck,
+  updateCheckEnabled,
+} from '../shared/updates.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -546,6 +555,61 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
         ? `Saved. The pop-out window opens ${saved} pixels wide.`
         : `Width can be ${MIN_WIDE_WIDTH} to ${MAX_WIDE_WIDTH} pixels, so it's set to ${saved}.`;
     widthMessage.hidden = false;
+  });
+
+  // Updates: a note at the top of settings when a newer version is out, a
+  // dot on the settings button, and a switch to turn the check off.
+  const updateNote = $('update-note');
+  const updateSwitch = $('update-switch');
+  const updateStatus = $('update-status');
+  $('update-howto').href = UPDATING_URL;
+  $('update-changes').href = CHANGELOG_URL;
+
+  function showUpdate(result) {
+    const newer = Boolean(result?.newer);
+    updateNote.hidden = !newer;
+    $('settings-button').classList.toggle('has-update', newer);
+    if (newer) {
+      $('update-title').textContent = `SidePulze ${result.latest} is out.`;
+      $('update-text').textContent = `You have ${currentVersion()}.`;
+    }
+  }
+
+  async function runCheck(force) {
+    const result = await checkForUpdate({ force });
+    showUpdate(result);
+    return result;
+  }
+
+  installedFromFolder().then(async (fromFolder) => {
+    if (!fromFolder) {
+      // A store install updates itself, so the setting isn't needed.
+      $('updates-title').closest('section').hidden = true;
+      return;
+    }
+    updateSwitch.checked = await updateCheckEnabled();
+    runCheck(false);
+  });
+
+  updateSwitch.addEventListener('change', async () => {
+    await setUpdateCheck(updateSwitch.checked);
+    if (updateSwitch.checked) runCheck(false);
+    else showUpdate(null);
+  });
+
+  $('update-now').addEventListener('click', async () => {
+    updateStatus.hidden = false;
+    if (!updateSwitch.checked) {
+      updateStatus.textContent = 'Turn on Check for Updates first.';
+      return;
+    }
+    updateStatus.textContent = 'Checking…';
+    const result = await runCheck(true);
+    updateStatus.textContent = !result || result.failed
+      ? "Couldn't reach GitHub just now. Try again later."
+      : result.newer
+        ? `SidePulze ${result.latest} is out. See How to Update at the top of settings.`
+        : `You have the newest version, ${currentVersion()}.`;
   });
 
   // Add a Site folds away once you know it's there; the + button opens it.

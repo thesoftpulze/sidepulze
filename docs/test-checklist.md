@@ -60,9 +60,15 @@ For ChatGPT, Claude, DeepSeek and Gemini, after signing in to each in a normal t
 ## Pop-Out Widths
 
 - [ ] The pop-out window opens 400 pixels wide, or at the Wide Width set in settings.
-- [ ] The arrow button makes the window a narrow strip of icons at the screen edge, keeping its right edge in place; nothing reloads.
-- [ ] Clicking an icon in the strip opens the window wide on that site; the arrow button also goes back to wide.
-- [ ] Note the narrowest width Chrome allows for the window, in case the strip looks too wide.
+- [ ] The arrow button shrinks the window to Chrome's narrowest size, showing sites as tiles with names, keeping its right edge in place; nothing reloads.
+- [ ] Clicking a tile opens the window wide on that site; the arrow button also goes back to wide.
+
+## Update Check
+
+- [ ] Loaded from a folder, settings shows an Updates group with Check for Updates on.
+- [ ] With an older version in the folder (edit the manifest's version to 1.0.0 and reload), opening the panel shows the orange dot on the settings button and "SidePulze x.y.z is out" at the top of settings; both links open.
+- [ ] Check Now with the current version says you have the newest version.
+- [ ] Turning Check for Updates off hides the dot and the note, and reopening the panel makes no request (DevTools Network tab of the panel).
 
 ## Settings
 
