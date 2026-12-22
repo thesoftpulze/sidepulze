@@ -92,6 +92,12 @@ export function createTabs({ tabBar, frames, lastUrls, siteIcons, reporterSeen, 
 
   function tabFace(site, icon) {
     const face = [siteIcon(site, 'tab-icon', icon)];
+    // The name shows only in the pop-out window's narrow layout.
+    const name = document.createElement('span');
+    name.className = 'tab-name';
+    name.setAttribute('aria-hidden', 'true');
+    name.textContent = site.name;
+    face.push(name);
     if (sharesSite(site)) {
       const badge = document.createElement('span');
       badge.className = 'tab-badge';
