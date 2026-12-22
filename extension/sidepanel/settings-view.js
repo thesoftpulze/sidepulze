@@ -11,6 +11,24 @@ import { siteIcon } from './site-icon.js';
 
 const $ = (id) => document.getElementById(id);
 
+// Two entries count as the same only when they open the same page, so two
+// pages of one site (like claude.ai and claude.ai/duet) can each have a tab.
+function addressKey(url) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    const path = parsed.pathname.replace(/\/+$/, '');
+    return `${host}${path}${parsed.search}`;
+  } catch {
+    return url;
+  }
+}
+
+function findSameAddress(sites, url, exceptId) {
+  const key = addressKey(url);
+  return sites.find((item) => item.id !== exceptId && addressKey(item.url) === key);
+}
+
 function iconButton(label, path, onClick, { disabled = false } = {}) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -95,6 +113,11 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
       event.preventDefault();
       try {
         const updated = buildCustomSite({ name: form.name.value, url: form.url.value }, site);
+        const same = findSameAddress(getSites(), updated.url, site.id);
+        if (same) {
+          showError(form, `That address is already in your list as ${same.name}.`);
+          return;
+        }
         if (!(await hasAccess(updated)) && !(await requestAccess([updated]))) {
           showError(form, `SidePulze needs access to ${hostOf(updated.url)} to show it. Save again and choose Allow.`);
           return;
@@ -268,8 +291,9 @@ export function createSettingsView({ getSites, getIcons, onAdded, onShowTips }) 
     try {
       const site = buildCustomSite({ name: addForm.name.value, url: addForm.url.value });
       const host = hostOf(site.url);
-      if (getSites().some((item) => hostOf(item.url) === host)) {
-        throw new Error(`${host} is already in your list.`);
+      const same = findSameAddress(getSites(), site.url);
+      if (same) {
+        throw new Error(`${site.url.replace(/^https:\/\//, '').replace(/\/$/, '')} is already in your list as ${same.name}.`);
       }
       if (!(await hasAccess(site)) && !(await requestAccess([site]))) {
         throw new Error(`SidePulze needs access to ${host} to show it. Add it again and choose Allow.`);

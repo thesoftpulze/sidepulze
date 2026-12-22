@@ -13,6 +13,10 @@ What changed in each version of SidePulze. New changes go under **Unreleased**; 
 
 - Change the order in the settings site list by dragging a site up or down. The arrow buttons are gone; each row has a drag handle, and with the keyboard you focus the handle and press the up or down arrow.
 
+### Fixed
+
+- You can add two pages of the same site, like Claude and Claude Duet on claude.ai, as separate tabs. Only the exact same address counts as already in your list.
+
 ## 1.3.0 (2026-12-22)
 
 ### Added
